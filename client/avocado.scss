@@ -1,0 +1,300 @@
+//BASICS
+body {
+  --color-background: #fff;
+  --color-header: #d44d20;
+  --color-header-selected: #e17f45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: avenir;
+  --color-selection: #8dc9ff;
+  position: fixed;
+}
+
+//TABLE
+.dove-table {
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 5px;
+  border-spacing: 0;
+
+  thead {
+    background-color: var(--color-header);
+    color: white;
+  }
+
+  th,
+  td {
+    margin: 0;
+    padding: 5px;
+    border-bottom: 1px solid black;
+    border-right: 1px solid black;
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .selected {
+    background-color: var(--color-selection);
+  }
+}
+
+//HEADER
+.header {
+  gap: 1rem;
+  background-color: var(--color-header);
+  color: white;
+}
+
+.header-left {
+  gap: 1rem;
+}
+
+.header-tabs .header-tab-button {
+  background-color: inherit;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-left: 1px solid white;
+
+  &.selected {
+    background-color: var(--color-header-selected);
+  }
+}
+
+//BOX
+.box {
+  background-color: var(--color-background);
+  border: 1px solid black;
+  padding: 10px;
+}
+
+.group-box {
+  .container {
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 10px;
+  }
+
+  .label {
+    font-weight: bold;
+    margin: 0 0 5px 0;
+  }
+}
+
+
+//INPUT FIELDS
+.field {
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+input.field,
+button,
+.combobox__input {
+  max-height: 35px;
+  height: 100%;
+}
+
+input.field {
+  @media screen and (max-width: 1000px) {
+    width: 100%;
+  }
+}
+
+//WIDGETS
+button,
+select {
+  background-color: #15951d;
+  border: 1px solid white;
+  border-radius: 5px;
+  color: white;
+  font-family: avenir;
+  font-size: 16px;
+  padding: 5px;
+}
+
+button:disabled {
+  background-color: #ccc;
+  color: #666;
+}
+
+option:hover,
+option:active,
+option:focus {
+  background-color: red;
+}
+
+select>option {
+  background-color: white;
+  color: black;
+
+  &:hover,
+  &:focus,
+  &:active,
+  &:focus-within,
+  &:focus-visible,
+  &::selection {
+    outline-color: #15951d;
+    color: white;
+  }
+
+  &::selection {
+    outline-color: #15951d;
+    color: white;
+  }
+}
+
+.checked-list>.checkbox {
+  display: block;
+}
+
+//CHECKBOX
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+
+  border: 1px solid #0064ff;
+  border-radius: 5px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  outline: 0;
+  background: lightgray;
+  border: 1px solid white;
+  color: white;
+
+  &:checked {
+    background: #0064ff;
+    color: white;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    :not(:checked) {
+      background: hsl(216, 100%, 91%);
+    }
+
+    :checked {
+      background: #5d9eff;
+    }
+  }
+}
+
+
+input[type="checkbox"]:after {
+  content: ' ';
+  position: relative;
+  left: 40%;
+  top: 20%;
+  width: 15%;
+  height: 40%;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(50deg);
+  display: none;
+}
+
+input[type="checkbox"]:checked:after {
+  display: block;
+}
+
+label.checkbox {
+  align-items: center;
+  display: flex;
+}
+
+input.field:read-only {
+  cursor: not-allowed;
+}
+
+//TOOLBAR
+.toolbar {
+  background-color: #ffdcaf;
+  padding: 5px;
+  border-radius: 5px;
+  gap: 5px;
+}
+
+
+//DIALOG
+dialog {
+  flex-direction: column;
+  padding: 0;
+  border: 2px solid black;
+  border-radius: 5px;
+  background-color: var(--color-background);
+
+  .dialog-title {
+    padding: 10px;
+    font-weight: bold;
+    color: white;
+    background-color: var(--color-header);
+  }
+
+  .dialog-content {
+    padding: 10px;
+  }
+}
+
+dialog[open] {
+  display: flex;
+}
+
+.dialog-toolbar {
+  @extend .toolbar;
+  background-color: transparent;
+}
+
+
+.error-message {
+  color: red;
+}
+
+.context-menu-item {
+  color: black;
+}
+
+textarea {
+  min-height: 200px
+}
+
+@media screen and (max-width: 1000px) {
+  dialog:not(.no-fullscreen) {
+    width: 100vw;
+    height: 100vw;
+  }
+}
+
+.display-mobile {
+  display: none;
+}
+
+.display-desktop {
+  display: block;
+}
+
+@media screen and (max-width: 1000px) {
+  .display-mobile {
+    display: block;
+  }
+
+  .display-desktop {
+    display: none;
+  }
+}

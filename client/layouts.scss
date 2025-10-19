@@ -1,0 +1,75 @@
+#app {
+  height: 100vh;
+  width: 100vw;
+}
+
+.page {
+  flex: 1;
+  overflow: hidden;
+
+  &>* {
+    height: 100%;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+
+button,
+select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+//non-theme
+.form {
+  @media screen and (max-width: 1000px) {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: left;
+
+    column-gap: none;
+    row-gap: none;
+    grid-template-columns: none;
+  }
+
+  display: grid;
+  grid-template-columns: max-content auto;
+  column-gap: 10px;
+  row-gap: 10px;
+}
+
+.form p {
+  @media screen and (max-width: 1000px) {
+    text-align: left;
+  }
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  text-align: right;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+}

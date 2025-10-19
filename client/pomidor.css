@@ -1,0 +1,77 @@
+* {
+  --color-background: #fff8dd;
+}
+
+.ltf-logo {
+  padding: 5px;
+  background-color: white;
+  border-radius: 17px;
+  margin: 5px;
+  height: 3rem;
+}
+
+.header-left {
+  overflow: hidden;
+}
+
+.title-text {
+  text-wrap: nowrap;
+  margin: 0;
+}
+
+.welcome-text {
+  text-wrap: nowrap;
+}
+
+.available-produce .produce-box {
+  background-color: var(--color-background);
+  padding: 20px;
+  border: 1px solid black;
+  border-radius: 5px;
+}
+
+.assigned-to {
+  /*TODO: move to theme*/
+  border: 1px solid black;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.selected .context-menu-item {
+  background-color: var(--color-header-selected) !important;
+}
+
+.registration-form .outer {
+  background-color: var(--color-background);
+}
+
+.tasks-editor .task-box {
+  background-color: white;
+  border-radius: 5px;
+  padding: 10px;
+  border: 1px solid rgb(160, 160, 160);
+}
+.tasks-editor .label-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tasks-editor .tasks-column {
+  border-radius: 5px;
+  padding: 10px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+}
+.tasks-editor .tasks-column .label {
+  font-weight: bold;
+}
+.tasks-editor .tasks-column .container {
+  flex: 1;
+  overflow: scroll;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/*# sourceMappingURL=pomidor.css.map */

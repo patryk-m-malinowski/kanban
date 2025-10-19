@@ -1,0 +1,1 @@
+export const WINDOW_DESKTOP_WIDTH = 1000;
