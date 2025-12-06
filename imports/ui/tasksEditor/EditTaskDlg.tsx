@@ -2,7 +2,7 @@ import React, { useImperativeHandle, useRef, useState } from "react";
 import type { Task } from "/imports/data/tasks/Task";
 import { DialogManager } from "/imports/ui/util/dialog/DialogManager";
 import { DialogButtons } from "/imports/ui/util/dialog/DialogButtons";
-
+import { useBlockInbound } from "/imports/ui/util/dialog/useBlockInbound";
 
 export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "edit", task: Task, myRef: React.MutableRefObject<any>, onChange?: (task: Partial<Task>) => void }) {
   mode ??= "edit";
@@ -19,6 +19,10 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
     }
   }));
 
+
+  let [title, setTitle] = useBlockInbound(task.title, (value) => onChange?.(({ title: value })));
+  let [description, setDescription] = useBlockInbound(task.description, (value) => onChange?.(({ description: value })));
+
   return (
     <dialog ref={dlgRef}>
       <div className="dialog-title" id="title">New Task</div>
@@ -26,17 +30,16 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
         {task ?
           <div>
             <p>Title:</p>
-            <input className="field" value={task.title} onChange={evt => onChange?.(({ title: evt.target.value }))} />
+            <input className="field" value={title} onChange={evt => setTitle(evt.target.value)} />
             <p>Extended Description (optional):</p>
             <textarea
               className="field"
               style={{ minHeight: "200px" }}
-              value={task.description}
-              onChange={evt => onChange?.(({ description: evt.target.value }))}
+              value={description}
+              onChange={evt => setDescription(evt.target.value)}
             />
           </div>
           : null}
-
         {
           error ?
             <p className="error-message">{error}</p>
