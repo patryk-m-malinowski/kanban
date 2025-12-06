@@ -10,6 +10,7 @@ import { EditTaskDlg } from "/imports/ui/tasksEditor/EditTaskDlg";
 import * as Dates from "/imports/util/Dates";
 import { WINDOW_DESKTOP_WIDTH } from "/imports/util/Geometry";
 import { Task } from "/imports/data/tasks/Task";
+import { Add } from "@mui/icons-material";
 
 
 
@@ -51,7 +52,7 @@ export function TasksEditor() {
 
 
   return (<div>
-    <div className="tasks-editor">
+    <div className="tasks-editor" style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
       <div className="toolbar" style={{ flex: 0 }}>
         <button
           onClick={async () => {
@@ -61,7 +62,7 @@ export function TasksEditor() {
             Meteor.call("tasks.addTask", task);
           }}
         >
-          +
+          <Add fontSize="small" />
           New Task
         </button>
       </div>

@@ -23,7 +23,7 @@ export function ConfirmDlg({ myRef }: { myRef: React.MutableRefObject<any> }) {
 
   return (
     <dialog style={{ maxWidth: "500px" }} ref={dlgRef}>
-      <div className="dialog-title" id="title">{title}</div>
+      <div className="dialog-title"><p id="title">{title}</p></div>
       <div className="dialog-content" style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
         <p>{message}</p>
         <DialogButtons onPress={(btn: string) => mgr.submit(btn == "yes")} show={["yes", "no"]} />

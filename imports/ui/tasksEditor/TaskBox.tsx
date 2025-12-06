@@ -3,6 +3,7 @@ import React, { useRef } from "react";
 import type { Task } from "/imports/data/tasks/Task";
 import { ConfirmDlg } from "/imports/ui/util/dialog/ConfirmDlg";
 import { EditTaskDlg } from "./EditTaskDlg";
+import { ArrowBack, ArrowForward, Delete, Edit } from "@mui/icons-material";
 
 export interface EditInfo {
   type: "delete" | "update";
@@ -65,32 +66,19 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
     <div className="task-box">
       <div className="top-bar">
         <div className="toolbar buttons">
-          <button data-id="btnMoveLeft" onClick={onButtonClicked}
-          >&lt;-</button>
-          <button data-id="btnEdit" onClick={onButtonClicked}>E</button>
-          <button data-id="btnDelete" onClick={onButtonClicked}>D</button>
+          <button data-id="btnMoveLeft" style={{ fontSize: "12px" }} onClick={onButtonClicked}
+          ><ArrowBack fontSize="small" /></button>
+          <button data-id="btnEdit" onClick={onButtonClicked}><Edit fontSize="small" /></button>
+          <button data-id="btnDelete" onClick={onButtonClicked}><Delete fontSize="small" /></button>
           <button data-id="btnMoveRight" onClick={onButtonClicked}
-          >-&gt;</button>
+          ><ArrowForward fontSize="small" /></button>
         </div>
 
       </div>
       <h3>{task.title}</h3>
       <p className="description">{task.description}</p>
       <ConfirmDlg myRef={confirmDlg} />
-      <EditTaskDlg myRef={editDlg} task={task} onChange={data => onChange({ type: "update", data })} />
+      <EditTaskDlg mode={"edit"} myRef={editDlg} task={task} onChange={data => onChange({ type: "update", data })} />
     </div>
   );
 }
-
-{/* <style>
-  
-  .buttons {
-    display: flex;
-  justify-content: center;
-  gap: 1px;
-  }
-  .description {
-    max - height: 100px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-   */}

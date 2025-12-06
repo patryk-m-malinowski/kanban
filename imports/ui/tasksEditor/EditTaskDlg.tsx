@@ -25,7 +25,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
 
   return (
     <dialog ref={dlgRef}>
-      <div className="dialog-title" id="title">New Task</div>
+      <div className="dialog-title"><p id="title">New Task</p></div>
       <div className="dialog-content">
         {task ?
           <div>

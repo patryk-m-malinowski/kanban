@@ -1,11 +1,12 @@
+import { Check, Close } from "@mui/icons-material";
 import React from "react";
 
 const BUTTON_INFOS = {
-  ok: { label: "OK" },
-  cancel: { label: "Cancel" },
-  yes: { label: "Yes" },
-  no: { label: "No" },
-  close: { label: "Close" },
+  ok: { label: "OK", icon: Check },
+  cancel: { label: "Cancel", icon: Close },
+  yes: { label: "Yes", icon: Check },
+  no: { label: "No", icon: Close },
+  close: { label: "Close", icon: Close },
 };
 
 const BUTTON_IDS: ButtonKind[] = Object.keys(BUTTON_INFOS) as ButtonKind[];
@@ -26,7 +27,7 @@ export function DialogButtons({ show, onPress }: { show?: ButtonKind[], onPress:
             key={btn}
             className={`btn-${btn}`}
             onClick={() => onPress(btn)}
-          > {buttonInfo.label} </button>)
+          > <buttonInfo.icon /> {buttonInfo.label} </button>)
         })
       }
     </div>

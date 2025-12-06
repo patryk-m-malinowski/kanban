@@ -8,6 +8,18 @@ body {
   box-sizing: border-box;
 }
 
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+label {
+  margin: 5px;
+  user-select: none;
+}
+
 body {
   margin: 0;
   font-family: avenir;
@@ -82,7 +94,7 @@ body {
 
 .field {
   padding: 0.5rem;
-  border-radius: 10px;
+  border-radius: 5px;
   border: 1px solid #ccc;
 }
 
@@ -90,7 +102,6 @@ input.field,
 button,
 .combobox__input {
   max-height: 35px;
-  height: 100%;
 }
 
 @media screen and (max-width: 1000px) {
@@ -207,13 +218,13 @@ dialog {
   background-color: var(--color-background);
 }
 dialog .dialog-title {
-  padding: 10px;
+  padding: 5px;
   font-weight: bold;
   color: white;
   background-color: var(--color-header);
 }
 dialog .dialog-content {
-  padding: 10px;
+  padding: 5px;
 }
 
 dialog[open] {
