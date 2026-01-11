@@ -2,8 +2,8 @@
 import React, { useRef } from "react";
 import type { Task } from "/imports/data/tasks/Task";
 import { ConfirmDlg } from "/imports/ui/util/dialog/ConfirmDlg";
-import { EditTaskDlg } from "./EditTaskDlg";
 import { ArrowBack, ArrowForward, Delete, Edit } from "@mui/icons-material";
+import { EditTaskDlgContext } from "./TasksEditor";
 
 export interface EditInfo {
   type: "delete" | "update";
@@ -26,7 +26,6 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
   }
 
   let confirmDlg: React.MutableRefObject<any> = useRef(null);//todo: fix type
-  let editDlg: React.MutableRefObject<any> = useRef(null);//todo: fix type
 
 
   async function deleteTask() {
@@ -37,6 +36,8 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
       onChange({ type: "delete" });
     }
   }
+
+  let { open: editDlgOpen } = React.useContext(EditTaskDlgContext);
 
   function onButtonClicked(evt: any) {
     let source = evt.currentTarget;
@@ -51,7 +52,7 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
         moveTaskRight();
         break;
       case "btnEdit": {
-        editDlg.current.open(task);
+        editDlgOpen(task);
         break;
       }
 
@@ -78,7 +79,6 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
       <h3>{task.title}</h3>
       <p className="description">{task.description}</p>
       <ConfirmDlg myRef={confirmDlg} />
-      <EditTaskDlg mode={"edit"} myRef={editDlg} task={task} onChange={data => onChange({ type: "update", data })} />
     </div>
   );
 }

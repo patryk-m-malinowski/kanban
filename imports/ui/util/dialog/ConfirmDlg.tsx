@@ -1,33 +1,35 @@
 import React, { useImperativeHandle, useRef, useState } from "react";
-import { DialogManager } from "./DialogManager";
 import { DialogButtons } from "./DialogButtons";
+import { SubmittableDlgApi, SumbittableDlg } from "./SubmittableDlg";
 
-export function ConfirmDlg({ myRef }: { myRef: React.MutableRefObject<any> }) {
+export interface ConfirmDlgApi {
+  open(title: string, message: string): Promise<boolean>;
+}
+
+
+export function ConfirmDlg({ myRef }: { myRef: React.MutableRefObject<ConfirmDlgApi> }) {
   let [title, setTitle] = useState("Confirm");
   let [message, setMessage] = useState("Are you sure?");
 
 
-  let dlgRef: React.MutableRefObject<HTMLDialogElement> = useRef(null) as any;
-  let [mgr]: [DialogManager<boolean>] = useState(new DialogManager(dlgRef as any)) as any;
+  let dlgRef: React.MutableRefObject<SubmittableDlgApi<boolean> | null> = useRef(null);
 
   useImperativeHandle(myRef, () => {
     return {
-      open(title: string, message: string): Promise<boolean> {
+      async open(title: string, message: string): Promise<boolean> {
         setTitle(title)
         setMessage(message);
-        return mgr.open();
+        let result = await dlgRef.current!.open();
+        return result || false;
       }
     }
   });
 
-
-  return (
-    <dialog style={{ maxWidth: "500px" }} ref={dlgRef}>
-      <div className="dialog-title"><p id="title">{title}</p></div>
-      <div className="dialog-content" style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-        <p>{message}</p>
-        <DialogButtons onPress={(btn: string) => mgr.submit(btn == "yes")} show={["yes", "no"]} />
-      </div>
-    </dialog>
-  );
+  return <SumbittableDlg<boolean> myRef={dlgRef}>
+    <div className="dialog-title"><p id="title">{title}</p></div>
+    <div className="dialog-content" style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+      <p>{message}</p>
+      <DialogButtons onPress={(btn: string) => dlgRef.current!.submit(btn == "yes")} show={["yes", "no"]} />
+    </div>
+  </SumbittableDlg>;
 }

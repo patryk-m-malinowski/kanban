@@ -1,18 +1,17 @@
 import { Meteor } from "meteor/meteor";
 import { useSubscribe, useTracker } from "meteor/react-meteor-data"
-import React, { useRef, useState } from "react";
+import React, { createContext, useRef, useState } from "react";
 
 import { TaskCollection } from "/imports/db/tasks/TaskCollection";
 import { TasksColumn } from "/imports/ui/tasksEditor/TasksColumn";
 import { TaskBox, type EditInfo } from "/imports/ui/tasksEditor/TaskBox";
-import { EditTaskDlg } from "/imports/ui/tasksEditor/EditTaskDlg";
+import { EditTaskDlg, EditTaskDlgApi } from "/imports/ui/tasksEditor/EditTaskDlg";
 
 import * as Dates from "/imports/util/Dates";
-import { WINDOW_DESKTOP_WIDTH } from "/imports/util/Geometry";
 import { Task } from "/imports/data/tasks/Task";
 import { Add } from "@mui/icons-material";
 
-
+export const EditTaskDlgContext = createContext<any>(null);
 
 export function TasksEditor() {
   let newTaskDlg: React.MutableRefObject<any> = useRef(null) as any;
@@ -41,10 +40,12 @@ export function TasksEditor() {
   let tasksInProgress = shownTasks?.filter((it) => it.status == "inProgress");
   let tasksDone = shownTasks?.filter((it) => it.status == "done");
 
-  let [isDesktop, setIsDesktop] = useState(window.innerWidth > WINDOW_DESKTOP_WIDTH);
-  window.addEventListener("resize", () => {
-    setIsDesktop(window.innerWidth > WINDOW_DESKTOP_WIDTH);
-  });
+  let editTaskDlg: React.MutableRefObject<EditTaskDlgApi | null> = useRef(null);
+  let [taskBeingEdited, setTaskBeingEdited] = useState<Task | null>(null);
+
+  if (taskBeingEdited) {
+    taskBeingEdited = (shownTasks?.find(t => t._id === taskBeingEdited!._id) || null);
+  }
 
   if (isLoading()) {
     return <div className="loading">Loading tasks...</div>;
@@ -76,32 +77,41 @@ export function TasksEditor() {
           justifyContent: "center",
           minWidth: "fit-content",
         }}>
-          <TasksColumn label="To Do" color="#fbd2d2">
-            {
-              tasksTodo.map(task => (
-                <TaskBox key={task._id} task={task} onChange={(change: EditInfo) => onTaskChange(task._id, change)} />
-              ))
+          <EditTaskDlgContext.Provider value={{
+            open: async (task: Task) => {
+              setTaskBeingEdited(task);
+              await editTaskDlg.current!.open();
+              setTaskBeingEdited(null);
             }
-          </TasksColumn>
-          <TasksColumn label="In Progress" color="#F9F4B5">
-            {
-              tasksInProgress.map(task => (
-                <TaskBox key={task._id} task={task} onChange={(change: EditInfo) => onTaskChange(task._id, change)} />
-              ))
-            }
-          </TasksColumn>
-          <TasksColumn label="Done" color="#bcecbc">
-            {
+          }}>
+            <TasksColumn label="To Do" color="#fbd2d2">
+              {
+                tasksTodo.map(task => (
+                  <TaskBox key={task._id} task={task} onChange={(change: EditInfo) => onTaskChange(task._id, change)} />
+                ))
+              }
+            </TasksColumn>
+            <TasksColumn label="In Progress" color="#F9F4B5">
+              {
+                tasksInProgress.map(task => (
+                  <TaskBox key={task._id} task={task} onChange={(change: EditInfo) => onTaskChange(task._id, change)} />
+                ))
+              }
+            </TasksColumn>
+            <TasksColumn label="Done" color="#bcecbc">
+              {
 
-              tasksDone.map(task => (
-                <TaskBox key={task._id} task={task} onChange={(change: EditInfo) => onTaskChange(task._id, change)} />
-              ))
-            }
-          </TasksColumn>
+                tasksDone.map(task => (
+                  <TaskBox key={task._id} task={task} onChange={(change: EditInfo) => onTaskChange(task._id, change)} />
+                ))
+              }
+            </TasksColumn>
+          </EditTaskDlgContext.Provider>
         </div>
       </div>
     </div>
     <div className="dialog-container">
+      <EditTaskDlg mode="edit" myRef={editTaskDlg} task={taskBeingEdited} onChange={data => onTaskChange(taskBeingEdited!._id, { type: "update", data })} />
       <EditTaskDlg mode="new" myRef={newTaskDlg} task={newTask} onChange={(change: Partial<Task>) => setNewTask(task => ({ ...task, ...change }))} />
     </div>
   </div>);
