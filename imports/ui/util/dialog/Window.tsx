@@ -114,8 +114,14 @@ export const Window = (props: WindowProps) => {
   };
 
   const onResizeMove = (e: MouseEvent) => {
-    const state = resizeState.current;
-    if (!state?.isResizing) return;
+    let state = resizeState.current;
+    if (process.env.NODE_ENV === "development") {
+      if (!state?.isResizing) {
+        throw new Error("Not resizing but received mouse move event");
+      }
+    }
+
+    state = state!;
 
     const dx = e.clientX - state.startX;
     const dy = e.clientY - state.startY;
@@ -231,14 +237,15 @@ export const Window = (props: WindowProps) => {
 
   const onWindowMount = (elem: HTMLDivElement) => {
     windowRef.current = elem;
-    if (needsCenter.current) {
-      center();
+    if (elem) {
+      if (needsCenter.current) {
+        center();
+        needsCenter.current = false;
+      }
+    } else {
       needsCenter.current = false;
     }
-    return () => {
-      windowRef.current = null;
-      needsCenter.current = false;
-    };
+
   }
 
   //API
