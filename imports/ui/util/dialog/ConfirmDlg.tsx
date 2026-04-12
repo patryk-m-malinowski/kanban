@@ -25,9 +25,8 @@ export function ConfirmDlg({ myRef }: { myRef: React.MutableRefObject<ConfirmDlg
     }
   });
 
-  return <SumbittableDlg<boolean> myRef={dlgRef}>
-    <div className="dialog-title"><p id="title">{title}</p></div>
-    <div className="dialog-content" style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+  return <SumbittableDlg<boolean> title={title} myRef={dlgRef}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
       <p>{message}</p>
       <DialogButtons onPress={(btn: string) => dlgRef.current!.submit(btn == "yes")} show={["yes", "no"]} />
     </div>

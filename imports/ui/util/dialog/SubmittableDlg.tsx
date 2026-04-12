@@ -1,4 +1,5 @@
-import React, { useRef, useState, useEffect, useImperativeHandle } from "react";
+import React, { useRef, useImperativeHandle } from "react";
+import { Window, WindowApi } from "./Window";
 
 
 export type SubmittableDlgApi<T> = {
@@ -18,41 +19,32 @@ export type SubmittableDlgApi<T> = {
  * @param param0 
  * @returns 
  */
-export function SumbittableDlg<T>({ myRef, children }: { myRef: React.MutableRefObject<SubmittableDlgApi<T> | null>, children: React.JSX.Element[] }) {
-  let [isOpen, setIsOpen] = useState(false);
+export function SumbittableDlg<T>({ myRef, children, title }: { myRef: React.MutableRefObject<SubmittableDlgApi<T> | null>, children: React.ReactNode, title: string }) {
   let resolveRef: React.MutableRefObject<typeof submit | null> = useRef(null);
 
-  let dlgRef: React.MutableRefObject<HTMLDialogElement | null> = useRef(null);
+  let dlgRef: React.MutableRefObject<WindowApi | null> = useRef(null);
 
 
   function submit(result: T | null) {
     resolveRef.current!(result);
     resolveRef.current = null;
-    setIsOpen(false);
+    dlgRef.current!.close();
   }
 
   async function open(): Promise<T | null> {
-    setIsOpen(true);
+    dlgRef.current!.open();
     return new Promise(resolve => {
       resolveRef.current = resolve;
     });
   }
-
-  useEffect(() => {
-    if (isOpen) {
-      dlgRef.current!.showModal();
-    } else {
-      dlgRef.current?.close();
-    }
-  }, [isOpen]);
 
   useImperativeHandle(myRef, () => ({
     open,
     submit
   }));
 
-  return isOpen ? <dialog ref={dlgRef} onClose={() => submit(null)}>
+  return <Window title={title} myRef={dlgRef}>
     {children}
-  </dialog> : null;
+  </Window>;
 
 }

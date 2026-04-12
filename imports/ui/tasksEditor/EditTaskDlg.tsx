@@ -26,9 +26,8 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
   let [description, setDescription] = useBlockInbound(task?.description || "", (value) => onChange?.(({ description: value })));
 
   return (
-    <SumbittableDlg<Task> myRef={dlgRef}>
-      <div className="dialog-title"><p id="title">New Task</p></div>
-      <div className="dialog-content">
+    <SumbittableDlg<Task> title="New Task" myRef={dlgRef}>
+      <div className="content">
         <div>
           <p>Title:</p>
           <input className="field" value={title} onChange={evt => setTitle(evt.target.value)} />

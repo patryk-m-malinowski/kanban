@@ -1,0 +1,23 @@
+@mixin window {
+  .blocker {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .window-elem {
+    border: 2px solid black;
+    border-radius: 5px;
+
+    .header {
+      font-weight: bold;
+      padding: 10px;
+      color: var(--color-text-on-header);
+      background-color: var(--color-header);
+    }
+
+    .content {
+      padding: 10px;
+      background-color: var(--color-background);
+    }
+  }
+
+}

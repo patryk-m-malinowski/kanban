@@ -1,9 +1,5 @@
 //BASICS
-body {
-  --color-background: #fff;
-  --color-header: #d44d20;
-  --color-header-selected: #e17f45;
-}
+@import "window";
 
 * {
   box-sizing: border-box;
@@ -245,28 +241,8 @@ input.field:read-only {
 
 
 //DIALOG
-dialog {
-  flex-direction: column;
-  padding: 0;
-  border: 2px solid black;
-  border-radius: 5px;
-  background-color: var(--color-background);
-
-  .dialog-title {
-    padding: 5px;
-    font-weight: bold;
-    color: white;
-    background-color: var(--color-header);
-  }
-
-  .dialog-content {
-    padding: 5px;
-  }
-
-}
-
-dialog[open] {
-  display: flex;
+.window {
+  @include window;
 }
 
 .dialog-toolbar {
