@@ -45,7 +45,6 @@ export function useBlockInbound(value: string, changeValue?: (value: string) => 
     //@ts-ignore
     timer.current = setTimeout(() => {
       blocking.current = false;
-      console.log("committing");
       setInternal(value);
     }, 2000);
     changeValue?.(value);

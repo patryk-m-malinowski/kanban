@@ -58,9 +58,12 @@ type WindowProps = {
   initHeight?: string | number;
   isOpen?: boolean;
   myRef: React.Ref<WindowApi>;
+  resizable?: boolean;
+  draggable?: boolean;
 };
 
 export const Window = (props: WindowProps) => {
+  let draggable = props.draggable ?? true;
   //PROPERTIES
   let windowRef: React.MutableRefObject<HTMLDivElement | null> = useRef(null);
   let dragState: React.MutableRefObject<DragState | null> = useRef(null);
@@ -182,23 +185,26 @@ export const Window = (props: WindowProps) => {
   };
 
 
+
   const onMouseMoveDialog = (e: React.MouseEvent<HTMLDivElement>) => {
-    const within = (value: number, target: number, tolerance: number) => Math.abs(value - target) < tolerance;
-    let { top, left, bottom, right } = windowRef.current!.getBoundingClientRect();
+    if (props.resizable) {
+      const within = (value: number, target: number, tolerance: number) => Math.abs(value - target) < tolerance;
+      let { top, left, bottom, right } = windowRef.current!.getBoundingClientRect();
 
-    let cursor = "";
+      let cursor = "";
 
-    if (within(e.clientY, top, EDGE_SIZE)) {
-      cursor += "n";
-    } else if (within(e.clientY, bottom, EDGE_SIZE)) {
-      cursor += "s";
+      if (within(e.clientY, top, EDGE_SIZE)) {
+        cursor += "n";
+      } else if (within(e.clientY, bottom, EDGE_SIZE)) {
+        cursor += "s";
+      }
+      if (within(e.clientX, left, EDGE_SIZE)) {
+        cursor += "w";
+      } else if (within(e.clientX, right, EDGE_SIZE)) {
+        cursor += "e";
+      }
+      windowRef.current!.style.cursor = cursor.length ? cursor + "-resize" : "default";
     }
-    if (within(e.clientX, left, EDGE_SIZE)) {
-      cursor += "w";
-    } else if (within(e.clientX, right, EDGE_SIZE)) {
-      cursor += "e";
-    }
-    windowRef.current!.style.cursor = cursor.length ? cursor + "-resize" : "default";
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -270,10 +276,10 @@ export const Window = (props: WindowProps) => {
     <div className="window-elem"
       ref={onWindowMount}
       style={{ position: "absolute", display: "flex", flexDirection: "column" }}
-      onMouseDown={onResizeMouseDown}>
+      onMouseDown={props.resizable ? onResizeMouseDown : undefined}>
       <div className="header"
         style={{ flex: 0 }}
-        onMouseDown={onMouseDownHeader}>
+        onMouseDown={draggable ? onMouseDownHeader : undefined}>
         {props.title}
       </div>
       <div className="content" style={{ flex: 1 }}>

@@ -14,12 +14,18 @@ export type SubmittableDlgApi<T> = {
   submit(result: T | null): void;
 }
 
+interface Props<T> {
+  myRef: React.MutableRefObject<SubmittableDlgApi<T> | null>;
+  children: React.ReactNode;
+  title: string;
+}
+
 /**
  * A dialog with a nice promise API for opening and submitting.
  * @param param0 
  * @returns 
  */
-export function SumbittableDlg<T>({ myRef, children, title }: { myRef: React.MutableRefObject<SubmittableDlgApi<T> | null>, children: React.ReactNode, title: string }) {
+export function SumbittableDlg<T>({ myRef, children, title }: Props<T>) {
   let resolveRef: React.MutableRefObject<typeof submit | null> = useRef(null);
 
   let dlgRef: React.MutableRefObject<WindowApi | null> = useRef(null);
