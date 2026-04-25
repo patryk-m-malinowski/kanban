@@ -7,7 +7,7 @@ export interface ConfirmDlgApi {
 }
 
 
-export function ConfirmDlg({ myRef }: { myRef: React.MutableRefObject<ConfirmDlgApi> }) {
+export function ConfirmDlg({ myRef }: { myRef: React.MutableRefObject<ConfirmDlgApi | null> }) {
   let [title, setTitle] = useState("Confirm");
   let [message, setMessage] = useState("Are you sure?");
 

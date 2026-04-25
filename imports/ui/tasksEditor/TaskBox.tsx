@@ -1,10 +1,10 @@
 
-import React, { useRef } from "react";
+import React, { useContext } from "react";
 import type { Task } from "/imports/data/tasks/Task";
-import { ConfirmDlg } from "/imports/ui/util/dialog/ConfirmDlg";
 import { ArrowBack, ArrowForward, Delete, Edit } from "@mui/icons-material";
 import { EditTaskDlgContext } from "./TasksEditor";
 import Tippy from '@tippyjs/react';
+import { CommonDialogsApi, CommonDialogsContext } from "/imports/ui/util/dialog/CommonDialogs";
 
 export interface EditInfo {
   type: "delete" | "update";
@@ -26,11 +26,12 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
     }
   }
 
-  let confirmDlg: React.MutableRefObject<any> = useRef(null);//todo: fix type
+
+  let dialogsApi = useContext<CommonDialogsApi>(CommonDialogsContext);
 
 
   async function deleteTask() {
-    let confirm = await confirmDlg.current.open("Delete Task",
+    let confirm = await dialogsApi.showConfirmation("Delete Task",
       "Are you sure you want to delete this task? (title: " + task.title + ")",
     );
     if (confirm) {
@@ -90,7 +91,6 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
       </div>
       <h3>{task.title}</h3>
       <p className="description">{task.description}</p>
-      <ConfirmDlg myRef={confirmDlg} />
     </div>
   );
 }
