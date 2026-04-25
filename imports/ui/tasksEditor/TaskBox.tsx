@@ -4,6 +4,7 @@ import type { Task } from "/imports/data/tasks/Task";
 import { ConfirmDlg } from "/imports/ui/util/dialog/ConfirmDlg";
 import { ArrowBack, ArrowForward, Delete, Edit } from "@mui/icons-material";
 import { EditTaskDlgContext } from "./TasksEditor";
+import Tippy from '@tippyjs/react';
 
 export interface EditInfo {
   type: "delete" | "update";
@@ -67,12 +68,23 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
     <div className="task-box">
       <div className="top-bar">
         <div className="toolbar buttons">
-          <button data-id="btnMoveLeft" style={{ fontSize: "12px" }} onClick={onButtonClicked}
-          ><ArrowBack fontSize="small" /></button>
-          <button data-id="btnEdit" onClick={onButtonClicked}><Edit fontSize="small" /></button>
-          <button data-id="btnDelete" onClick={onButtonClicked}><Delete fontSize="small" /></button>
-          <button data-id="btnMoveRight" onClick={onButtonClicked}
-          ><ArrowForward fontSize="small" /></button>
+          <Tippy content="Move to left column">
+            <button data-id="btnMoveLeft" style={{ fontSize: "12px" }} onClick={onButtonClicked} disabled={task.status == "todo"}>
+              <ArrowBack fontSize="small" />
+            </button>
+          </Tippy>
+          <Tippy content="Edit task">
+            <button data-id="btnEdit" onClick={onButtonClicked}><Edit fontSize="small" /></button>
+          </Tippy>
+          <Tippy content="Move to right column">
+            <button data-id="btnDelete" onClick={onButtonClicked}><Delete fontSize="small" /></button>
+          </Tippy>
+          <Tippy content="Move to right column">
+            <button data-id="btnMoveRight" onClick={onButtonClicked} disabled={task.status == "done"}>
+              <ArrowForward fontSize="small" />
+            </button>
+          </Tippy>
+
         </div>
 
       </div>
