@@ -37,7 +37,7 @@ export const UserEditor = (props: { value: User }) => {
         <GroupBox label={"Details"}>
           <form>
             <label>Username:</label>
-            <input readOnly={true} type="text" value={value.emails?.[0]?.address} className="field" />
+            <input readOnly={true} type="text" value={value.username} className="field" />
             <label>Date Joined:</label>
             <DateViewer value={value.profile.dateJoined} />
           </form>

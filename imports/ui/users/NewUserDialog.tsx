@@ -19,14 +19,14 @@ export const NewUserDialog = (props: Props) => {
   let user: NewUser = { profile: {} } as NewUser;
 
   let dialog: React.MutableRefObject<SubmittableDlgApi<void> | null> = useRef(null);
-  let [email, setEmail] = useState("");
+  let [username, setUsername] = useState("");
   let [password, setPassword] = useState("");
   let [confirmPassword, setConfirmPassword] = useState("");
   let [errorMessage, setErrorMessage] = useState("");
 
   const onSubmit = async () => {
-    if (!email) {
-      setErrorMessage("Email is required.");
+    if (!username) {
+      setErrorMessage("Username is required.");
       return;
     }
     if (!password) {
@@ -39,7 +39,7 @@ export const NewUserDialog = (props: Props) => {
     }
 
     let result = await Meteor.callAsync("users.createUser", {
-      email,
+      username,
       password,
       profile: {
         name: "Lord of Support"
@@ -55,7 +55,7 @@ export const NewUserDialog = (props: Props) => {
 
   useImperativeHandle(props.myRef, () => ({
     open(): void {
-      setEmail("");
+      setUsername("");
       setPassword("");
       setConfirmPassword("");
       setErrorMessage("");
@@ -64,8 +64,8 @@ export const NewUserDialog = (props: Props) => {
   }));
 
   return <SumbittableDlg title="New User" myRef={dialog}>
-    <p>Email:</p>
-    <input className="field" value={email} onChange={evt => setEmail(evt.target.value)} />
+    <p>Username:</p>
+    <input className="field" value={username} onChange={evt => setUsername(evt.target.value)} />
     <p>Password:</p>
     <input className="field" type="password" value={password} onChange={evt => setPassword(evt.target.value)} />
     <p>Confirm Password:</p>

@@ -40,16 +40,16 @@ Meteor.methods({
     await Accounts.setPasswordAsync(id, password, { logout: false });
   },
 
-  "users.registerUser": async function ({ email, password, profile }): Promise<string | null> {
+  "users.registerUser": async function ({ username, password, profile }): Promise<string | null> {
     profile ??= {};
     profile.dateJoined = new Date();
-    await Accounts.createUserAsync({ email: email, password, profile });
-    return null;
+    let userId = await Accounts.createUserAsync({ username, password, profile });
+    return userId;
   },
 
-  "users.createUser": async function ({ email, password, profile }): Promise<{ error: string | null, result: string | null }> {
+  "users.createUser": async function ({ username, password, profile }): Promise<{ error: string | null, result: string | null }> {
     try {
-      let id = await Accounts.createUserAsync({ email: email, password, profile });
+      let id = await Accounts.createUserAsync({ username, password, profile });
       return { result: id, error: null };
     } catch (e) {
       return { error: (e as any).message, result: null };

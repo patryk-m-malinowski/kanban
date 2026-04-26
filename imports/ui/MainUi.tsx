@@ -39,10 +39,6 @@ export const MainUi = () => {
 
   let username = user?.username ?? null;
 
-  if (username === undefined) {
-    return null;
-  }
-
   return (
     <div id="app" style={{ display: "flex", flexDirection: "column", maxHeight: "100%" }} className="container">
       <div className="header">

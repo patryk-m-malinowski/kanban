@@ -1,6 +1,6 @@
 import type { UserProfile } from "./UserProfile";
 export interface NewUser {
-  email: string;
+  username: string;
   password: string;
   profile: UserProfile;
 }

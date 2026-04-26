@@ -24,13 +24,9 @@ export const UsersEditor = () => {
    * All users shown in the table
    */
   let users: User[] = Meteor.users.find().fetch() as User[];
-  users.forEach((u) => {
-    u.emails = u.emails ?? [];
-    u.profile.name = u.profile.name ?? "(no name)";
-  });
 
   users.sort((a, b) => {
-    return a.profile.name.localeCompare(b.profile.name);
+    return a.username!.localeCompare(b.username!);
   });
 
   if (loading()) {
@@ -39,10 +35,10 @@ export const UsersEditor = () => {
 
   const COLUMNS: Column<User>[] = [
     {
-      key: "email",
-      title: "Email",
+      key: "username",
+      title: "Username",
       //@ts-ignore
-      value: (user: User) => user.emails[0].address,//TODO we will replace emails with usernames
+      value: (user: User) => user.username,
       sortable: true,
     },
   ];

@@ -66,7 +66,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
         <GroupBox label={"Details"}>
           <form>
             <label>Username:</label>
-            <input className="field" readOnly={true} value={value.emails[0].address} />
+            <input className="field" readOnly={true} value={value.username} />
             <label>Date Joined:</label>
             <input
               className="field"

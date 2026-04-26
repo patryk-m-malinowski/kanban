@@ -4,7 +4,7 @@ import HeaderLeft from "./HeaderLeft";
 import { useNavigate } from "react-router";
 
 export const LoginForm = () => {
-  let [email, setEmail] = useState("");
+  let [username, setUsername] = useState("");
   let [password, setPassword] = useState("");
   let [errorMessage, setErrorMessage] = useState("");
   let navigate = useNavigate();
@@ -13,7 +13,7 @@ export const LoginForm = () => {
     event.preventDefault();
     setErrorMessage("");
     let loginError = await new Promise((resolve, reject) => {
-      Meteor.loginWithPassword({ email }, password, (error) => {
+      Meteor.loginWithPassword({ username }, password, (error) => {
         if (error) {
           resolve(error);
         } else {
@@ -49,12 +49,13 @@ export const LoginForm = () => {
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        gap: "10px"
+        gap: "10px",
+        maxWidth: "300px"
       }}>
         <h2 style={{ textAlign: "center" }}>Log In</h2>
         <form style={{ maxWidth: "500px" }} onSubmit={onSubmit} action="/" method="POST">
-          <label>Email:</label>
-          <input className="field" name="username" value={email} required onChange={evt => setEmail(evt.target.value)} />
+          <label>Username:</label>
+          <input className="field" name="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
           <label>Password:</label>
           <input className="field" name="password" type="password" value={password} required onChange={evt => setPassword(evt.target.value)} />
           <button style={{ gridColumn: "span 2" }} type="submit">Go!</button>

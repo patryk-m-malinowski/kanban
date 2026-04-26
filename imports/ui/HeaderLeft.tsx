@@ -10,7 +10,7 @@ export const HeaderLeft = ({ username }: { username: string | null }) => {
       <div className="display-mobile">
         <h1 className="title-text">Pomidor</h1>
       </div>
-      {username && <p className="welcome-text">Welcome, {username}!</p>}
+      {username && <p className="welcome-text">Welcome, {username}</p>}
     </div>
   );
 };
