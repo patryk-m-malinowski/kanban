@@ -1,0 +1,64 @@
+import { Meteor } from "meteor/meteor";
+import React, { useState } from "react";
+import HeaderLeft from "./HeaderLeft";
+
+export const LoginForm = () => {
+  let [email, setEmail] = useState("");
+  let [password, setPassword] = useState("");
+  let [errorMessage, setErrorMessage] = useState("");
+
+  async function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    setErrorMessage("");
+    let loginError = await new Promise((resolve, reject) => {
+      Meteor.loginWithPassword({ email }, password, (error) => {
+        if (error) {
+          resolve(error);
+        } else {
+          resolve(null);
+        }
+      });
+    });
+
+    if (loginError) {
+      setErrorMessage("Login Failed. Please try again.");
+    }
+  }
+
+  function register() {
+    //todo
+  }
+
+  return (<><div className="header">
+    <HeaderLeft username={null} />
+  </div>
+    <div className="login-form-outer box" style={{
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      height: "100%"
+    }}>
+      <div className="loginWindow" style={{
+        border: "1px solid black",
+        borderRadius: "5px",
+        padding: "10px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        gap: "10px"
+      }}>
+        <h2 style={{ textAlign: "center" }}>Log In</h2>
+        <form style={{ maxWidth: "500px" }} onSubmit={onSubmit} action="/" method="POST">
+          <label>Email:</label>
+          <input className="field" name="username" value={email} required onChange={evt => setEmail(evt.target.value)} />
+          <label>Password:</label>
+          <input className="field" name="password" type="password" value={password} required onChange={evt => setPassword(evt.target.value)} />
+          <button style={{ gridColumn: "span 2" }} type="submit">Go!</button>
+          <button style={{ gridColumn: "span 2" }} className="extra" onClick={register}> Register</button>
+        </form>
+        {errorMessage && <p className="error-message">{errorMessage}</p>}
+      </div>
+    </div></>);
+}
+
+export default LoginForm;

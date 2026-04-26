@@ -32,7 +32,7 @@ select {
 }
 
 //non-theme
-.form {
+form {
   @media screen and (max-width: 1000px) {
     width: 100%;
     display: flex;
@@ -51,7 +51,7 @@ select {
   row-gap: 10px;
 }
 
-.form p {
+form label {
   @media screen and (max-width: 1000px) {
     text-align: left;
   }

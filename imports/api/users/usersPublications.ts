@@ -1,12 +1,12 @@
 import { Meteor } from "meteor/meteor";
 import type { User } from "/imports/data/users/User";
 
-Meteor.publish("users.allUsers", function () {
+Meteor.publish("users.allUsers", async function () {
   if (!this.userId) {
     return;
   }
 
-  let user = Meteor.users.findOne(this.userId) as unknown as User;
+  let user = await Meteor.users.findOneAsync(this.userId) as unknown as User;
   if (user.profile.isAdmin) {
     return Meteor.users.find({});
   } else {

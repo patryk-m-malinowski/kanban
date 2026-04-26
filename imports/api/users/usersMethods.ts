@@ -40,24 +40,15 @@ Meteor.methods({
     await Accounts.setPasswordAsync(id, password, { logout: false });
   },
 
-  "users.registerUser": async function ({ email, password, profile, token }): Promise<string | null> {
-    let tokenData = await RegistrationTokensCollection.findOneAsync(token);
-    if (!tokenData) {
-      return "Registration token not found";
-    }
+  "users.registerUser": async function ({ email, password, profile }): Promise<string | null> {
     profile.dateJoined = new Date();
-    profile.isAdmin = !!tokenData.profile.isAdmin;
-    await Accounts.createUserAsync({ email, password, profile });
-    RegistrationTokensCollection.remove(token);
+    await Accounts.createUserAsync({ email: email, password, profile });
     return null;
   },
 
   "users.createUser": async function ({ email, password, profile }): Promise<{ error: string | null, result: string | null }> {
-    if (!isAdmin()) {
-      throw new Meteor.Error("not-authorized");
-    }
     try {
-      let id = await Accounts.createUserAsync({ email, password, profile });
+      let id = await Accounts.createUserAsync({ email: email, password, profile });
       return { result: id, error: null };
     } catch (e) {
       return { error: (e as any).message, result: null };

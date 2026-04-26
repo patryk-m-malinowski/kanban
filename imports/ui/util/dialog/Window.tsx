@@ -292,3 +292,5 @@ export const Window = (props: WindowProps) => {
     isOpen ? createPortal(render(), document.getElementById("window-portal")!) : null
   )
 }
+
+export default Window;

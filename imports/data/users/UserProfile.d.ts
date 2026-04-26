@@ -7,11 +7,5 @@ export type MembershipHistory = {
 export interface UserProfile {
   isAdmin: boolean;
   name: string;
-  surname: string;
   dateJoined: Date;
-  address: string;
-  phone: string;
-  carReg: string;
-  isResident: boolean;
-  membershipHistory: MembershipHistory;
 }

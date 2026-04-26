@@ -48,6 +48,12 @@
   background-color: var(--color-background);
 }
 
+@media screen and (maxWidth: 1000px) {
+  .login-form-outer {
+    align-items: flex-start;
+  }
+}
+
 .tasks-editor .task-box {
   background-color: white;
   border-radius: 5px;

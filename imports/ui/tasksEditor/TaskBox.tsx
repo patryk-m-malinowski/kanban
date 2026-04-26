@@ -29,7 +29,6 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
 
   let dialogsApi = useContext<CommonDialogsApi>(CommonDialogsContext);
 
-
   async function deleteTask() {
     let confirm = await dialogsApi.showConfirmation("Delete Task",
       "Are you sure you want to delete this task? (title: " + task.title + ")",
@@ -77,7 +76,7 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
           <Tippy content="Edit task">
             <button data-id="btnEdit" onClick={onButtonClicked}><Edit fontSize="small" /></button>
           </Tippy>
-          <Tippy content="Move to right column">
+          <Tippy content="Delete Task">
             <button data-id="btnDelete" onClick={onButtonClicked}><Delete fontSize="small" /></button>
           </Tippy>
           <Tippy content="Move to right column">
