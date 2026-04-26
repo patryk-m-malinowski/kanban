@@ -1,11 +1,13 @@
 import { Meteor } from "meteor/meteor";
 import React, { useState } from "react";
 import HeaderLeft from "./HeaderLeft";
+import { useNavigate } from "react-router";
 
 export const LoginForm = () => {
   let [email, setEmail] = useState("");
   let [password, setPassword] = useState("");
   let [errorMessage, setErrorMessage] = useState("");
+  let navigate = useNavigate();
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -15,6 +17,7 @@ export const LoginForm = () => {
         if (error) {
           resolve(error);
         } else {
+          navigate("/app");
           resolve(null);
         }
       });
@@ -26,12 +29,13 @@ export const LoginForm = () => {
   }
 
   function register() {
-    //todo
+    navigate("/register");
   }
 
-  return (<><div className="header">
-    <HeaderLeft username={null} />
-  </div>
+  return (<>
+    <div className="header">
+      <HeaderLeft username={null} />
+    </div>
     <div className="login-form-outer box" style={{
       display: "flex",
       justifyContent: "center",

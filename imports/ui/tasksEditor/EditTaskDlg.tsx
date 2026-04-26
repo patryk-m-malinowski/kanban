@@ -27,32 +27,32 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
 
   return (
     <SumbittableDlg<Task> title="New Task" myRef={dlgRef}>
-      <div className="content">
-        <div>
-          <p>Title:</p>
+      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <form className="vbox">
+          <label>Title:</label>
           <input className="field" value={title} onChange={evt => setTitle(evt.target.value)} />
-          <p>Extended Description (optional):</p>
+          <label>Extended Description (optional):</label>
           <textarea
             className="field"
             style={{ minHeight: "200px" }}
             value={description}
             onChange={evt => setDescription(evt.target.value)}
           />
-        </div>
-        {
-          error ?
-            <p className="error-message">{error}</p>
-            : null
-        }
+          {
+            error ?
+              <p className="error-message">{error}</p>
+              : null
+          }
+        </form>
+        <DialogButtons show={mode == "new" ? ["ok", "cancel"] : ["close"]} onPress={(btn: string) => {
+          if (btn == "cancel") return dlgRef.current!.submit(null);
+          if (!title) {
+            setError("Name is required");
+            return;
+          }
+          dlgRef.current!.submit(task);
+        }} />
       </div>
-      <DialogButtons show={mode == "new" ? ["ok", "cancel"] : ["close"]} onPress={(btn: string) => {
-        if (btn == "cancel") return dlgRef.current!.submit(null);
-        if (!title) {
-          setError("Name is required");
-          return;
-        }
-        dlgRef.current!.submit(task);
-      }} />
     </SumbittableDlg>
   )
 }

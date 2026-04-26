@@ -64,12 +64,6 @@ export const DoveTable = (props: Props) => {
       : (row as any)[col.value as string];
   }
 
-  useEffect(() => {
-    props.onChangeSelectedRows?.(
-      rows.filter((row) => !!props.selectedRows?.find((it) => idFunction(it) == idFunction(row))),
-    );
-  }, [props.rows]);
-
   return <div className="dove-table" style={{ overflowY: "auto", maxHeight: props.maxHeight }}>
     <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
       <thead style={{ width: "100%", position: "sticky", top: 0 }}>
@@ -87,7 +81,7 @@ export const DoveTable = (props: Props) => {
             ? "selected"
             : ""}
         >
-          {columns.map((column) => <td style={{ textAlign: "left", width: "25%" }}>{getValueAtCol(column, row)}</td>)}
+          {columns.map((column) => <td key={null} style={{ textAlign: "left", width: "25%" }}>{getValueAtCol(column, row)}</td>)}
         </tr>)}
       </tbody>
     </table>

@@ -41,7 +41,11 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
   }
 
   return <>
-    <div id="editor" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+    <div style={{
+      display: "flex",
+      flexDirection: "column",
+      gap: "1rem"
+    }}>
       <div className="toolbar">
         <button onClick={changePassword}><Key />Change Password</button>
         <button
@@ -58,23 +62,18 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
           }}><Close />{"Delete Account"}</button>
         <button onClick={onLogoutClicked}><Logout />Log Out</button>
       </div>
-    </div>
-    <div style={{
-      display: "flex",
-      gap: "1rem"
-    }}>
       <div style={{ maxWidth: 400 }}>
         <GroupBox label={"Details"}>
-          <div className="form">
-            <p>Username:</p>
+          <form>
+            <label>Username:</label>
             <input className="field" readOnly={true} value={value.emails[0].address} />
-            <p>Date Joined:</p>
+            <label>Date Joined:</label>
             <input
               className="field"
               readOnly={true}
               value={dayjs(value.profile.dateJoined).format("DD/MM/YYYY")}
             />
-          </div>
+          </form>
         </GroupBox>
       </div>
     </div>

@@ -3,13 +3,13 @@ import type { User } from "/imports/data/users/User";
 export let value: User;
 import GroupBox from "/imports/ui/util/GroupBox";
 import DateViewer from "/imports/ui/util/DateViewer";
-import { useContext } from "react";
-import { CommonDialogsContext } from "../util/dialog/CommonDialogs";
-import { Masks } from "@mui/icons-material";
+import React, { useContext } from "react";
+import { CommonDialogsApi, CommonDialogsContext } from "../util/dialog/CommonDialogs";
+import { AdminPanelSettings } from "@mui/icons-material";
 
 export const UserEditor = (props: { value: User }) => {
   let { value } = props;
-  let dlgContext = useContext(CommonDialogsContext);
+  let dlgContext: CommonDialogsApi = useContext(CommonDialogsContext);
   let currentUser: Meteor.User | null = Meteor.user();
   return <>
     <div style={{
@@ -21,7 +21,7 @@ export const UserEditor = (props: { value: User }) => {
         <button
           disabled={!!(currentUser && props.value._id === currentUser._id)}
           onClick={async () => {
-            let choice = await dlgContext.showConfirm(
+            let choice = await dlgContext.showConfirmation("Impersonate User",
               "Are you sure you want to impersonate this user?",
             );
             if (!choice) return;
@@ -30,18 +30,17 @@ export const UserEditor = (props: { value: User }) => {
             Meteor.connection.setUserId(value._id);
             Meteor.call("users.impersonate", value._id);
           }}>
-          <Masks />Impersonate
+          <AdminPanelSettings />Impersonate
         </button>
       </div>
       <div style={{ maxWidth: "400px" }}>
         <GroupBox label={"Details"}>
-          <div className="form">
-            <p>Is Administrator?</p>
-            <p>Username:</p>
+          <form>
+            <label>Username:</label>
             <input readOnly={true} type="text" value={value.emails?.[0]?.address} className="field" />
-            <p>Date Joined:</p>
+            <label>Date Joined:</label>
             <DateViewer value={value.profile.dateJoined} />
-          </div>
+          </form>
         </GroupBox>
       </div>
     </div>

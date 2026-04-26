@@ -29,35 +29,16 @@ select {
 }
 
 form {
-  display: grid;
-  grid-template-columns: max-content auto;
-  column-gap: 10px;
-  row-gap: 10px;
-}
-@media screen and (max-width: 1000px) {
-  form {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    justify-content: left;
-    column-gap: none;
-    row-gap: none;
-    grid-template-columns: none;
-  }
-}
-
-form label {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  margin: 0;
-  text-align: right;
+  justify-content: left;
+  gap: 5px;
 }
-@media screen and (max-width: 1000px) {
-  form label {
-    text-align: left;
-  }
+form label {
+  text-align: left;
+  display: block;
+  margin: 0;
 }
 
 .dialog-buttons {
@@ -69,6 +50,10 @@ form label {
   display: flex;
   justify-content: left;
   align-items: center;
+}
+
+.login-form-outer button {
+  grid-column: span 2;
 }
 
 /*# sourceMappingURL=layouts.css.map */

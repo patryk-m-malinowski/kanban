@@ -1,33 +1,37 @@
 import { Meteor } from "meteor/meteor";
 import { useState } from "react";
-import { Accounts } from "meteor/accounts-base";
+import React from "react";
+import { HeaderLeft } from "../HeaderLeft";
+import { useNavigate } from "react-router";
 
 export const RegistrationForm = () => {
   let [email, setEmail] = useState("");
   let [password, setPassword] = useState("");
   let [confirmPassword, setConfirmPassword] = useState("");
   let [errorMessage, setErrorMessage] = useState("");
+  let navigate = useNavigate();
 
-  async function register() {
-    let registerError = await new Promise((resolve, reject) => {
-      Accounts.createUserAsync({ email, password }, (error) => {
-        if (error) {
-          resolve(error);
-        } else {
-          resolve(null);
-        }
-      });
-    });
 
-    if (registerError) {
+  async function register(event: React.FormEvent) {
+    event.preventDefault();
+    setErrorMessage("");
+
+    if (password !== confirmPassword) {
+      setErrorMessage("Passwords do not match.");
+      return;
+    }
+
+    let error = await Meteor.callAsync("users.registerUser", { email, password }).catch((e) => e);
+    if (error) {
       setErrorMessage("Registration Failed. Please try again.");
+    } else {
+      navigate("/app");
     }
   }
 
   return (<><div className="header">
-    <div className="header-left">
-      <img src="/ltf-logo.jpg" alt="LTF Logo" className="ltf-logo" />
-      <h1>Pomidor Web Service</h1>
+    <div className="header">
+      <HeaderLeft username={null} />
     </div>
   </div>
     <div className="login-form-outer box" style={{
@@ -48,15 +52,16 @@ export const RegistrationForm = () => {
         gap: "10px"
       }}>
         <h2 style={{ textAlign: "center", }}>Register</h2>
-        <div className="form" style={{ maxWidth: "500px" }}>
-          <p>Email:</p>
-          <input className="field" type="email" value={email} onChange={evt => setEmail(evt.target.value)} />
-          <p>Password:</p>
-          <input className="field" type="password" value={password} onChange={evt => setPassword(evt.target.value)} />
-          <p>Confirm Password:</p>
-          <input className="field" type="password" value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
-        </div>
-        <button onClick={register}>Go!</button>
+        <form style={{ maxWidth: "500px" }} onSubmit={register}>
+          <label>Email:</label>
+          <input className="field" type="email" required value={email} onChange={evt => setEmail(evt.target.value)} />
+          <label>Password:</label>
+          <input className="field" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
+          <label>Confirm Password:</label>
+          <input className="field" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+          <button type="submit">Register!</button>
+          <button className="extra" type="button" onClick={() => navigate("/")}>Login as existing user</button>
+        </form>
         {errorMessage && <p className="error-message">{errorMessage}</p>}
       </div>
     </div></>);

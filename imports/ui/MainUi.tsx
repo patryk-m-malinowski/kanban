@@ -4,27 +4,44 @@ import { HeaderTabs } from "./header/HeaderTabs";
 import { Meteor } from "meteor/meteor";
 import UsersEditor from "/imports/ui/users/UsersEditor";
 import MyProfileEditor from "/imports/ui/users/MyProfileEditor";
-import { List, Shield, AccountCircle } from "@mui/icons-material";
+import { List, ShieldTwoTone, AccountCircle } from "@mui/icons-material";
 import React, { useState } from "react";
 import { HeaderLeft } from "./HeaderLeft";
+import { useNavigate } from "react-router";
 
 const PAGES: Record<string, Page> = {
-  tasks: { title: "Tasks", icon: List, component: TasksEditor },
+  tasks: {
+    title: "Tasks",
+    icon: List,
+    component: TasksEditor
+  },
   users: {
-    icon: Shield,
+    icon: ShieldTwoTone,
     title: "Admin",
     component: UsersEditor,
   },
   myProfile: {
     icon: AccountCircle,
-    title: "Profile",
     component: MyProfileEditor
   }
 };
 
 export const MainUi = () => {
   let [selectedPage, setSelectedPage]: [Page | null, any] = useState(PAGES.tasks);
-  let username = Meteor.user()?.username ?? null;
+
+  const user = Meteor.user();
+
+  let navigate = useNavigate();
+  if (user === null) {
+    queueMicrotask(() => navigate("/")); // redirect to login page if not logged in
+    return null;
+  }
+
+  let username = user?.username ?? null;
+
+  if (username === undefined) {
+    return null;
+  }
 
   return (
     <div id="app" style={{ display: "flex", flexDirection: "column", maxHeight: "100%" }} className="container">

@@ -20,14 +20,12 @@ export const HeaderTabs = (props: Props) => {
           key={id}
           className={classname}
           onMouseDown={() => props.onChangeSelectedPage(page)}
-          style={{ display: "flex", justifyContent: "center", width: "150px", minHeight: "50px", border: "none", alignItems: "center" }}
+          style={{ display: "flex", justifyContent: "center", width: page.title ? "150px" : "50px", minHeight: "50px", alignItems: "center" }}
         >
           <page.icon
-            size={props.iconWidth}
-            width={props.iconWidth}
-            height={props.iconWidth}
+            style={{ fontSize: "2rem" }}
           />
-          <span style={{ width: "5px" }}></span>
+          {page.title && <span style={{ width: "5px" }}></span>}
           {page.title}
         </div>
       })

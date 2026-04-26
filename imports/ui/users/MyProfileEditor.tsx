@@ -10,7 +10,7 @@ import React from "react";
 export const MyProfileEditor = () => {
   let user = Meteor.user();
 
-  return <div style={{ overflow: "scroll" }}>
+  return <div className="box" style={{ overflow: "scroll" }}>
     {user ? <UserProfileEditor value={user} /> : <p>No user logged in</p>}
   </div>
 }

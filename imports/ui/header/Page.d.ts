@@ -1,6 +1,6 @@
 
 export interface Page {
   icon?: any;
-  title: string;
+  title?: string;
   component: () => React.JSX.Element;
 }

@@ -41,6 +41,7 @@ Meteor.methods({
   },
 
   "users.registerUser": async function ({ email, password, profile }): Promise<string | null> {
+    profile ??= {};
     profile.dateJoined = new Date();
     await Accounts.createUserAsync({ email: email, password, profile });
     return null;

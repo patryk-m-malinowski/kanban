@@ -6,20 +6,7 @@ Meteor.publish("users.allUsers", async function () {
     return;
   }
 
-  let user = await Meteor.users.findOneAsync(this.userId) as unknown as User;
-  if (user.profile.isAdmin) {
-    return Meteor.users.find({});
-  } else {
-    return Meteor.users.find({}, {
-      fields: {
-        _id: 1,
-        _meta: 1,
-        emails: 1,
-        "profile.name": 1,
-        "profile.surname": 1
-      }
-    })
-  }
+  return Meteor.users.find({});
 });
 
 Meteor.publish("users.currentUser", function () {

@@ -11,47 +11,41 @@ import { useSubscribe } from "meteor/react-meteor-data";
 import React, { useRef, useState } from "react";
 
 export const UsersEditor = () => {
-  /**
-   * All users shown in the table
-   */
-  let [users, setUsers] = useState([] as User[]);
+  let loading = useSubscribe("users.allUsers");
+
   let newUserDlg: React.MutableRefObject<NewUserDialogApi | null> = useRef(null);
 
   /**
    * Users selected in the table
    */
   let [selectedUsers, setSelectedUsers] = useState([] as User[]);
-  let selectedUser: User | null = null;
+
+  /**
+   * All users shown in the table
+   */
+  let users: User[] = Meteor.users.find().fetch() as User[];
+  users.forEach((u) => {
+    u.emails = u.emails ?? [];
+    u.profile.name = u.profile.name ?? "(no name)";
+  });
+
+  users.sort((a, b) => {
+    return a.profile.name.localeCompare(b.profile.name);
+  });
+
+  if (loading()) {
+    return <p>Loading...</p>;
+  }
 
   const COLUMNS: Column<User>[] = [
     {
       key: "email",
       title: "Email",
-      value: (user: User) => user.emails[0].address,
+      //@ts-ignore
+      value: (user: User) => user.emails[0].address,//TODO we will replace emails with usernames
       sortable: true,
     },
   ];
-
-  let loading = useSubscribe("users.allUsers");
-
-  if (!loading) {
-    refresh();
-  }
-
-  function refresh(): void {
-    let temp: User[] = Meteor.users.find().fetch() as unknown as User[];
-    temp.forEach((u) => {
-      u.profile = u.profile ?? {};
-      u.emails = u.emails ?? [];
-      u.profile.name = u.profile.name ?? "(no name)";
-    });
-
-    temp.sort((a, b) => {
-      return a.profile.name.localeCompare(b.profile.name);
-    });
-
-    setUsers(temp);
-  }
 
   return <>
     <div style={{
@@ -79,11 +73,11 @@ export const UsersEditor = () => {
         </div>
       </div >
       {
-        selectedUser ? < div style={{
+        selectedUsers[0] ? < div style={{
           flex: 1,
           overflow: "scroll",
         }} className="box" >
-          <UserEditor value={selectedUser} />
+          <UserEditor value={selectedUsers[0]} />
         </div > : null
       }
       <NewUserDialog myRef={newUserDlg} />
