@@ -28,7 +28,6 @@ select {
   display: flex;
   align-items: center;
   justify-content: center;
-
 }
 
 //non-theme
@@ -38,18 +37,12 @@ form {
   flex-direction: column;
   justify-content: left;
   gap: 5px;
-
-  label {
-
-    text-align: left;
-    display: block;
-    margin: 0;
-  }
 }
 
 .dialog-buttons {
   display: flex;
   justify-content: flex-end;
+  gap: 3px;
 }
 
 .toolbar {

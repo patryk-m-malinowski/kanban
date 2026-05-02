@@ -65,7 +65,7 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
   }
 
   return (
-    <div className="task-box">
+    <div className="task-box" style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px" }}>
       <div className="top-bar">
         <div className="toolbar buttons">
           <Tippy content="Move to left column">

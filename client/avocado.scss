@@ -2,7 +2,6 @@
 @import "window";
 
 * {
-  box-sizing: border-box;
   user-select: none;
 }
 
@@ -133,10 +132,11 @@ select {
 
 button {
   cursor: pointer;
+  height: 30px;
+  transition: background-color 0.2s ease;
 
   &:hover:not(:disabled) {
     background-color: #1cba26;
-    // transition: background-color 0.3s ease;
   }
 
   &:disabled {

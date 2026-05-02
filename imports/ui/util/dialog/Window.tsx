@@ -278,7 +278,7 @@ export const Window = (props: WindowProps) => {
       style={{ position: "absolute", display: "flex", flexDirection: "column" }}
       onMouseDown={props.resizable ? onResizeMouseDown : undefined}>
       <div className="header"
-        style={{ flex: 0 }}
+        style={{ flex: 0, cursor: draggable ? "move" : "default" }}
         onMouseDown={draggable ? onMouseDownHeader : undefined}>
         {props.title}
       </div>

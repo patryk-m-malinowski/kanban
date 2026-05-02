@@ -13,10 +13,6 @@
   height: 3rem;
 }
 
-.header-tabs > .header-tab-button:last-child {
-  background: #f75e00;
-}
-
 .header-left {
   overflow: hidden;
 }
@@ -61,7 +57,6 @@
 .tasks-editor .task-box {
   background-color: white;
   border-radius: 5px;
-  padding: 10px;
   border: 1px solid rgb(160, 160, 160);
 }
 .tasks-editor .label-container {
@@ -75,13 +70,14 @@
   width: 300px;
   display: flex;
   flex-direction: column;
+  gap: 5px;
 }
 .tasks-editor .tasks-column .label {
   font-weight: bold;
 }
 .tasks-editor .tasks-column .container {
   flex: 1;
-  overflow: scroll;
+  overflow-y: scroll;
   display: flex;
   flex-direction: column;
   gap: 10px;

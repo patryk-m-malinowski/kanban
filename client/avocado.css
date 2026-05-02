@@ -1,5 +1,4 @@
 * {
-  box-sizing: border-box;
   user-select: none;
 }
 
@@ -113,6 +112,8 @@ select {
 
 button {
   cursor: pointer;
+  height: 30px;
+  transition: background-color 0.2s ease;
 }
 button:hover:not(:disabled) {
   background-color: #1cba26;

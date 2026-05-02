@@ -35,15 +35,11 @@ form {
   justify-content: left;
   gap: 5px;
 }
-form label {
-  text-align: left;
-  display: block;
-  margin: 0;
-}
 
 .dialog-buttons {
   display: flex;
   justify-content: flex-end;
+  gap: 3px;
 }
 
 .toolbar {

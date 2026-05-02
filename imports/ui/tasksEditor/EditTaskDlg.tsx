@@ -47,7 +47,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
         <DialogButtons show={mode == "new" ? ["ok", "cancel"] : ["close"]} onPress={(btn: string) => {
           if (btn == "cancel") return dlgRef.current!.submit(null);
           if (!title) {
-            setError("Name is required");
+            setError("Title is required");
             return;
           }
           dlgRef.current!.submit(task);

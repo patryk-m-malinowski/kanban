@@ -1,8 +1,8 @@
 import type { NewUser } from "/imports/data/users/NewUser";
 import { Meteor } from "meteor/meteor";
-import { Close, Check } from "@mui/icons-material";
 import { SubmittableDlgApi, SumbittableDlg } from "../util/dialog/SubmittableDlg";
 import React, { useImperativeHandle, useRef, useState } from "react";
+import { DialogButtons } from "../util/dialog/DialogButtons";
 
 export interface NewUserDialogApi {
   open: () => void;
@@ -42,7 +42,7 @@ export const NewUserDialog = (props: Props) => {
       username,
       password,
       profile: {
-        name: "Lord of Support"
+        name: "Name"
       }
     }) as { error: string | null; result: string | null; };
     if (result.error) {
@@ -63,21 +63,24 @@ export const NewUserDialog = (props: Props) => {
     }
   }));
 
+  const onButtonPressed = (btn: string) => {
+    if (btn === "ok") {
+      onSubmit();
+    } else {
+      dialog.current!.submit();
+    }
+  }
+
   return <SumbittableDlg title="New User" myRef={dialog}>
-    <p>Username:</p>
-    <input className="field" value={username} onChange={evt => setUsername(evt.target.value)} />
-    <p>Password:</p>
-    <input className="field" type="password" value={password} onChange={evt => setPassword(evt.target.value)} />
-    <p>Confirm Password:</p>
-    <input className="field" type="password" value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
-    <p className="error-message">{errorMessage}</p>
-    <div className="dialog-buttons dialog-toolbar" style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-      <button
-        onClick={onSubmit}><Check />Submit</button>
-      <button
-        onClick={() => {
-          dialog.current!.submit();
-        }}><Close />Cancel</button>
+    <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+      <p>Username:</p>
+      <input className="field" value={username} onChange={evt => setUsername(evt.target.value)} />
+      <p>Password:</p>
+      <input className="field" type="password" value={password} onChange={evt => setPassword(evt.target.value)} />
+      <p>Confirm Password:</p>
+      <input className="field" type="password" value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+      <p className="error-message">{errorMessage}</p>
+      <DialogButtons show={["ok", "cancel"]} onPress={onButtonPressed} />
     </div>
   </SumbittableDlg>;
 }
