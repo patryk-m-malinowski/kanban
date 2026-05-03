@@ -1,25 +1,22 @@
-import React, { useState } from 'react';
-import { Meteor } from "meteor/meteor";
 import RegistrationForm from "./registration/RegistrationForm";
 import MainUi from "./MainUi";
 import LoginForm from "./LoginForm";
 import { CommonDialogs } from './util/dialog/CommonDialogs';
-import { useTracker } from 'meteor/react-meteor-data';
-import { BrowserRouter, Routes, Route, NavLink } from 'react-router';
+import { BrowserRouter, Routes, Route } from 'react-router';
+import PrivacyPolicy from './PrivacyPolicy';
+import React from "react";
 
 export const App = () => {
-  let user = useTracker(() => Meteor.user());
 
-  const render = () => {
-    return <BrowserRouter>
-      <Routes>
-        <Route path="/register" element={<RegistrationForm />} />
-        <Route path="/" element={<LoginForm />} />
-        <Route path="/app/*" element={<MainUi />} />
-      </Routes>
-    </BrowserRouter>;
-  };
-
-  return <CommonDialogs>{render()}</CommonDialogs>
-
+  return (
+    <CommonDialogs>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/register" element={<RegistrationForm />} />
+          <Route path="/" element={<LoginForm />} />
+          <Route path="/app/*" element={<MainUi />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        </Routes>
+      </BrowserRouter>
+    </CommonDialogs>);
 };

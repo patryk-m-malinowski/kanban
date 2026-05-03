@@ -59,10 +59,20 @@ export const RegistrationForm = () => {
           <input className="field" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
           <label>Confirm Password:</label>
           <input className="field" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+          {errorMessage && <p className="error-message">{errorMessage}</p>}
+          <div>
+            By registering, please be aware that:
+            <ul>
+              <li>Your username will be visible to other users, so please do not enter any personal information into the username field.</li>
+              <li>Your account will be deleted after 7 days of inactivity.</li>
+            </ul>
+            <div style={{ display: "flex", alignItems: "top", gap: "5px" }}>
+              <input type="checkbox" required /> <p>I have read and agree to the above conditions, and acknowledge the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
+            </div>
+          </div>
           <button type="submit">Register!</button>
           <button className="extra" type="button" onClick={() => navigate("/")}>Login as existing user</button>
         </form>
-        {errorMessage && <p className="error-message">{errorMessage}</p>}
       </div>
     </div></>);
 }

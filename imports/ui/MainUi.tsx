@@ -4,10 +4,11 @@ import { HeaderTabs } from "./header/HeaderTabs";
 import { Meteor } from "meteor/meteor";
 import UsersEditor from "/imports/ui/users/UsersEditor";
 import MyProfileEditor from "/imports/ui/users/MyProfileEditor";
-import { List, ShieldTwoTone, AccountCircle } from "@mui/icons-material";
-import React, { useState } from "react";
+import { List, ShieldTwoTone, AccountCircle, Menu } from "@mui/icons-material";
+import React, { useEffect, useState } from "react";
 import { HeaderLeft } from "./HeaderLeft";
 import { useNavigate } from "react-router";
+import { HeaderMenu } from "./header/HeaderMenu";
 
 const PAGES: Record<string, Page> = {
   tasks: {
@@ -22,6 +23,7 @@ const PAGES: Record<string, Page> = {
   },
   myProfile: {
     icon: AccountCircle,
+    title: "Me",
     component: MyProfileEditor
   }
 };
@@ -29,35 +31,35 @@ const PAGES: Record<string, Page> = {
 export const MainUi = () => {
   let [selectedPage, setSelectedPage]: [Page | null, any] = useState(PAGES.tasks);
 
-  const user = Meteor.user();
-
   let navigate = useNavigate();
+  let [showingMenu, setShowingMenu] = useState(false);
+
+  const user = Meteor.user();
   if (user === null) {
     queueMicrotask(() => navigate("/")); // redirect to login page if not logged in
     return null;
   }
 
+  useEffect(() => setShowingMenu(false), [selectedPage]); // close menu when page changes
+
   let username = user?.username ?? null;
 
   return (
-    <div id="app" style={{ display: "flex", flexDirection: "column", maxHeight: "100%" }} className="container">
+    <div className="web-app" style={{ display: "flex", flexDirection: "column", maxHeight: "100%" }}>
       <div className="header">
         <HeaderLeft username={username} />
         <div className="display-desktop">
           <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
         </div>
-        {/* <div className="display-mobile">
-          <div className="mainmenu-container" style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            height: "100%",
-            padding: "10px"
-          }}>
-            <MainMenu pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
+        <div className="display-mobile">
+          <div onClick={() => setShowingMenu(!showingMenu)} >
+            <Menu />
           </div>
-        </div> TODO fix this*/}
+        </div>
       </div>
+      {
+        showingMenu && <HeaderMenu pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
+      }
       {
         Object.entries(PAGES).map(([id, page]) => {
           let Component = page.component;

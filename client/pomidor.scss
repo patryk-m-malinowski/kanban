@@ -6,11 +6,11 @@
 }
 
 .ltf-logo {
+  width: 40px;
+  height: auto;
   padding: 5px;
   background-color: white;
   border-radius: 17px;
-  margin: 5px;
-  height: 3rem;
 }
 
 .header-left {
@@ -91,5 +91,20 @@
       flex-direction: column;
       gap: 10px;
     }
+  }
+}
+
+.headermenu .header-tab-button {
+  background-color: var(--color-header);
+  color: white;
+
+  &.selected {
+    background-color: var(--color-header-selected);
+  }
+
+  border-top: 1px solid white;
+
+  &:first-child {
+    border-top: 3px solid white;
   }
 }

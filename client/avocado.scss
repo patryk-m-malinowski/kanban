@@ -1,10 +1,6 @@
 //BASICS
 @import "window";
 
-* {
-  user-select: none;
-}
-
 body {
   margin: 0;
   font-family: avenir;
@@ -181,26 +177,8 @@ select>option {
 input[type="checkbox"] {
   width: 20px;
   height: 20px;
-
-  border: 1px solid #0064ff;
-  border-radius: 5px;
+  margin: 0;
   cursor: pointer;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  outline: 0;
-  background: lightgray;
-  border: 1px solid white;
-  color: white;
-
-  &:checked {
-    background: #0064ff;
-    color: white;
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-  }
 
   &:hover:not(:disabled) {
     :not(:checked) {

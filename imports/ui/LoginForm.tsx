@@ -58,8 +58,8 @@ export const LoginForm = () => {
           <input className="field" name="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
           <label>Password:</label>
           <input className="field" name="password" type="password" value={password} required onChange={evt => setPassword(evt.target.value)} />
-          <button style={{ gridColumn: "span 2" }} type="submit">Go!</button>
-          <button style={{ gridColumn: "span 2" }} className="extra" onClick={register}> Register</button>
+          <button style={{ gridColumn: "span 2" }} type="submit">Log In</button>
+          <button style={{ gridColumn: "span 2" }} className="extra" onClick={register}> Create Account</button>
         </form>
         {errorMessage && <p className="error-message">{errorMessage}</p>}
       </div>

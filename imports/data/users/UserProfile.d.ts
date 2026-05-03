@@ -6,6 +6,7 @@ export type MembershipHistory = {
 };
 
 export interface UserProfile extends Meteor.UserProfile {
+  isAdmin: boolean;
   name: string;
   dateJoined: Date;
 }

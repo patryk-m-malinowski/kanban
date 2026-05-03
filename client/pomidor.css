@@ -6,11 +6,11 @@
 }
 
 .ltf-logo {
+  width: 40px;
+  height: auto;
   padding: 5px;
   background-color: white;
   border-radius: 17px;
-  margin: 5px;
-  height: 3rem;
 }
 
 .header-left {
@@ -81,6 +81,18 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.headermenu .header-tab-button {
+  background-color: var(--color-header);
+  color: white;
+  border-top: 1px solid white;
+}
+.headermenu .header-tab-button.selected {
+  background-color: var(--color-header-selected);
+}
+.headermenu .header-tab-button:first-child {
+  border-top: 3px solid white;
 }
 
 /*# sourceMappingURL=pomidor.css.map */

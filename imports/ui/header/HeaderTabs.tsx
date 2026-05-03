@@ -4,7 +4,6 @@ import React from "react";
 interface Props {
   selectedPage: Page;
   pages: Record<string, Page>;
-  iconWidth?: number;
   onChangeSelectedPage: (page: Page) => void;
 }
 
