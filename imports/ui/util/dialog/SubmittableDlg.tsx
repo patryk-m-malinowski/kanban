@@ -27,9 +27,7 @@ interface Props<T> {
  */
 export function SumbittableDlg<T>({ myRef, children, title }: Props<T>) {
   let resolveRef: React.MutableRefObject<typeof submit | null> = useRef(null);
-
   let dlgRef: React.MutableRefObject<WindowApi | null> = useRef(null);
-
 
   function submit(result: T | null) {
     resolveRef.current!(result);

@@ -2,11 +2,11 @@ import { Meteor } from "meteor/meteor";
 import GroupBox from "/imports/ui/util/GroupBox";
 import dayjs from "dayjs";
 import ChangePasswordDlg, { ChangePasswordDlgApi } from "./ChangePasswordDlg";
-import { Close, Key, Logout } from "@mui/icons-material";
-//@ts-ignore
+import { Close, Key, Logout, Edit } from "@mui/icons-material";
 import { Accounts } from "meteor/accounts-base";
 import React, { useContext, useRef } from "react";
 import { CommonDialogsApi, CommonDialogsContext } from "../util/dialog/CommonDialogs";
+import { Tooltip } from "@mui/material";
 
 /**
  * A component that allows the user to edit a system user's details.
@@ -31,6 +31,19 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
     } catch (e) {
       dialogsApi.showError("Failed to change password", (e as any).toString());
     }
+  }
+
+  async function changeUsername() {
+    let newUsername = await dialogsApi.showPrompt("Change Username", "Enter your new username:", value.username);
+    if (!newUsername) return;
+    try {
+      await Meteor.callAsync("users.setUsername", value._id, newUsername);
+    } catch (e) {
+      dialogsApi.showError("Failed to change username", (e as any).toString());
+      return;
+    }
+
+    dialogsApi.showInfo("Username Changed", "Your username has been changed successfully.");
   }
 
   async function onLogoutClicked() {
@@ -64,16 +77,21 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
       </div>
       <div style={{ maxWidth: 400 }}>
         <GroupBox label={"Details"}>
-          <form>
+          <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
             <label>Username:</label>
-            <input className="field" readOnly={true} value={value.username} />
+            <div style={{ display: "flex", gap: "5px", alignItems: "center" }}>
+              <input className="field" readOnly={true} value={value.username} />
+              <Tooltip title="Change Username">
+                <button onClick={changeUsername}><Edit /></button>
+              </Tooltip>
+            </div>
             <label>Date Joined:</label>
             <input
               className="field"
               readOnly={true}
               value={dayjs(value.profile.dateJoined).format("DD/MM/YYYY")}
             />
-          </form>
+          </div>
         </GroupBox>
       </div>
     </div>

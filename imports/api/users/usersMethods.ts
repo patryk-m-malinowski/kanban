@@ -9,28 +9,11 @@ function isAdmin(): boolean {
 }
 
 Meteor.methods({
-  //@ts-ignore
-  "users.updateUser": async function (id: string, changes: any): Promise<void> {
+  "users.setUsername": async function (id: string, username: string): Promise<void> {
     if (!(id === Meteor.userId() || isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
-
-    if (changes.$set) {
-      //ensure that only admins can modify membership history
-      //(anything less specific than a boolean for a specific month is allowed)
-      //because the editor needs to initialize the membership years
-      let key = Object.keys(changes.$set)[0];
-      if (key.match(/^profile\.membershipHistory\.\d{4}\./g) && !isAdmin()) {
-        throw new Meteor.Error("not-authorized");
-      }
-
-      //only administrators can change isAdmin
-      if (key === "profile.isAdmin" && !isAdmin()) {
-        throw new Meteor.Error("not-authorized");
-      }
-    }
-
-    await Meteor.users.updateAsync(id, changes);
+    await Accounts.setUsername(id, username);
   },
 
   "users.changePassword": async function (id: string, password: string): Promise<void> {

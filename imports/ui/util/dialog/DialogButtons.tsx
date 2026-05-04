@@ -1,10 +1,16 @@
 import { Check, Close } from "@mui/icons-material";
 import React from "react";
 
-const BUTTON_INFOS = {
-  ok: { label: "OK", icon: Check },
+interface ButtonInfo {
+  label: string;
+  icon: React.ElementType;
+  submit?: boolean;
+}
+
+const BUTTON_INFOS: Record<string, ButtonInfo> = {
+  ok: { label: "OK", submit: true, icon: Check },
   cancel: { label: "Cancel", icon: Close },
-  yes: { label: "Yes", icon: Check },
+  yes: { label: "Yes", submit: true, icon: Check },
   no: { label: "No", icon: Close },
   close: { label: "Close", icon: Close },
 };
@@ -24,6 +30,7 @@ export function DialogButtons({ show, onPress }: { show?: ButtonKind[], onPress:
           if (!show.includes(btn)) return null;
           let buttonInfo = BUTTON_INFOS[btn];
           return (<button
+            type={buttonInfo.submit ? "submit" : "button"}
             key={btn}
             className={`btn-${btn}`}
             onClick={() => onPress(btn)}

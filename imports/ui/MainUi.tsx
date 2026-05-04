@@ -9,6 +9,7 @@ import React, { useEffect, useState } from "react";
 import { HeaderLeft } from "./HeaderLeft";
 import { useNavigate } from "react-router";
 import { HeaderMenu } from "./header/HeaderMenu";
+import { useTracker } from "meteor/react-meteor-data";
 
 const PAGES: Record<string, Page> = {
   tasks: {
@@ -34,7 +35,7 @@ export const MainUi = () => {
   let navigate = useNavigate();
   let [showingMenu, setShowingMenu] = useState(false);
 
-  const user = Meteor.user();
+  const user = useTracker(() => Meteor.user());
   if (user === null) {
     queueMicrotask(() => navigate("/")); // redirect to login page if not logged in
     return null;
@@ -52,9 +53,7 @@ export const MainUi = () => {
           <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
         </div>
         <div className="display-mobile">
-          <div onClick={() => setShowingMenu(!showingMenu)} >
-            <Menu />
-          </div>
+          <div style={{ padding: "5px" }} onClick={() => setShowingMenu(!showingMenu)} ><Menu /></div>
         </div>
       </div>
       {
