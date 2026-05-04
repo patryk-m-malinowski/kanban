@@ -51,8 +51,8 @@ form {
   align-items: center;
 }
 
-.login-form-outer button {
-  grid-column: span 2;
+.login-form-outer {
+  padding: 5px;
 }
 
 /*# sourceMappingURL=layouts.css.map */

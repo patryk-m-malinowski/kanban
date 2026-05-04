@@ -48,6 +48,9 @@
   background-color: var(--color-background);
 }
 
+.login-form-outer {
+  background-color: var(--color-background);
+}
 @media screen and (maxWidth: 1000px) {
   .login-form-outer {
     align-items: flex-start;

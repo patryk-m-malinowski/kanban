@@ -5,16 +5,6 @@ body {
   margin: 0;
   font-family: avenir;
   --color-selection: #8dc9ff;
-  position: fixed;
-  width: 100vw;
-  height: 100vh;
-}
-
-#react-target {
-  >* {
-    width: 100vw;
-    height: 100vh;
-  }
 }
 
 //TABLE

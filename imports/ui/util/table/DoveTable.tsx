@@ -66,7 +66,7 @@ export const DoveTable = (props: Props) => {
 
   return <div className="dove-table" style={{ overflowY: "auto", maxHeight: props.maxHeight }}>
     <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
-      <thead style={{ width: "100%", position: "sticky", top: 0 }}>
+      <thead style={{ width: "100%", top: 0 }}>
         <tr>
           {columns.map((col) => <th style={{ textAlign: "left", width: "25%" }} key={col.key}>{col.title}</th>)}
         </tr>
