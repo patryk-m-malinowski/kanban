@@ -52,12 +52,9 @@ export const RegistrationForm = () => {
         }}>
           <h2 style={{ textAlign: "center", }}>Register</h2>
           <form style={{ maxWidth: "500px" }} onSubmit={register}>
-            <label>Username:</label>
-            <input className="field" type="username" required value={username} onChange={evt => setUsername(evt.target.value)} />
-            <label>Password:</label>
-            <input className="field" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
-            <label>Confirm Password:</label>
-            <input className="field" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+            <label>Username: <input className="field" type="username" required value={username} onChange={evt => setUsername(evt.target.value)} /></label>
+            <label>Password: <input className="field" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} /></label>
+            <label>Confirm Password: <input className="field" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} /></label>
             {errorMessage && <p className="error-message">{errorMessage}</p>}
             <div>
               By registering, please be aware that:

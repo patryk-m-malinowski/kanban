@@ -55,7 +55,7 @@ export const UsersEditor = () => {
   ];
 
   const renderMobile = () => {
-    return <div className="box">
+    return <div className="box" style={{ padding: "5px" }}>
       <strong><p>All Users:</p></strong>
       <div className="list" style={{ display: "flex", flexDirection: "column", maxHeight: "100%", overflowY: "scroll" }}>
         {
@@ -73,13 +73,13 @@ export const UsersEditor = () => {
   };
 
   const renderDesktop = () => {
-    return <div style={{
+    return <div className="box" style={{
       display: "flex",
       flexDirection: "row",
-      gap: "5px",
-      height: "100%"
+      height: "100%",
+
     }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: "5px" }} className="box">
+      <div style={{ display: "flex", flexDirection: "column", gap: "5px", padding: "5px" }}>
         <div style={{ display: "flex", flexDirection: "row" }} className="toolbar">
           <button
             onClick={async () => {
@@ -101,17 +101,19 @@ export const UsersEditor = () => {
         selectedUsers[0] ? < div style={{
           flex: 1,
           overflow: "scroll",
+          display: "flex"
         }} className="box" >
-          <UserEditor value={selectedUsers[0]} />
+          <div className="separator" style={{ height: "100%", width: "5px" }}></div>
+          <div style={{ flex: 1, padding: "5px" }}>
+            <UserEditor value={selectedUsers[0]} />
+          </div>
         </div > : null
       }
       <NewUserDialog myRef={newUserDlg} />
     </div >
   }
 
-  return <div style={{ padding: "5px" }}>
-    {isDesktop ? renderDesktop() : renderMobile()}
-  </div>;
+  return isDesktop ? renderDesktop() : renderMobile()
 };
 
 export default UsersEditor;

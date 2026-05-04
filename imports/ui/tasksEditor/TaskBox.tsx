@@ -5,6 +5,7 @@ import { ArrowBack, ArrowForward, Delete, Edit } from "@mui/icons-material";
 import { EditTaskDlgContext } from "./TasksEditor";
 import Tippy from '@tippyjs/react';
 import { CommonDialogsApi, CommonDialogsContext } from "/imports/ui/util/dialog/CommonDialogs";
+import { Meteor } from "meteor/meteor";
 
 export interface EditInfo {
   type: "delete" | "update";
@@ -13,6 +14,7 @@ export interface EditInfo {
 
 export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditInfo) => void }) {
   let statusOrder = ["todo", "inProgress", "done"];
+  let user = Meteor.user();
   function moveTaskRight() {
     let i = statusOrder.indexOf(task.status);
     if (statusOrder[i + 1]) {
@@ -69,18 +71,18 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
       <div className="top-bar">
         <div className="toolbar buttons">
           <Tippy content="Move to left column">
-            <button data-id="btnMoveLeft" style={{ fontSize: "12px" }} onClick={onButtonClicked} disabled={task.status == "todo"}>
+            <button data-id="btnMoveLeft" style={{ fontSize: "12px" }} onClick={onButtonClicked} disabled={!user || task.status == "todo"}>
               <ArrowBack fontSize="small" />
             </button>
           </Tippy>
           <Tippy content="Edit task">
-            <button data-id="btnEdit" onClick={onButtonClicked}><Edit fontSize="small" /></button>
+            <button data-id="btnEdit" onClick={onButtonClicked} disabled={!user}><Edit fontSize="small" /></button>
           </Tippy>
           <Tippy content="Delete Task">
-            <button data-id="btnDelete" onClick={onButtonClicked}><Delete fontSize="small" /></button>
+            <button data-id="btnDelete" onClick={onButtonClicked} disabled={!user}><Delete fontSize="small" /></button>
           </Tippy>
           <Tippy content="Move to right column">
-            <button data-id="btnMoveRight" onClick={onButtonClicked} disabled={task.status == "done"}>
+            <button data-id="btnMoveRight" onClick={onButtonClicked} disabled={!user || task.status == "done"}>
               <ArrowForward fontSize="small" />
             </button>
           </Tippy>

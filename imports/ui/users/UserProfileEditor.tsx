@@ -7,6 +7,7 @@ import { Accounts } from "meteor/accounts-base";
 import React, { useContext, useRef } from "react";
 import { CommonDialogsApi, CommonDialogsContext } from "../util/dialog/CommonDialogs";
 import { Tooltip } from "@mui/material";
+import { useNavigate } from "react-router";
 
 /**
  * A component that allows the user to edit a system user's details.
@@ -16,6 +17,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
   let changePasswordDlg: React.MutableRefObject<ChangePasswordDlgApi | null> = useRef(null);
 
   let dialogsApi = useContext<CommonDialogsApi>(CommonDialogsContext);
+  let navigate = useNavigate();
 
   async function changePassword(): Promise<void> {
     let out = await changePasswordDlg.current!.open();
@@ -50,6 +52,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
     let choice = await dialogsApi.showConfirmation("Log Out", "Are you sure you want to log out?");
     if (choice) {
       Meteor.logout();
+      navigate("/");
     }
   }
 
@@ -71,6 +74,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
               )
             ) {
               Meteor.callAsync("users.removeUser", value._id);
+              navigate("/");
             }
           }}><Close />{"Delete Account"}</button>
         <button onClick={onLogoutClicked}><Logout />Log Out</button>
@@ -78,7 +82,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
       <div style={{ maxWidth: 400 }}>
         <GroupBox label={"Details"}>
           <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-            <label>Username:</label>
+            <label>Username: </label>
             <div style={{ display: "flex", gap: "5px", alignItems: "center" }}>
               <input className="field" readOnly={true} value={value.username} />
               <Tooltip title="Change Username">

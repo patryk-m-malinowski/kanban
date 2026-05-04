@@ -7,6 +7,7 @@ export const LoginForm = () => {
   let [username, setUsername] = useState("");
   let [password, setPassword] = useState("");
   let [errorMessage, setErrorMessage] = useState("");
+  let [loginMethod, setLoginMethod] = useState<"user" | "spectator">("spectator");
   let navigate = useNavigate();
 
   async function onSubmit(event: React.FormEvent) {
@@ -32,6 +33,27 @@ export const LoginForm = () => {
     navigate("/register");
   }
 
+
+  const renderUserLogin = () => {
+    return <><form style={{ maxWidth: "500px" }} onSubmit={onSubmit} action="/" method="POST">
+      <label>Username:</label>
+      <input className="field" name="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
+      <label>Password:</label>
+      <input className="field" name="password" type="password" value={password} required onChange={evt => setPassword(evt.target.value)} />
+      <button style={{ gridColumn: "span 2" }} type="submit">Log In</button>
+      <button style={{ gridColumn: "span 2" }} className="extra" onClick={register}> Create Account</button>
+    </form>
+      {errorMessage && <p className="error-message">{errorMessage}</p>}</>;
+  };
+
+  const renderSpectatorLogin = () => {
+    return <>
+      <p>You will be able to view the data but you won't be able to make any changes.
+        If you want to make changes, please create an account (no personal information required).</p>
+      <button onClick={() => navigate("/app")}>Log In</button>
+    </>;
+  };
+
   return (
     <div style={{ width: "100vw", height: "100vh", display: "flex", flexDirection: "column" }}>
       <div className="header">
@@ -54,15 +76,11 @@ export const LoginForm = () => {
           width: "min(300px, 100%)"
         }}>
           <h2 style={{ textAlign: "center" }}>Log In</h2>
-          <form style={{ maxWidth: "500px" }} onSubmit={onSubmit} action="/" method="POST">
-            <label>Username:</label>
-            <input className="field" name="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
-            <label>Password:</label>
-            <input className="field" name="password" type="password" value={password} required onChange={evt => setPassword(evt.target.value)} />
-            <button style={{ gridColumn: "span 2" }} type="submit">Log In</button>
-            <button style={{ gridColumn: "span 2" }} className="extra" onClick={register}> Create Account</button>
-          </form>
-          {errorMessage && <p className="error-message">{errorMessage}</p>}
+          <div>
+            <label><input type="radio" name="login-method" checked={loginMethod === "spectator"} onChange={() => setLoginMethod("spectator")} />Log in as spectator</label>
+            <label><input type="radio" name="login-method" checked={loginMethod === "user"} onChange={() => setLoginMethod("user")} />Log in with account</label>
+          </div>
+          {loginMethod === "user" ? renderUserLogin() : renderSpectatorLogin()}
         </div>
       </div>
     </div>);

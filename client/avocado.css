@@ -55,8 +55,6 @@ body {
 
 .box {
   background-color: var(--color-background);
-  border: 1px solid black;
-  padding: 10px;
 }
 
 .group-box .container {

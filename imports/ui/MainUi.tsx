@@ -7,7 +7,6 @@ import MyProfileEditor from "/imports/ui/users/MyProfileEditor";
 import { List, ShieldTwoTone, AccountCircle, Menu } from "@mui/icons-material";
 import React, { useEffect, useState } from "react";
 import { HeaderLeft } from "./HeaderLeft";
-import { useNavigate } from "react-router";
 import { HeaderMenu } from "./header/HeaderMenu";
 import { useTracker } from "meteor/react-meteor-data";
 
@@ -31,20 +30,13 @@ const PAGES: Record<string, Page> = {
 
 export const MainUi = () => {
   let [selectedPage, setSelectedPage]: [Page | null, any] = useState(PAGES.tasks);
-
-  let navigate = useNavigate();
   let [showingMenu, setShowingMenu] = useState(false);
 
   useEffect(() => setShowingMenu(false), [selectedPage]); // close menu when page changes
-
   const user = useTracker(() => Meteor.user());
-  if (user === null) {
-    queueMicrotask(() => navigate("/")); // redirect to login page if not logged in
-    return null;
-  }
 
 
-  let username = user?.username ?? null;
+  let username = user?.username ?? "Spectator";
 
   return (
     <div className="web-app" style={{ display: "flex", flexDirection: "column", maxHeight: "100%" }}>
