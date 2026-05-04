@@ -35,13 +35,14 @@ export const MainUi = () => {
   let navigate = useNavigate();
   let [showingMenu, setShowingMenu] = useState(false);
 
+  useEffect(() => setShowingMenu(false), [selectedPage]); // close menu when page changes
+
   const user = useTracker(() => Meteor.user());
   if (user === null) {
     queueMicrotask(() => navigate("/")); // redirect to login page if not logged in
     return null;
   }
 
-  useEffect(() => setShowingMenu(false), [selectedPage]); // close menu when page changes
 
   let username = user?.username ?? null;
 

@@ -1,7 +1,7 @@
 import { Meteor } from "meteor/meteor";
 import type { User } from "/imports/data/users/User";
 import { UserEditor } from "./UserEditor";
-import { Add, Link } from "@mui/icons-material";
+import { Add } from "@mui/icons-material";
 
 import DoveTable, {
   type Column,
@@ -9,6 +9,8 @@ import DoveTable, {
 import NewUserDialog, { NewUserDialogApi } from "./NewUserDialog";
 import { useSubscribe } from "meteor/react-meteor-data";
 import React, { useRef, useState } from "react";
+import { useIsDesktop } from "../util/window";
+import dayjs from "dayjs";
 
 export const UsersEditor = () => {
   let loading = useSubscribe("users.allUsers");
@@ -19,6 +21,8 @@ export const UsersEditor = () => {
    * Users selected in the table
    */
   let [selectedUsers, setSelectedUsers] = useState([] as User[]);
+
+  let isDesktop = useIsDesktop();
 
   /**
    * All users shown in the table
@@ -41,14 +45,39 @@ export const UsersEditor = () => {
       value: (user: User) => user.username,
       sortable: true,
     },
+    {
+      key: "createdAt",
+      title: "Date Joined",
+      //@ts-ignore
+      value: (user: User) => dayjs(user.createdAt).format("DD MMM YYYY"),
+      sortable: true
+    }
   ];
 
-  return <>
-    <div style={{
+  const renderMobile = () => {
+    return <div className="box">
+      <strong><p>All Users:</p></strong>
+      <div className="list" style={{ display: "flex", flexDirection: "column", maxHeight: "100%", overflowY: "scroll" }}>
+        {
+          users.map((user) => {
+            return <div key={user._id} className="list-item" style={{
+              display: "flex", flexDirection: "column", gap: "5px", padding: "5px"
+            }} onClick={() => setSelectedUsers([user])}>
+              <strong>{user.username}</strong>
+              <span>Member since {dayjs(user.profile.dateJoined).format("DD MMM YYYY")}</span>
+            </div>
+          })
+        }
+      </div>
+    </div>;
+  };
+
+  const renderDesktop = () => {
+    return <div style={{
       display: "flex",
       flexDirection: "row",
-      padding: "5px",
-      gap: "5px"
+      gap: "5px",
+      height: "100%"
     }}>
       <div style={{ display: "flex", flexDirection: "column", gap: "5px" }} className="box">
         <div style={{ display: "flex", flexDirection: "row" }} className="toolbar">
@@ -78,7 +107,11 @@ export const UsersEditor = () => {
       }
       <NewUserDialog myRef={newUserDlg} />
     </div >
-  </>
+  }
+
+  return <div style={{ padding: "5px" }}>
+    {isDesktop ? renderDesktop() : renderMobile()}
+  </div>;
 };
 
 export default UsersEditor;

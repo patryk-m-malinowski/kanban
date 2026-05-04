@@ -243,4 +243,13 @@ form button.extra {
   border: 1px solid #d9d9d9;
 }
 
+.list {
+  background: white;
+  border: 1px solid black;
+  border-radius: 5px;
+}
+.list .list-item:not(:last-child) {
+  border-bottom: 1px solid black;
+}
+
 /*# sourceMappingURL=avocado.css.map */

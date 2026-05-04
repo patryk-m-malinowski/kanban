@@ -22,7 +22,7 @@ export function useWindowDimensions() {
   return windowDimensions;
 }
 
-export function useIsDesktop(threshold: number = 600) {
+export function useIsDesktop(threshold: number = 1000) {
   const { width } = useWindowDimensions();
   return width > threshold;
 }
