@@ -3,12 +3,29 @@ import { Meteor } from "meteor/meteor";
 import { RegistrationTokensCollection } from "/imports/db/users/RegistrationTokensCollection";
 import * as Dates from "/imports/util/Dates";
 import type { UserProfile } from "/imports/data/users/UserProfile";
+import { User } from "/imports/data/users/User";
 
 function isAdmin(): boolean {
-  return (Meteor.user()?.profile as UserProfile)?.isAdmin;
+  return (Meteor.user() as User)?.isAdmin as boolean;
 }
 
 Meteor.methods({
+  /**
+   * 
+   * @param id The ID of the user we are modifying
+   * @param property Name of property we are modifying
+   * @param value Value of the property to set
+   */
+  "users.updateUser": async function (id: string, property: string, value: any): Promise<void> {
+    if (!(id === Meteor.userId() || isAdmin())) {
+      throw new Meteor.Error("not-authorized");
+    }
+    if (property === "isAdmin" && !(isAdmin())) {
+      throw new Meteor.Error("not-authorized");
+    }
+    await Meteor.users.updateAsync(id, { $set: { [property]: value } });
+  },
+
   "users.setUsername": async function (id: string, username: string): Promise<void> {
     if (!(id === Meteor.userId() || isAdmin())) {
       throw new Meteor.Error("not-authorized");

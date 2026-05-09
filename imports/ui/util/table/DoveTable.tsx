@@ -1,5 +1,6 @@
 /**
- * A table component. Supports scrolling,selection and (coming soon) sorting.
+ * A table component. Supports scrolling, selection and (coming soon) sorting.
+ * Selection mode is currently single, but we may extend it to support multiple selection in the future.
  */
 
 import React, { useEffect, useState } from "react";
@@ -41,16 +42,24 @@ interface Props {
    */
   maxHeight?: string;
   idFunction?: (row: Row) => string;
-  selectedRows?: Row[];
-  onChangeSelectedRows?: (rows: Row[]) => void;
+  onChangeSelection?: (rows: Row[]) => void;
 }
 
 export const DoveTable = (props: Props) => {
-  let { columns, rows, selectedRows } = props;
+  let { columns, rows, onChangeSelection } = props;
+
+  /**
+   * The IDs of the selected rows.
+   */
+  let [selection, setSelection] = useState<string[]>([]);
 
 
   function onRowClicked(row: Row): void {
-    props.onChangeSelectedRows?.([row]);
+    if (!selection.length || selection[0] !== idFunction(row)) {
+      let newSelection = [idFunction(row)];
+      setSelection(newSelection);
+      onChangeSelection?.(newSelection);
+    }
   }
 
   /**
@@ -77,11 +86,11 @@ export const DoveTable = (props: Props) => {
           onClick={() => {
             onRowClicked(row);
           }}
-          className={props.selectedRows?.find((it) => idFunction(it) == idFunction(row))
+          className={selection.find((id) => id == idFunction(row))
             ? "selected"
             : ""}
         >
-          {columns.map((column) => <td key={null} style={{ textAlign: "left", width: "25%" }}>{getValueAtCol(column, row)}</td>)}
+          {columns.map((column) => <td key={column.key} style={{ textAlign: "left", width: "25%" }}>{getValueAtCol(column, row)}</td>)}
         </tr>)}
       </tbody>
     </table>

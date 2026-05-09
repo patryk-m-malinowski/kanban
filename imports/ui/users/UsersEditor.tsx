@@ -7,27 +7,41 @@ import DoveTable, {
   type Column,
 } from "/imports/ui/util/table/DoveTable";
 import NewUserDialog, { NewUserDialogApi } from "./NewUserDialog";
-import { useSubscribe } from "meteor/react-meteor-data";
+import { useSubscribe, useTracker } from "meteor/react-meteor-data";
 import React, { useRef, useState } from "react";
 import { useIsDesktop } from "../util/window";
 import dayjs from "dayjs";
 
-export const UsersEditor = () => {
-  let loading = useSubscribe("users.allUsers");
+const COLUMNS: Column<User>[] = [
+  {
+    key: "username",
+    title: "Username",
+    //@ts-ignore
+    value: (user: User) => user.username,
+    sortable: true,
+  },
+  {
+    key: "createdAt",
+    title: "Date Joined",
+    //@ts-ignore
+    value: (user: User) => dayjs(user.createdAt).format("DD MMM YYYY"),
+    sortable: true
+  }
+];
 
+export const UsersEditor = () => {
+  // PROPERTIES
   let newUserDlg: React.MutableRefObject<NewUserDialogApi | null> = useRef(null);
 
-  /**
-   * Users selected in the table
-   */
-  let [selectedUsers, setSelectedUsers] = useState([] as User[]);
-
   let isDesktop = useIsDesktop();
+
+  let loading = useSubscribe("users.allUsers");
 
   /**
    * All users shown in the table
    */
-  let users: User[] = Meteor.users.find().fetch() as User[];
+  let users: User[] = useTracker(() => Meteor.users.find({}).fetch() as User[]);
+  let [selectedUsers, setSelectedUsers] = useState<string[]>([]);
 
   users.sort((a, b) => {
     return a.username!.localeCompare(b.username!);
@@ -37,34 +51,30 @@ export const UsersEditor = () => {
     return <p>Loading...</p>;
   }
 
-  const COLUMNS: Column<User>[] = [
-    {
-      key: "username",
-      title: "Username",
-      //@ts-ignore
-      value: (user: User) => user.username,
-      sortable: true,
-    },
-    {
-      key: "createdAt",
-      title: "Date Joined",
-      //@ts-ignore
-      value: (user: User) => dayjs(user.createdAt).format("DD MMM YYYY"),
-      sortable: true
+  // METHODS
+  const getSelectedUser = (): User | null => {
+    for (let id of selectedUsers) {
+      let user = users.find(u => u._id === id);
+      if (user) {
+        return user;
+      }
     }
-  ];
+    return null;
+  }
+
+  let selectedUser: User | null = getSelectedUser();
 
   const renderMobile = () => {
-    return <div className="box" style={{ padding: "5px" }}>
+    return <div className="box" style={{ padding: "5px", display: "flex", flexDirection: "column" }}>
       <strong><p>All Users:</p></strong>
-      <div className="list" style={{ display: "flex", flexDirection: "column", maxHeight: "100%", overflowY: "scroll" }}>
+      <div className="list" style={{ overflowY: "scroll", display: "flex", flexDirection: "column" }}>
         {
           users.map((user) => {
             return <div key={user._id} className="list-item" style={{
               display: "flex", flexDirection: "column", gap: "5px", padding: "5px"
-            }} onClick={() => setSelectedUsers([user])}>
+            }}>
               <strong>{user.username}</strong>
-              <span>Member since {dayjs(user.profile.dateJoined).format("DD MMM YYYY")}</span>
+              <span>Member since {dayjs(user.createdAt).format("DD MMM YYYY")}</span>
             </div>
           })
         }
@@ -92,20 +102,19 @@ export const UsersEditor = () => {
             maxHeight="500px"
             columns={COLUMNS}
             rows={users}
-            selectedRows={selectedUsers}
-            onChangeSelectedRows={(rows) => setSelectedUsers(rows)}
+            onChangeSelection={setSelectedUsers}
           ></DoveTable>
         </div>
       </div >
       {
-        selectedUsers[0] ? < div style={{
+        selectedUser ? < div style={{
           flex: 1,
           overflow: "scroll",
           display: "flex"
         }} className="box" >
           <div className="separator" style={{ height: "100%", width: "5px" }}></div>
           <div style={{ flex: 1, padding: "5px" }}>
-            <UserEditor value={selectedUsers[0]} />
+            <UserEditor value={selectedUser} />
           </div>
         </div > : null
       }
