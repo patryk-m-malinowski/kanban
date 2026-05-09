@@ -8,6 +8,7 @@ import React, { useContext, useRef } from "react";
 import { CommonDialogsApi, CommonDialogsContext } from "../util/dialog/CommonDialogs";
 import { Tooltip } from "@mui/material";
 import { useNavigate } from "react-router";
+import { User } from "/imports/data/users/User";
 
 /**
  * A component that allows the user to edit a system user's details.
@@ -18,6 +19,8 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
 
   let dialogsApi = useContext<CommonDialogsApi>(CommonDialogsContext);
   let navigate = useNavigate();
+
+  let currentUser = Meteor.user() as User | null;
 
   async function changePassword(): Promise<void> {
     let out = await changePasswordDlg.current!.open();
@@ -58,6 +61,11 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
     }
   }
 
+  const onShowConnectionInfo = async () => {
+    let data = await Meteor.callAsync("users.getConnectionInfo");
+    dialogsApi.showInfo("Connection Info", JSON.stringify(data, null, 2));
+  }
+
   return <>
     <div style={{
       display: "flex",
@@ -80,6 +88,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
             }
           }}><Close />{"Delete Account"}</button>
         <button onClick={onLogoutClicked}><Logout />Log Out</button>
+        {currentUser?.isAdmin && <button onClick={onShowConnectionInfo}>Show Connection Info</button>}
       </div>
       <div style={{ maxWidth: 400 }}>
         <GroupBox label={"Details"}>

@@ -61,7 +61,7 @@ export function TasksEditor() {
               setNewTask({ title: "", description: "" } as Task);
               let task = await newTaskDlg.current.open();
               if (!task) return;
-              Meteor.call("tasks.addTask", task);
+              await Meteor.callAsync("tasks.addTask", task);
             }}
 
             disabled={!Meteor.userId()}

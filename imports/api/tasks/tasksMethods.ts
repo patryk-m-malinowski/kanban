@@ -9,8 +9,16 @@ Meteor.methods({
     if (!Meteor.userId()) {
       throw new Meteor.Error("not-authorized");
     }
+
+
+    let tasksFromUser = await TaskCollection.countDocuments({ createdBy: Meteor.userId()! });
+
+    if (tasksFromUser >= 10) {
+      throw new Meteor.Error("task-limit-reached", "You have reached the limit of 10 tasks created from your account.");
+    }
+
     task.status = "todo";
-    // task.createdBy = Meteor.userId()!;
+    task.createdBy = Meteor.userId()!;
     setDefaultProperties(task);
     await TaskCollection.insertAsync(task);
   },

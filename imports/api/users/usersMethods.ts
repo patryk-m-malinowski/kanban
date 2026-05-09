@@ -1,9 +1,8 @@
 import { Accounts } from "meteor/accounts-base";
 import { Meteor } from "meteor/meteor";
 import { RegistrationTokensCollection } from "/imports/db/users/RegistrationTokensCollection";
-import * as Dates from "/imports/util/Dates";
-import type { UserProfile } from "/imports/data/users/UserProfile";
 import { User } from "/imports/data/users/User";
+import * as ConnectionUtils from "/imports/util/ConnectionUtils";
 
 async function isAdmin(): Promise<boolean> {
   return !!(await Meteor.userAsync() as User)?.isAdmin;
@@ -40,9 +39,18 @@ Meteor.methods({
   },
 
   "users.registerUser": async function ({ username, password, profile }): Promise<string | null> {
+    //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
+    let ipHash = ConnectionUtils.getClientIpHash(this.connection!);
+    let registrationsFromIp = await Meteor.users.countDocuments({ "registrationIp": ipHash });
+
+    if (registrationsFromIp >= 20) {
+      throw new Meteor.Error("registration-limit-reached", "You have reached the limit of 20 registrations from your IP address.");
+    }
+
     profile ??= {};
     profile.dateJoined = new Date();
     let userId = await Accounts.createUserAsync({ username, password, profile });
+    await Meteor.users.updateAsync(userId, { $set: { "registrationIp": ipHash } });
     return userId;
   },
 
@@ -53,14 +61,6 @@ Meteor.methods({
     } catch (e) {
       return { error: (e as any).message, result: null };
     }
-  },
-
-  "users.createRegistrationToken": async function (profile: UserProfile): Promise<string> {
-    if (!(await isAdmin())) {
-      throw new Meteor.Error("not-authorized");
-    }
-    let id = RegistrationTokensCollection.insert({ expiryDate: Dates.addHours(new Date(), 24), profile });
-    return id;
   },
 
   "users.removeUser": async function (id: string): Promise<void> {
@@ -81,5 +81,12 @@ Meteor.methods({
   "users.isRegistrationTokenValid": async function (token: string): Promise<boolean> {
     const found = await RegistrationTokensCollection.findOneAsync(token);
     return found;
+  },
+
+  "users.getConnectionInfo": async function (): Promise<Object> {
+    return {
+      clientAddress: this.connection!.clientAddress,
+      httpHeaders: this.connection!.httpHeaders,
+    }
   }
 });
