@@ -5,8 +5,8 @@ import * as Dates from "/imports/util/Dates";
 import type { UserProfile } from "/imports/data/users/UserProfile";
 import { User } from "/imports/data/users/User";
 
-function isAdmin(): boolean {
-  return (Meteor.user() as User)?.isAdmin as boolean;
+async function isAdmin(): Promise<boolean> {
+  return !!(await Meteor.userAsync() as User)?.isAdmin;
 }
 
 Meteor.methods({
@@ -17,24 +17,23 @@ Meteor.methods({
    * @param value Value of the property to set
    */
   "users.updateUser": async function (id: string, property: string, value: any): Promise<void> {
-    if (!(id === Meteor.userId() || isAdmin())) {
+    if (!(id === Meteor.userId() || await isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
-    if (property === "isAdmin" && !(isAdmin())) {
+    if (property === "isAdmin" && !(await isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
     await Meteor.users.updateAsync(id, { $set: { [property]: value } });
   },
-
   "users.setUsername": async function (id: string, username: string): Promise<void> {
-    if (!(id === Meteor.userId() || isAdmin())) {
+    if (!(id === Meteor.userId() || await isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
     await Accounts.setUsername(id, username);
   },
 
   "users.changePassword": async function (id: string, password: string): Promise<void> {
-    if (!(id === Meteor.userId() || isAdmin())) {
+    if (!(id === Meteor.userId() || await isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
     await Accounts.setPasswordAsync(id, password, { logout: false });
@@ -57,7 +56,7 @@ Meteor.methods({
   },
 
   "users.createRegistrationToken": async function (profile: UserProfile): Promise<string> {
-    if (!isAdmin()) {
+    if (!(await isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
     let id = RegistrationTokensCollection.insert({ expiryDate: Dates.addHours(new Date(), 24), profile });
@@ -65,14 +64,14 @@ Meteor.methods({
   },
 
   "users.removeUser": async function (id: string): Promise<void> {
-    if (!(id === Meteor.userId() || isAdmin())) {
+    if (!(id === Meteor.userId() || await isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
     await Meteor.users.removeAsync(id);
   },
 
   "users.impersonate": async function (id: string): Promise<string> {
-    if (!isAdmin()) {
+    if (!(await isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
     this.setUserId(id);

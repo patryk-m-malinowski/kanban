@@ -47,10 +47,14 @@ export const LoginForm = () => {
   };
 
   const renderSpectatorLogin = () => {
+    const onSubmit = (e: React.FormEvent) => {
+      e.preventDefault();
+      Meteor.logout(() => navigate("/app"));
+    }
     return <>
       <p>You will be able to view the data but you won't be able to make any changes.
         If you want to make changes, please create an account (no personal information required).</p>
-      <button onClick={() => navigate("/app")}>Log In</button>
+      <button onClick={onSubmit}>Log In</button>
     </>;
   };
 

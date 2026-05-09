@@ -1,6 +1,6 @@
 import React, { useImperativeHandle, useRef, useState } from "react";
-import { Check, Close } from "@mui/icons-material";
 import { SubmittableDlgApi, SumbittableDlg } from "../util/dialog/SubmittableDlg";
+import { DialogButtons } from "../util/dialog/DialogButtons";
 
 interface ReturnData {
   currentPassword: string;
@@ -34,35 +34,35 @@ export const ChangePasswordDlg = (props: Props) => {
     }
   }));
 
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (password != confirmPassword) {
+      setErrorMessage("Passwords do not match");
+      return;
+    }
+
+    dialog.current!.submit({
+      currentPassword,
+      newPassword: password
+    });
+  }
+
   return <SumbittableDlg title="Change Password" myRef={dialog}>
-    <div className="dialog-title" id="title">Change Password</div>
-    <div className="dialog-content form">
+    <form className="dialog-content" onSubmit={onSubmit}>
       {!isAdmin ?
         <>
-          <p>Current Password:</p>
-          <input className="field" type="password" value={currentPassword} onChange={evt => setCurrentPassword(evt.target.value)} />
+          <label htmlFor="currentPassword">Current Password:</label>
+          <input id="currentPassword" name="currentPassword" className="field" required type="password" value={currentPassword} onChange={evt => setCurrentPassword(evt.target.value)} />
         </> : null
       }
-      <p>New Password:</p>
-      <input className="field" type="password" value={password} onChange={evt => setPassword(evt.target.value)} />
-      <p>Confirm Password:</p>
-      <input className="field" type="password" value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+      <label htmlFor="newPassword">New Password:</label>
+      <input id="newPassword" name="newPassword" className="field" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
+      <label htmlFor="confirmPassword">Confirm Password:</label>
+      <input id="confirmPassword" name="confirmPassword" className="field" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
       {errorMessage && <p className="error-message">{errorMessage}</p>}
-    </div>
-    <div className="dialog-buttons dialog-toolbar">
-      <button
-        onClick={async () => {
-          if (password !== confirmPassword) {
-            setErrorMessage("Passwords do not match.");
-            return;
-          }
-          dialog.current!.submit({ currentPassword: currentPassword, newPassword: password });
-        }}><Check />Submit</button>
-      <button
-        onClick={() => {
-          dialog.current!.submit(null);
-        }}><Close />Cancel</button>
-    </div>
+      <DialogButtons show={["ok", "cancel"]} onPress={btn => btn == "cancel" && dialog.current!.submit(null)} />
+    </form>
   </SumbittableDlg>
 };
 

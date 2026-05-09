@@ -60,6 +60,7 @@ export const MainUi = () => {
           </div>
         })
       }
+      <div id="window-portal"></div>
     </div>
   );
 };

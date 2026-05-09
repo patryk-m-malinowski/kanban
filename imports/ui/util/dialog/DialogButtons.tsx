@@ -30,7 +30,7 @@ export function DialogButtons({ show, onPress }: { show?: ButtonKind[], onPress:
           if (!show.includes(btn)) return null;
           let buttonInfo = BUTTON_INFOS[btn];
           return (<button
-            type={buttonInfo.submit ? "submit" : "button"}
+            type={buttonInfo.submit ? "submit" : undefined}
             key={btn}
             className={`btn-${btn}`}
             onClick={() => onPress(btn)}

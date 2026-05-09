@@ -30,6 +30,8 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
           else resolve(null);
         });
       });
+
+      dialogsApi.showInfo("Password Changed", "Your password has been changed successfully.");
     } catch (e) {
       dialogsApi.showError("Failed to change password", (e as any).toString());
     }
@@ -93,7 +95,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
             <input
               className="field"
               readOnly={true}
-              value={dayjs(value.profile.dateJoined).format("DD/MM/YYYY")}
+              value={dayjs(value.createdAt).format("DD/MM/YYYY")}
             />
           </div>
         </GroupBox>
