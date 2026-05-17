@@ -6,7 +6,7 @@ export let selectedPage: Page | null;
 
 export const MainMenu = () => {
   return (<>
-    <button className="main-menu-button" style={{ maxHeight: "100%" }} onClick={(e) => mainMenu.show(e)}>
+    <button className="main-menu-button max-h-full" onClick={(e) => mainMenu.show(e)}>
       <Menu />
     </button>
     {/* <ContextMenu bind:this={mainMenu}>

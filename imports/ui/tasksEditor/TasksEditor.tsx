@@ -53,9 +53,9 @@ export function TasksEditor() {
 
 
   return (
-    <div className="box" style={{ padding: "5px" }}>
-      <div className="tasks-editor" style={{ display: "flex", flexDirection: "column", gap: "5px", height: "100%" }}>
-        <div className="toolbar" style={{ flex: 0 }}>
+    <div className="box p-1.5">
+      <div className="tasks-editor flex flex-col gap-1.5 h-full">
+        <div className="toolbar flex-none">
           <button
             onClick={async () => {
               setNewTask({ title: "", description: "" } as Task);
@@ -70,16 +70,8 @@ export function TasksEditor() {
             New Task
           </button>
         </div>
-        <div style={{
-          flex: 1, overflowX: "scroll", width: "100%"
-        }}>
-          <div className="columns" style={{
-            height: "100%",
-            display: "flex",
-            gap: "10px",
-            justifyContent: "center",
-            minWidth: "fit-content",
-          }}>
+        <div className="flex-1 overflow-x-scroll w-full">
+          <div className="columns h-full flex gap-2.5 justify-center min-w-fit">
             <EditTaskDlgContext.Provider value={{
               open: async (task: Task) => {
                 setTaskBeingEdited(task);

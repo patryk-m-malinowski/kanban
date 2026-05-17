@@ -73,11 +73,11 @@ export const DoveTable = (props: Props) => {
       : (row as any)[col.value as string];
   }
 
-  return <div className="dove-table" style={{ overflowY: "auto", maxHeight: props.maxHeight }}>
-    <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
-      <thead style={{ width: "100%", top: 0 }}>
+  return <div className="dove-table overflow-y-auto" style={{ maxHeight: props.maxHeight }}>
+    <table className="w-full border-collapse table-fixed">
+      <thead className="w-full sticky top-0">
         <tr>
-          {columns.map((col) => <th style={{ textAlign: "left", width: "25%" }} key={col.key}>{col.title}</th>)}
+          {columns.map((col) => <th className="text-left w-1/4" key={col.key}>{col.title}</th>)}
         </tr>
       </thead>
       <tbody>
@@ -90,7 +90,7 @@ export const DoveTable = (props: Props) => {
             ? "selected"
             : ""}
         >
-          {columns.map((column) => <td key={column.key} style={{ textAlign: "left", width: "25%" }}>{getValueAtCol(column, row)}</td>)}
+          {columns.map((column) => <td key={column.key} className="text-left w-1/4">{getValueAtCol(column, row)}</td>)}
         </tr>)}
       </tbody>
     </table>

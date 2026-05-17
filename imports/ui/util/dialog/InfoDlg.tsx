@@ -24,7 +24,7 @@ export function InfoDlg({ myRef }: { myRef: React.MutableRefObject<InfoDlgApi | 
   });
 
   return <SumbittableDlg<void> title={title} myRef={dlgRef}>
-    <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+    <div className="flex flex-col gap-1.5">
       <p>{message}</p>
       <DialogButtons onPress={(btn: string) => dlgRef.current!.submit()} show={["ok"]} />
     </div>

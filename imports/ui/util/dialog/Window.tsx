@@ -271,18 +271,16 @@ export const Window = (props: WindowProps) => {
 
   //RENDER
   const render = () => (<div className={props.className || "window"} onMouseMove={onMouseMoveDialog}>
-    <div className="blocker" style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0 }}>
+    <div className="blocker fixed inset-0">
     </div>
-    <div className="window-elem"
+    <div className="window-elem absolute flex flex-col"
       ref={onWindowMount}
-      style={{ position: "absolute", display: "flex", flexDirection: "column" }}
       onMouseDown={props.resizable ? onResizeMouseDown : undefined}>
-      <div className="header"
-        style={{ flex: 0, cursor: draggable ? "move" : "default" }}
+      <div className="header flex-none" style={{ cursor: draggable ? "move" : "default" }}
         onMouseDown={draggable ? onMouseDownHeader : undefined}>
         {props.title}
       </div>
-      <div className="content" style={{ flex: 1 }}>
+      <div className="content flex-1">
         {props.children}
       </div>
     </div>

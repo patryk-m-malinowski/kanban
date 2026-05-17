@@ -26,16 +26,12 @@ export const MeteorErrorDlg = (props: Props) => {
   }));
 
   return <Window title="Runtime Error" myRef={dialog}>
-    <div style={{
-      display: "flex",
-      flexDirection: "column",
-      gap: "5px"
-    }}>
+    <div className="flex flex-col gap-1.5">
       <p>
         An error has occused in the application (unhandled exception). Please
         report it to the developers:
       </p>
-      <textarea style={{ minHeight: "400px" }} readOnly>{detail}</textarea>
+      <textarea className="min-h-[400px]" readOnly>{detail}</textarea>
       <DialogButtons onPress={(btn: string) => document.location.href = document.location.href} show={["ok"]} />
     </div>
   </Window>;

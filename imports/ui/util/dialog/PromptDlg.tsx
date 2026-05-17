@@ -32,7 +32,7 @@ export const PromptDlg = ({ myRef }: { myRef: React.MutableRefObject<PromptDlgAp
   };
 
   return <SumbittableDlg<string> title={title} myRef={dlgRef}>
-    <form style={{ display: "flex", flexDirection: "column", gap: "5px" }} onSubmit={onSubmit}>
+    <form className="flex flex-col gap-1.5" onSubmit={onSubmit}>
       <label>{message}</label>
       <input className="field" type="text" defaultValue={value} required onChange={e => setValue(e.target.value)} />
       <DialogButtons show={["ok", "cancel"]} onPress={(btn: string) => dlgRef.current!.submit(btn == "ok" ? value : null)} />

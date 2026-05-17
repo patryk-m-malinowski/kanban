@@ -27,9 +27,9 @@ export function ConfirmDlg({ myRef }: { myRef: React.MutableRefObject<ConfirmDlg
   });
 
   return <SumbittableDlg<boolean> title={title} myRef={dlgRef}>
-    <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-      <div style={{ display: "flex", gap: "10px" }}>
-        <QuestionMarkRounded style={{ fontSize: "2rem", border: "2px solid black", borderRadius: "100%" }} />
+    <div className="flex flex-col gap-1.5">
+      <div className="flex gap-2.5">
+        <QuestionMarkRounded className="text-2xl border-2 rounded-full" />
         <p>{message}</p>
       </div>
       <DialogButtons onPress={(btn: string) => dlgRef.current!.submit(btn == "yes")} show={["yes", "no"]} />

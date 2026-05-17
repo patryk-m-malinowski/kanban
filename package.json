@@ -14,13 +14,17 @@
     "@mui/icons-material": "^7.3.6",
     "@mui/material": "^7.3.6",
     "@swc/helpers": "^0.5.17",
+    "@tailwindcss/postcss": "^4.3.0",
     "@tippyjs/react": "^4.2.6",
     "dayjs": "^1.11.20",
     "meteor-node-stubs": "^1.2.5",
+    "postcss": "^8.5.14",
+    "postcss-load-config": "^6.0.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router": "^7.14.2",
-    "sass": "^1.89.2"
+    "sass": "^1.89.2",
+    "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
     "@meteorjs/rspack": "^2.0.1",

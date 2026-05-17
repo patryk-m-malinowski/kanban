@@ -67,11 +67,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
   }
 
   return <>
-    <div style={{
-      display: "flex",
-      flexDirection: "column",
-      gap: "1rem"
-    }}>
+    <div className="flex flex-col gap-4">
       <div className="toolbar">
         <button onClick={changePassword}><Key />Change Password</button>
         <button
@@ -90,11 +86,11 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
         <button onClick={onLogoutClicked}><Logout />Log Out</button>
         {currentUser?.isAdmin && <button onClick={onShowConnectionInfo}>Show Connection Info</button>}
       </div>
-      <div style={{ maxWidth: 400 }}>
+      <div className="max-w-[400px]">
         <GroupBox label={"Details"}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+          <div className="flex flex-col gap-1.5">
             <label>Username: </label>
-            <div style={{ display: "flex", gap: "5px", alignItems: "center" }}>
+            <div className="flex gap-1.5 items-center">
               <input className="field" readOnly={true} value={value.username} />
               <Tooltip title="Change Username">
                 <button onClick={changeUsername}><Edit /></button>

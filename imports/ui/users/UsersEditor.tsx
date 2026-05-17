@@ -65,14 +65,12 @@ export const UsersEditor = () => {
   let selectedUser: User | null = getSelectedUser();
 
   const renderMobile = () => {
-    return <div className="box" style={{ padding: "5px", display: "flex", flexDirection: "column" }}>
+    return <div className="box p-1.5 flex flex-col">
       <strong><p>All Users:</p></strong>
-      <div className="list" style={{ overflowY: "scroll", display: "flex", flexDirection: "column" }}>
+      <div className="list overflow-y-scroll flex flex-col">
         {
           users.map((user) => {
-            return <div key={user._id} className="list-item" style={{
-              display: "flex", flexDirection: "column", gap: "5px", padding: "5px"
-            }}>
+            return <div key={user._id} className="list-item flex flex-col gap-1.5 p-1.5">
               <strong>{user.username}</strong>
               <span>Member since {dayjs(user.createdAt).format("DD MMM YYYY")}</span>
             </div>
@@ -83,21 +81,16 @@ export const UsersEditor = () => {
   };
 
   const renderDesktop = () => {
-    return <div className="box" style={{
-      display: "flex",
-      flexDirection: "row",
-      height: "100%",
-
-    }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: "5px", padding: "5px" }}>
-        <div style={{ display: "flex", flexDirection: "row" }} className="toolbar">
+    return <div className="box flex flex-row h-full">
+      <div className="flex flex-col gap-1.5 p-1.5">
+        <div className="toolbar flex flex-row">
           <button
             onClick={async () => {
               newUserDlg.current?.open();
             }}><Add />Create User</button>
         </div>
 
-        <div style={{ width: 500 }}>
+        <div className="w-[500px]">
           <DoveTable
             maxHeight="500px"
             columns={COLUMNS}
@@ -107,16 +100,12 @@ export const UsersEditor = () => {
         </div>
       </div >
       {
-        selectedUser ? < div style={{
-          flex: 1,
-          overflow: "scroll",
-          display: "flex"
-        }} className="box" >
-          <div className="separator" style={{ height: "100%", width: "5px" }}></div>
-          <div style={{ flex: 1, padding: "5px" }}>
+        selectedUser ? <div className="box flex-1 overflow-scroll flex">
+          <div className="separator h-full w-[5px]"></div>
+          <div className="flex-1 p-1.5">
             <UserEditor value={selectedUser} />
           </div>
-        </div > : null
+        </div> : null
       }
       <NewUserDialog myRef={newUserDlg} />
     </div >

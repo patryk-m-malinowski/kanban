@@ -90,6 +90,11 @@ body {
   border: 1px solid #ccc;
 }
 
+input,
+textarea {
+  background-color: white;
+}
+
 input.field,
 button,
 .combobox__input {

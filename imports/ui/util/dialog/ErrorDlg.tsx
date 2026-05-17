@@ -26,9 +26,9 @@ export function ErrorDlg({ myRef }: { myRef: React.MutableRefObject<ErrorDlgApi 
   });
 
   return <SumbittableDlg<void> title={title} myRef={dlgRef}>
-    <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-      <div style={{ display: "flex", gap: "10px" }}>
-        <Cancel style={{ fontSize: "2rem" }} />
+    <div className="flex flex-col gap-1.5">
+      <div className="flex gap-2.5">
+        <Cancel className="text-2xl" />
         <p>{message}</p>
       </div>
       <DialogButtons onPress={(btn: string) => dlgRef.current!.submit()} show={["ok"]} />

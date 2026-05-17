@@ -2,11 +2,11 @@ import React from "react";
 import { HeaderLeft } from "./HeaderLeft";
 
 export const PrivacyPolicy = () => {
-  return (<div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
-    <div className="header" style={{ flex: 0 }}>
+  return (<div className="flex flex-col h-screen">
+    <div className="header flex-none">
       <HeaderLeft username={null} />
     </div>
-    <div style={{ overflowY: "scroll", flex: 1, padding: "20px" }}>
+    <div className="overflow-y-scroll flex-1 p-5">
       <h1>Privacy Policy</h1>
       <p>Last updated: 6th February 2026</p>
       <h2>1. Overview</h2>

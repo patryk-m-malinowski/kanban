@@ -30,28 +30,14 @@ export const RegistrationForm = () => {
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+    <div className="flex flex-col min-h-screen">
       <div className="header">
         <HeaderLeft username={null} />
       </div>
-      <div className="login-form-outer" style={{
-        flex: 1,
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        height: "100%"
-      }}>
-        <div className="login-window" style={{
-          border: "1px solid black",
-          borderRadius: "5px",
-          padding: "10px",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          gap: "10px"
-        }}>
-          <h2 style={{ textAlign: "center", }}>Register</h2>
-          <form style={{ maxWidth: "500px" }} onSubmit={register}>
+      <div className="login-form-outer flex-1 flex justify-center items-center h-full">
+        <div className="login-window border border-black rounded p-2.5 flex flex-col justify-center gap-2.5">
+          <h2 className="text-center">Register</h2>
+          <form className="max-w-xl" onSubmit={register}>
             <label>Username:</label>
             <input className="field" type="username" required value={username} onChange={evt => setUsername(evt.target.value)} />
             <label>Password:</label>
@@ -65,7 +51,7 @@ export const RegistrationForm = () => {
                 <li>Your username will be visible to other users, so please do not enter any personal information into the username field.</li>
                 <li>Your account will be deleted after 7 days of inactivity.</li>
               </ul>
-              <div style={{ display: "flex", alignItems: "top", gap: "5px" }}>
+              <div className="flex items-start gap-1.5">
                 <input type="checkbox" required /> <p>I have read and agree to the above conditions, and acknowledge the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
               </div>
             </div>

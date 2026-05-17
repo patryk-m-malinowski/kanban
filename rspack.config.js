@@ -11,5 +11,8 @@ const { defineConfig } = require('@meteorjs/rspack');
  * Use these flags to adjust your build settings based on environment.
  */
 module.exports = defineConfig(Meteor => {
-  return {};
+  return {
+    target: ["esnext", "web"],
+    devtool: Meteor.isDevelopment ? "eval-source-map" : false
+  };
 });

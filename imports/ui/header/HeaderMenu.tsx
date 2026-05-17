@@ -8,8 +8,8 @@ interface Props {
 }
 
 export const HeaderMenu = (props: Props) => {
-  return <div style={{ position: "relative" }}>
-    <div className="headermenu" style={{ position: "absolute", width: "100vw" }}>
+  return <div className="relative">
+    <div className="headermenu absolute w-screen">
       {
         Object.entries(props.pages).map(([id, page]) => {
           let classname = "header-tab-button";
@@ -18,12 +18,11 @@ export const HeaderMenu = (props: Props) => {
           }
           return <div
             key={id}
-            className={classname}
+            className={classname + " flex w-full items-center justify-center gap-1 p-1"}
             onMouseDown={() => props.onChangeSelectedPage(page)}
-            style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "center", gap: "5px", padding: "5px" }}
           >
             <page.icon
-              style={{ fontSize: "1.5rem" }}
+              className="text-[1.5rem]"
             />
             <p>{page.title}</p>
           </div>

@@ -67,11 +67,11 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
   }
 
   return (
-    <div className="task-box" style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px" }}>
+    <div className="task-box flex flex-col gap-2.5 p-2.5">
       <div className="top-bar">
         <div className="toolbar buttons">
           <Tippy content="Move to left column">
-            <button data-id="btnMoveLeft" style={{ fontSize: "12px" }} onClick={onButtonClicked} disabled={!user || task.status == "todo"}>
+            <button data-id="btnMoveLeft" className="text-xs" onClick={onButtonClicked} disabled={!user || task.status == "todo"}>
               <ArrowBack fontSize="small" />
             </button>
           </Tippy>
@@ -90,7 +90,7 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
         </div>
 
       </div>
-      <h3>{task.title}</h3>
+      <h3 className="font-bold text-xl">{task.title}</h3>
       <p className="description">{task.description}</p>
     </div>
   );

@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const HeaderTabs = (props: Props) => {
-  return <div className="header-tabs" style={{ height: "100%", display: "flex" }}>
+  return <div className="header-tabs h-full flex">
     {
       Object.entries(props.pages).map(([id, page]) => {
         let classname = "header-tab-button";
@@ -17,14 +17,11 @@ export const HeaderTabs = (props: Props) => {
         }
         return <div
           key={id}
-          className={classname}
+          className={classname + " flex justify-center min-h-[50px] items-center" + (page.title ? " w-[150px]" : " w-[50px]")}
           onMouseDown={() => props.onChangeSelectedPage(page)}
-          style={{ display: "flex", justifyContent: "center", width: page.title ? "150px" : "50px", minHeight: "50px", alignItems: "center" }}
         >
-          <page.icon
-            style={{ fontSize: "2rem" }}
-          />
-          {page.title && <span style={{ width: "5px" }}></span>}
+          <page.icon className="text-2xl" />
+          {page.title && <span className="w-[5px]"></span>}
           {page.title}
         </div>
       })

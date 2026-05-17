@@ -39,14 +39,14 @@ export const MainUi = () => {
   let username = user?.username ?? "Spectator";
 
   return (
-    <div className="web-app" style={{ display: "flex", flexDirection: "column", maxHeight: "100%" }}>
+    <div className="web-app flex flex-col max-h-full">
       <div className="header">
         <HeaderLeft username={username} />
         <div className="display-desktop">
           <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
         </div>
         <div className="display-mobile">
-          <div style={{ padding: "5px" }} onClick={() => setShowingMenu(!showingMenu)} ><Menu /></div>
+          <div className="p-1.5" onClick={() => setShowingMenu(!showingMenu)} ><Menu /></div>
         </div>
       </div>
       {
