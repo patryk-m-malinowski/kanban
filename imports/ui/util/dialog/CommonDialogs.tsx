@@ -1,9 +1,8 @@
 import { createContext, useRef } from "react";
 import React from "react";
-import { ConfirmDlgApi, ConfirmDlg } from "./ConfirmDlg";
-import { ErrorDlgApi, ErrorDlg } from "./ErrorDlg";
 import { PromptDlg, PromptDlgApi } from "./PromptDlg";
-import { InfoDlg, InfoDlgApi } from "./InfoDlg";
+import { InfoRounded, QuestionMarkRounded } from "@mui/icons-material";
+import { CommonDlg, CommonDlgApi } from "./CommonDialog";
 
 
 interface Props {
@@ -24,32 +23,33 @@ export const CommonDialogsContext = createContext<any>(null);
  * @returns 
  */
 export const CommonDialogs = (props: Props) => {
-  let confirmDlg = useRef<ConfirmDlgApi | null>(null);
-  let errorDlg = useRef<ErrorDlgApi | null>(null);
+  let confirmDlg = useRef<CommonDlgApi | null>(null);
+  let errorDlg = useRef<CommonDlgApi | null>(null);
   let promptDlg = useRef<PromptDlgApi | null>(null);
-  let infoDlg = useRef<InfoDlgApi | null>(null);
+  let infoDlg = useRef<CommonDlgApi | null>(null);
 
   let impl: CommonDialogsApi = {
     async showConfirmation(title: string, message: string): Promise<boolean> {
-      return await confirmDlg.current!.open(title, message);
+      let btn = await confirmDlg.current!.open(title, message);
+      return btn === "yes";
     },
     async showError(title: string, message: string): Promise<void> {
-      return await errorDlg.current!.open(title, message);
+      await errorDlg.current!.open(title, message);
     },
     async showPrompt(title: string, message: string, defaultValue?: string): Promise<string | null> {
       return await promptDlg.current!.open(title, message, defaultValue);
     },
     async showInfo(title: string, message: string): Promise<void> {
-      return await infoDlg.current!.open(title, message);
+      await infoDlg.current!.open(title, message);
     }
   };
   return <div>
     <CommonDialogsContext.Provider value={impl}>
       {props.children}
-      <ConfirmDlg myRef={confirmDlg} />
-      <ErrorDlg myRef={errorDlg} />
+      <CommonDlg buttons="yes,no" myRef={confirmDlg} Icon={QuestionMarkRounded} />
+      <CommonDlg buttons="ok" myRef={errorDlg} Icon={QuestionMarkRounded} />
       <PromptDlg myRef={promptDlg} />
-      <InfoDlg myRef={infoDlg} />
+      <CommonDlg buttons="ok" myRef={infoDlg} Icon={InfoRounded} />
     </CommonDialogsContext.Provider>
   </div>;
 }

@@ -17,7 +17,7 @@ const BUTTON_INFOS: Record<string, ButtonInfo> = {
 
 const BUTTON_IDS: ButtonKind[] = Object.keys(BUTTON_INFOS) as ButtonKind[];
 
-type ButtonKind = keyof typeof BUTTON_INFOS;
+export type ButtonKind = keyof typeof BUTTON_INFOS;
 
 export function DialogButtons({ show, onPress }: { show?: ButtonKind[] | string, onPress: (btn: ButtonKind) => void }) {
   if (!show) {
