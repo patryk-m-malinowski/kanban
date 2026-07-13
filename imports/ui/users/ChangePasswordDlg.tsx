@@ -53,19 +53,19 @@ export const ChangePasswordDlg = (props: Props) => {
       {!isAdmin ?
         <label >
           Current Password:
-          <input name="currentPassword" className="field" required type="password" value={currentPassword} onChange={evt => setCurrentPassword(evt.target.value)} />
+          <input name="currentPassword" required type="password" value={currentPassword} onChange={evt => setCurrentPassword(evt.target.value)} />
         </label>
         : null
       }
       <label>
         New Password:
-        <input name="newPassword" className="field" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
+        <input name="newPassword" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
       </label>
       <label>
         Confirm Password:
-        <input name="confirmPassword" className="field" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+        <input name="confirmPassword" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
       </label>
-      {errorMessage && <p className="error-message">{errorMessage}</p>}
+      {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
       <DialogButtons show={["ok", "cancel"]} onPress={btn => btn == "cancel" && dialog.current!.submit(null)} />
     </form>
   </SumbittableDlg>

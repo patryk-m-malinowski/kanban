@@ -21,7 +21,7 @@ export const UserEditor = (props: { value: User }) => {
             <CheckBox label="Admin" disabled={!currentUser || currentUser._id === value._id || !currentUser.isAdmin} checked={value.isAdmin || false} readOnly={!!currentUser && !currentUser.isAdmin} onChange={onAdminChange} />
             <label>
               Username:
-              <input readOnly={true} type="text" value={value.username} className="field" />
+              <input readOnly={true} type="text" value={value.username} />
             </label>
             <label>
               Date Joined:

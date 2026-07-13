@@ -31,7 +31,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
         <form className="com-patrykmalinowski-pomidor-form">
           <label>
             Title:
-            <input className="field" value={title} onChange={evt => setTitle(evt.target.value)} />
+            <input type="text" className="field" value={title} onChange={evt => setTitle(evt.target.value)} />
           </label>
           <label>
             Extended Description (optional):
@@ -43,7 +43,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
           </label>
           {
             error ?
-              <p className="error-message">{error}</p>
+              <p className="com-patrykmalinowski-avocado-error-message">{error}</p>
               : null
           }
         </form>

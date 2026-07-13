@@ -14,7 +14,6 @@ export const MyProfileEditor = () => {
   return <div className="box overflow-scroll p-1.5">
     <div className="h-full">
       {user ? <UserProfileEditor value={user} /> : <p>You are a spectator. <Link to="/">Click here to log in.</Link></p>}
-
     </div>
   </div >
 }

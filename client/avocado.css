@@ -2,6 +2,7 @@ body {
   margin: 0;
   font-family: avenir;
   --color-selection: #8dc9ff;
+  --color-com-patrykmalinowski-avocado-anchor: blue;
 }
 
 .com-patrykmalinowski-avocado-web-app {
@@ -39,28 +40,37 @@ body {
   border-radius: 5px;
   gap: 5px;
 }
+.com-patrykmalinowski-avocado-button-extra {
+  background: white;
+  color: black;
+  border: 1px solid #d9d9d9;
+}
+.com-patrykmalinowski-avocado-error-message {
+  color: red;
+}
 
-.field {
+input:read-only {
+  cursor: not-allowed;
+}
+
+input[type=text],
+input[type=password],
+input[type=email] {
   padding: 0.5rem;
   border-radius: 5px;
   border: 1px solid #ccc;
+}
+@media screen and (max-width: 1000px) {
+  input[type=text],
+  input[type=password],
+  input[type=email] {
+    width: 100%;
+  }
 }
 
 input,
 textarea {
   background-color: white;
-}
-
-input.field,
-button,
-.combobox__input {
-  max-height: 35px;
-}
-
-@media screen and (max-width: 1000px) {
-  input.field {
-    width: 100%;
-  }
 }
 
 button,
@@ -143,14 +153,6 @@ input {
   display: block;
 }
 
-input.field:read-only {
-  cursor: not-allowed;
-}
-
-.error-message {
-  color: red;
-}
-
 .context-menu-item {
   color: black;
 }
@@ -181,12 +183,6 @@ textarea {
     display: none;
   }
 }
-form button.extra {
-  background: white;
-  color: black;
-  border: 1px solid #d9d9d9;
-}
-
 .list {
   background: white;
   border: 1px solid black;
@@ -213,6 +209,12 @@ h4,
 h5,
 h6 {
   font-size: revert;
+}
+
+a {
+  color: var(--color-com-patrykmalinowski-avocado-anchor);
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /*# sourceMappingURL=avocado.css.map */

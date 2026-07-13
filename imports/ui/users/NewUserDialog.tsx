@@ -75,17 +75,17 @@ export const NewUserDialog = (props: Props) => {
     <div className="flex flex-col gap-1.5">
       <label>
         Username:
-        <input className="field" value={username} onChange={evt => setUsername(evt.target.value)} />
+        <input value={username} onChange={evt => setUsername(evt.target.value)} />
       </label>
       <label>
         Password:
-        <input className="field" type="password" value={password} onChange={evt => setPassword(evt.target.value)} />
+        <input type="password" value={password} onChange={evt => setPassword(evt.target.value)} />
       </label>
       <label>
         Confirm Password:
-        <input className="field" type="password" value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+        <input type="password" value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
       </label>
-      <p className="error-message">{errorMessage}</p>
+      <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>
       <DialogButtons show={["ok", "cancel"]} onPress={onButtonPressed} />
     </div>
   </SumbittableDlg>;

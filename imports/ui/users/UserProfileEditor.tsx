@@ -88,19 +88,19 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
       <div className="max-w-100">
         <GroupBox label="Details">
           <div className="flex flex-col gap-1.5">
-            <div className="flex gap-1.5 items-center">
-              <label>
-                Username:
-                <input className="field" readOnly={true} value={value.username} />
-              </label>
-              <Tooltip title="Change Username">
-                <button onClick={changeUsername}><Edit /></button>
-              </Tooltip>
-            </div>
+            <label>
+              Username:
+              <div className="flex gap-1.5 items-center">
+                <input type="text" readOnly={true} value={value.username} />
+                <Tooltip title="Change Username">
+                  <button onClick={changeUsername}><Edit /></button>
+                </Tooltip>
+              </div>
+            </label>
             <label>
               Date Joined:
               <input
-                className="field"
+                type="text"
                 readOnly={true}
                 value={dayjs(value.createdAt).format("DD/MM/YYYY")}
               />

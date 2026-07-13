@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import HeaderLeft from "./HeaderLeft";
 import { useNavigate } from "react-router";
 
-export const LoginForm = () => {
+export function LoginForm() {
   let [username, setUsername] = useState("");
   let [password, setPassword] = useState("");
   let [errorMessage, setErrorMessage] = useState("");
@@ -39,16 +39,16 @@ export const LoginForm = () => {
       <form className="com-patrykmalinowski-pomidor-form max-w-xl" onSubmit={onSubmit} action="/" method="POST">
         <label>
           Username:
-          <input className="field" name="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
+          <input type="text" name="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
         </label>
         <label>
           Password:
-          <input className="field" name="password" type="password" value={password} required onChange={evt => setPassword(evt.target.value)} />
+          <input type="password" name="password" value={password} required onChange={evt => setPassword(evt.target.value)} />
         </label>
         <button className="justify-center" type="submit">Log In</button>
-        <button className="extra justify-center" onClick={register}> Create Account</button>
+        <button className="com-patrykmalinowski-avocado-button-extra justify-center" onClick={register}> Create Account</button>
       </form>
-      {errorMessage && <p className="error-message">{errorMessage}</p>}
+      {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
     </>;
   };
 
@@ -70,7 +70,7 @@ export const LoginForm = () => {
         <HeaderLeft username={null} />
       </div>
       <div className="com-patrykmalinowski-pomidor-login-form__outer flex justify-center h-full items-start md:items-center">
-        <div className="login-window border border-black rounded p-2.5 flex flex-col justify-center gap-2.5 w-full max-w-xs">
+        <div className="border border-black rounded p-2.5 flex flex-col justify-center gap-2.5 w-full max-w-xs">
           <h2 className="text-center font-bold">Log In</h2>
           <div>
             <label className="flex gap-1 items-center">

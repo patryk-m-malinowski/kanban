@@ -39,17 +39,13 @@
   }
 
   &-header-tabs {
-    @mixin header-tabs {
-      background-color: inherit;
-      color: white;
-      font-size: 1.5rem;
-      font-weight: bold;
-    }
+    background-color: inherit;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
 
-    @include header-tabs; //!todo check if this is needed
 
     &__button {
-      @include header-tabs;
       border-left: 1px solid white;
 
       &--selected {

@@ -2,6 +2,7 @@ body {
   margin: 0;
   font-family: avenir;
   --color-selection: #8dc9ff;
+  --color-com-patrykmalinowski-avocado-anchor: blue;
 }
 
 .com-patrykmalinowski-avocado {
@@ -54,32 +55,38 @@ body {
     border-radius: 5px;
     gap: 5px;
   }
+
+  &-button-extra {
+    background: white;
+    color: black;
+    border: 1px solid #d9d9d9;
+  }
+
+  &-error-message {
+    color: red;
+  }
 }
 
+input:read-only {
+  cursor: not-allowed;
+}
 
-//INPUT FIELDS
-.field {
-  //!todo can this be changed to input?
+input[type="text"],
+input[type="password"],
+input[type="email"] {
   padding: 0.5rem;
   border-radius: 5px;
   border: 1px solid #ccc;
+
+
+  @media screen and (max-width: 1000px) {
+    width: 100%;
+  }
 }
 
 input,
 textarea {
   background-color: white;
-}
-
-input.field,
-button,
-.combobox__input {
-  max-height: 35px;
-}
-
-input.field {
-  @media screen and (max-width: 1000px) {
-    width: 100%;
-  }
 }
 
 //WIDGETS
@@ -178,13 +185,6 @@ input {
   display: block;
 }
 
-input.field:read-only {
-  cursor: not-allowed;
-}
-
-.error-message {
-  color: red; //!todo kluge
-}
 
 .context-menu-item {
   color: black;
@@ -219,13 +219,6 @@ textarea {
   }
 }
 
-//!todo what is this?
-form button.extra {
-  background: white;
-  color: black;
-  border: 1px solid #d9d9d9;
-}
-
 .list {
   background: white;
   border: 1px solid black;
@@ -255,4 +248,10 @@ h4,
 h5,
 h6 {
   font-size: revert;
+}
+
+a {
+  color: var(--color-com-patrykmalinowski-avocado-anchor);
+  text-decoration: underline;
+  cursor: pointer;
 }
