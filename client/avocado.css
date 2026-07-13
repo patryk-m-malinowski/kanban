@@ -55,22 +55,20 @@ input:read-only {
 
 input[type=text],
 input[type=password],
-input[type=email] {
+input[type=email],
+textarea {
   padding: 0.5rem;
   border-radius: 5px;
   border: 1px solid #ccc;
+  background-color: white;
 }
 @media screen and (max-width: 1000px) {
   input[type=text],
   input[type=password],
-  input[type=email] {
+  input[type=email],
+  textarea {
     width: 100%;
   }
-}
-
-input,
-textarea {
-  background-color: white;
 }
 
 button,
@@ -158,7 +156,7 @@ input {
 }
 
 textarea {
-  min-height: 200px;
+  line-height: 1rem;
 }
 
 @media screen and (max-width: 1000px) {
@@ -199,7 +197,7 @@ select {
 }
 
 p {
-  line-height: 1.2rem;
+  line-height: 1rem;
 }
 
 h1,

@@ -5,6 +5,10 @@ body {
   --color-com-patrykmalinowski-avocado-anchor: blue;
 }
 
+@mixin m-line-height {
+  line-height: 1rem;
+}
+
 .com-patrykmalinowski-avocado {
   &-web-app {
     background-color: var(--color-background);
@@ -71,12 +75,11 @@ input:read-only {
   cursor: not-allowed;
 }
 
-input[type="text"],
-input[type="password"],
-input[type="email"] {
+@mixin m-text-input {
   padding: 0.5rem;
   border-radius: 5px;
   border: 1px solid #ccc;
+  background-color: white;
 
 
   @media screen and (max-width: 1000px) {
@@ -84,10 +87,13 @@ input[type="email"] {
   }
 }
 
-input,
+input[type="text"],
+input[type="password"],
+input[type="email"],
 textarea {
-  background-color: white;
+  @include m-text-input;
 }
+
 
 //WIDGETS
 button,
@@ -191,7 +197,7 @@ input {
 }
 
 textarea {
-  min-height: 200px
+  @include m-line-height;
 }
 
 @media screen and (max-width: 1000px) {
@@ -238,7 +244,7 @@ select {
 }
 
 p {
-  line-height: 1.2rem;
+  @include m-line-height;
 }
 
 h1,
