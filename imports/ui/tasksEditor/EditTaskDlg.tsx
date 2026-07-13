@@ -1,7 +1,7 @@
 import React, { useImperativeHandle, useRef, useState } from "react";
 import type { Task } from "/imports/data/tasks/Task";
 import { DialogButtons } from "/imports/ui/util/dialog/DialogButtons";
-import { useBlockInbound } from "/imports/ui/util/dialog/useBlockInbound";
+import { useBlockInbound } from "/imports/ui/util/useBlockInbound";
 import { SubmittableDlgApi, SumbittableDlg } from "/imports/ui/util/dialog/SubmittableDlg";
 
 export interface EditTaskDlgApi {
