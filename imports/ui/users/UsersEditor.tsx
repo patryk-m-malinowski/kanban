@@ -83,7 +83,7 @@ export const UsersEditor = () => {
   const renderDesktop = () => {
     return <div className="com-patrykmalinowski-pomidor-users-editor flex flex-row h-full">
       <div className="flex flex-col gap-1.5 p-1.5">
-        <div className="com-patrykmalinowski-pomidor-toolbar flex flex-row">
+        <div className="com-patrykmalinowski-avocado-toolbar flex flex-row">
           <button
             onClick={async () => {
               newUserDlg.current?.open();

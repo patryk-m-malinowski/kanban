@@ -4,36 +4,36 @@ body {
   --color-selection: #8dc9ff;
 }
 
-.com-patrykmalinowski-pomidor-web-app {
+.com-patrykmalinowski-avocado-web-app {
   background-color: var(--color-background);
 }
-.com-patrykmalinowski-pomidor-group-box__container {
+.com-patrykmalinowski-avocado-group-box__container {
   border: 1px solid black;
   border-radius: 5px;
   padding: 10px;
 }
-.com-patrykmalinowski-pomidor-group-box__label {
+.com-patrykmalinowski-avocado-group-box__label {
   font-weight: bold;
   margin: 0 0 5px 0;
 }
-.com-patrykmalinowski-pomidor-window__window {
+.com-patrykmalinowski-avocado-window__window {
   border: 2px solid black;
   border-radius: 5px;
 }
-.com-patrykmalinowski-pomidor-window__header {
+.com-patrykmalinowski-avocado-window__header {
   font-weight: bold;
   padding: 10px;
   color: var(--color-text-on-header);
   background-color: var(--color-header);
 }
-.com-patrykmalinowski-pomidor-window__content {
+.com-patrykmalinowski-avocado-window__content {
   padding: 10px;
   background-color: var(--color-background);
 }
-.com-patrykmalinowski-pomidor-window__blocker {
+.com-patrykmalinowski-avocado-window__blocker {
   background-color: rgba(0, 0, 0, 0.5);
 }
-.com-patrykmalinowski-pomidor-toolbar {
+.com-patrykmalinowski-avocado-toolbar {
   background-color: #ffdcaf;
   padding: 5px;
   border-radius: 5px;

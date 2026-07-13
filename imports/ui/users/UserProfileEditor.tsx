@@ -68,7 +68,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
 
   return <>
     <div className="flex flex-col gap-4">
-      <div className="com-patrykmalinowski-pomidor-toolbar">
+      <div className="com-patrykmalinowski-avocado-toolbar">
         <button onClick={changePassword}><Key />Change Password</button>
         <button
           onClick={async () => {

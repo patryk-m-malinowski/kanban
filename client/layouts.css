@@ -1,23 +1,28 @@
-.com-patrykmalinowski-pomidor-web-app {
+.com-patrykmalinowski-avocado-web-app {
   height: 100vh;
   width: 100vw;
   user-select: none;
 }
+
 .com-patrykmalinowski-pomidor-header {
   display: flex;
   justify-content: space-between;
 }
+
 .com-patrykmalinowski-pomidor-header-left {
   display: flex;
   align-items: center;
 }
+
 .com-patrykmalinowski-pomidor-page {
   flex: 1;
   overflow: hidden;
 }
-.com-patrykmalinowski-pomidor-page > * {
+
+.com-patrykmalinowski-pomidor-page>* {
   height: 100%;
 }
+
 .com-patrykmalinowski-pomidor-form {
   width: 100%;
   display: flex;
@@ -25,17 +30,20 @@
   justify-content: left;
   gap: 5px;
 }
+
 .com-patrykmalinowski-pomidor-form label {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
+
 .com-patrykmalinowski-pomidor-dialog-buttons {
   display: flex;
   justify-content: flex-end;
   gap: 3px;
 }
-.com-patrykmalinowski-pomidor-toolbar {
+
+.com-patrykmalinowski-avocado-toolbar {
   display: flex;
   justify-content: left;
   align-items: center;

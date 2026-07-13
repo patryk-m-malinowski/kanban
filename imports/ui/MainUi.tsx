@@ -39,7 +39,7 @@ export const MainUi = () => {
   let username = user?.username ?? "Spectator";
 
   return (
-    <div className="com-patrykmalinowski-pomidor-web-app flex flex-col max-h-full">
+    <div className="com-patrykmalinowski-avocado-web-app flex flex-col max-h-full">
       <div className="com-patrykmalinowski-pomidor-header">
         <HeaderLeft username={username} />
         <div className="display-desktop">
