@@ -68,10 +68,9 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
 
   return <>
     <div className="flex flex-col gap-4">
-      <div className="toolbar">
+      <div className="com-patrykmalinowski-pomidor-toolbar">
         <button onClick={changePassword}><Key />Change Password</button>
         <button
-          id="btnRemove"
           onClick={async () => {
             if (
               await dialogsApi.showConfirmation(
@@ -86,22 +85,26 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
         <button onClick={onLogoutClicked}><Logout />Log Out</button>
         {currentUser?.isAdmin && <button onClick={onShowConnectionInfo}>Show Connection Info</button>}
       </div>
-      <div className="max-w-[400px]">
-        <GroupBox label={"Details"}>
+      <div className="max-w-100">
+        <GroupBox label="Details">
           <div className="flex flex-col gap-1.5">
-            <label>Username: </label>
             <div className="flex gap-1.5 items-center">
-              <input className="field" readOnly={true} value={value.username} />
+              <label>
+                Username:
+                <input className="field" readOnly={true} value={value.username} />
+              </label>
               <Tooltip title="Change Username">
                 <button onClick={changeUsername}><Edit /></button>
               </Tooltip>
             </div>
-            <label>Date Joined:</label>
-            <input
-              className="field"
-              readOnly={true}
-              value={dayjs(value.createdAt).format("DD/MM/YYYY")}
-            />
+            <label>
+              Date Joined:
+              <input
+                className="field"
+                readOnly={true}
+                value={dayjs(value.createdAt).format("DD/MM/YYYY")}
+              />
+            </label>
           </div>
         </GroupBox>
       </div>

@@ -3,7 +3,7 @@ import { HeaderLeft } from "./HeaderLeft";
 
 export const PrivacyPolicy = () => {
   return (<div className="flex flex-col h-screen">
-    <div className="header flex-none">
+    <div className="com-patrykmalinowski-pomidor-header flex-none">
       <HeaderLeft username={null} />
     </div>
     <div className="overflow-y-scroll flex-1 p-5">

@@ -39,13 +39,13 @@ export const MainUi = () => {
   let username = user?.username ?? "Spectator";
 
   return (
-    <div className="web-app flex flex-col max-h-full">
-      <div className="header">
+    <div className="com-patrykmalinowski-pomidor-web-app flex flex-col max-h-full">
+      <div className="com-patrykmalinowski-pomidor-header">
         <HeaderLeft username={username} />
         <div className="display-desktop">
           <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
         </div>
-        <div className="display-mobile">
+        <div className="display-mobile flex items-center justify-center">
           <div className="p-1.5" onClick={() => setShowingMenu(!showingMenu)} ><Menu /></div>
         </div>
       </div>
@@ -55,7 +55,7 @@ export const MainUi = () => {
       {
         Object.entries(PAGES).map(([id, page]) => {
           let Component = page.component;
-          return <div key={id} className="page" hidden={page !== selectedPage}>
+          return <div key={id} className="com-patrykmalinowski-pomidor-page" hidden={page !== selectedPage}>
             <Component />
           </div>
         })

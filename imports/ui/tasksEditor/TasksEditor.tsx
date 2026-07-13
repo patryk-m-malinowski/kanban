@@ -55,7 +55,7 @@ export function TasksEditor() {
   return (
     <div className="box p-1.5">
       <div className="tasks-editor flex flex-col gap-1.5 h-full">
-        <div className="toolbar flex-none">
+        <div className="com-patrykmalinowski-pomidor-toolbar flex-none">
           <button
             onClick={async () => {
               setNewTask({ title: "", description: "" } as Task);

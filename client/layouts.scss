@@ -1,60 +1,53 @@
-.web-app {
-  height: 100vh;
-  width: 100vw;
-  user-select: none;
-}
-
-.page {
-  flex: 1;
-  overflow: hidden;
-
-  &>* {
-    height: 100%;
+.com-patrykmalinowski-pomidor {
+  &-web-app {
+    height: 100vh;
+    width: 100vw;
+    user-select: none;
   }
-}
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+  &-header {
+    display: flex;
+    justify-content: space-between;
+  }
 
-.header-left {
-  display: flex;
-  align-items: center;
-  padding: 5px;
-}
+  &-header-left {
+    display: flex;
+    align-items: center;
+  }
 
+  &-page {
+    flex: 1;
+    overflow: hidden;
 
-button,
-select {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    &>* {
+      height: 100%;
+    }
+  }
 
-//non-theme
-form {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: left;
-  gap: 5px;
-}
+  &-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    gap: 5px;
 
-.dialog-buttons {
-  display: flex;
-  justify-content: flex-end;
-  gap: 3px;
-}
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
 
-.toolbar {
-  display: flex;
-  justify-content: left;
-  align-items: center;
-  flex-wrap: wrap;
-}
+  &-dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 3px;
+  }
 
-.login-form-outer {
-  padding: 5px;
+  &-toolbar {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    flex-wrap: wrap;
+  }
 }

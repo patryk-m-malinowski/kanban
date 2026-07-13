@@ -1,5 +1,5 @@
 //BASICS
-@import "window";
+
 
 body {
   margin: 0;
@@ -7,84 +7,64 @@ body {
   --color-selection: #8dc9ff;
 }
 
-//TABLE
-.dove-table {
-  background-color: white;
-  border: 1px solid black;
-  border-radius: 5px;
-  border-spacing: 0;
+.com-patrykmalinowski-pomidor {
 
-  thead {
-    background-color: var(--color-header);
-    color: white;
+  //!todo cannot use pomidor here!
+  &-web-app {
+    background-color: var(--color-background);
   }
 
-  th,
-  td {
-    margin: 0;
-    padding: 5px;
-    border-bottom: 1px solid black;
-    border-right: 1px solid black;
+  &-group-box {
+    &__container {
+      border: 1px solid black;
+      border-radius: 5px;
+      padding: 10px;
+    }
 
-    &:last-child {
-      border-right: none;
+    &__label {
+      font-weight: bold;
+      margin: 0 0 5px 0;
     }
   }
 
-  tr:last-child td {
-    border-bottom: none;
+
+  &-window {
+    &__window {
+      border: 2px solid black;
+      border-radius: 5px;
+
+    }
+
+    &__header {
+      font-weight: bold;
+      padding: 10px;
+      color: var(--color-text-on-header);
+      background-color: var(--color-header);
+    }
+
+    &__content {
+      padding: 10px;
+      background-color: var(--color-background);
+    }
+
+    &__blocker {
+      background-color: rgba(0, 0, 0, 0.5);
+    }
   }
 
-  .selected {
-    background-color: var(--color-selection);
-  }
-}
-
-//HEADER
-.header {
-  gap: 1rem;
-  background-color: var(--color-header);
-  color: white;
-}
-
-.header-left {
-  gap: 1rem;
-}
-
-.header-tabs .header-tab-button {
-  background-color: inherit;
-  color: white;
-  font-size: 1.5rem;
-  font-weight: bold;
-  border-left: 1px solid white;
-
-  &.selected {
-    background-color: var(--color-header-selected);
-  }
-}
-
-//BOX
-.box {
-  background-color: var(--color-background);
-}
-
-.group-box {
-  .container {
-    border: 1px solid black;
+  //TOOLBAR
+  &-toolbar {
+    background-color: #ffdcaf;
+    padding: 5px;
     border-radius: 5px;
-    padding: 10px;
-  }
-
-  .label {
-
-    font-weight: bold;
-    margin: 0 0 5px 0;
+    gap: 5px;
   }
 }
 
 
 //INPUT FIELDS
 .field {
+  //!todo can this be changed to input?
   padding: 0.5rem;
   border-radius: 5px;
   border: 1px solid #ccc;
@@ -120,6 +100,8 @@ select {
 }
 
 button {
+  display: flex;
+  align-items: center;
   cursor: pointer;
   height: 30px;
   transition: background-color 0.2s ease;
@@ -133,7 +115,6 @@ button {
     background-color: #89b28c;
     color: #666;
   }
-
 }
 
 option:hover,
@@ -198,41 +179,16 @@ input[type="checkbox"]:after {
   display: none;
 }
 
-input[type="checkbox"]:checked:after {
+input {
   display: block;
-}
-
-label.checkbox {
-  align-items: center;
-  display: flex;
 }
 
 input.field:read-only {
   cursor: not-allowed;
 }
 
-//TOOLBAR
-.toolbar {
-  background-color: #ffdcaf;
-  padding: 5px;
-  border-radius: 5px;
-  gap: 5px;
-}
-
-
-//DIALOG
-.window {
-  @include window;
-}
-
-.dialog-toolbar {
-  @extend .toolbar;
-  background-color: transparent;
-}
-
-
 .error-message {
-  color: red;
+  color: red; //!todo kluge
 }
 
 .context-menu-item {
@@ -268,6 +224,7 @@ textarea {
   }
 }
 
+//!todo what is this?
 form button.extra {
   background: white;
   color: black;
@@ -284,4 +241,23 @@ form button.extra {
       border-bottom: 1px solid black;
     }
   }
+}
+
+select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+p {
+  line-height: 1.2rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: revert;
 }

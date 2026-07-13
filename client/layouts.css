@@ -1,59 +1,45 @@
-.web-app {
+.com-patrykmalinowski-pomidor-web-app {
   height: 100vh;
   width: 100vw;
   user-select: none;
 }
-
-.page {
+.com-patrykmalinowski-pomidor-header {
+  display: flex;
+  justify-content: space-between;
+}
+.com-patrykmalinowski-pomidor-header-left {
+  display: flex;
+  align-items: center;
+}
+.com-patrykmalinowski-pomidor-page {
   flex: 1;
   overflow: hidden;
 }
-.page > * {
+.com-patrykmalinowski-pomidor-page > * {
   height: 100%;
 }
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  padding: 5px;
-}
-
-button,
-select {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-form {
+.com-patrykmalinowski-pomidor-form {
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: left;
   gap: 5px;
 }
-
-.dialog-buttons {
+.com-patrykmalinowski-pomidor-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.com-patrykmalinowski-pomidor-dialog-buttons {
   display: flex;
   justify-content: flex-end;
   gap: 3px;
 }
-
-.toolbar {
+.com-patrykmalinowski-pomidor-toolbar {
   display: flex;
   justify-content: left;
   align-items: center;
   flex-wrap: wrap;
-}
-
-.login-form-outer {
-  padding: 5px;
 }
 
 /*# sourceMappingURL=layouts.css.map */

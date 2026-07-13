@@ -35,15 +35,21 @@ export const LoginForm = () => {
 
 
   const renderUserLogin = () => {
-    return <><form className="max-w-xl" onSubmit={onSubmit} action="/" method="POST">
-      <label>Username:</label>
-      <input className="field" name="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
-      <label>Password:</label>
-      <input className="field" name="password" type="password" value={password} required onChange={evt => setPassword(evt.target.value)} />
-      <button className="col-span-2" type="submit">Log In</button>
-      <button className="extra col-span-2" onClick={register}> Create Account</button>
-    </form>
-      {errorMessage && <p className="error-message">{errorMessage}</p>}</>;
+    return <>
+      <form className="com-patrykmalinowski-pomidor-form max-w-xl" onSubmit={onSubmit} action="/" method="POST">
+        <label>
+          Username:
+          <input className="field" name="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
+        </label>
+        <label>
+          Password:
+          <input className="field" name="password" type="password" value={password} required onChange={evt => setPassword(evt.target.value)} />
+        </label>
+        <button className="justify-center" type="submit">Log In</button>
+        <button className="extra justify-center" onClick={register}> Create Account</button>
+      </form>
+      {errorMessage && <p className="error-message">{errorMessage}</p>}
+    </>;
   };
 
   const renderSpectatorLogin = () => {
@@ -54,21 +60,27 @@ export const LoginForm = () => {
     return <>
       <p>You will be able to view the data but you won't be able to make any changes.
         If you want to make changes, please create an account (no personal information required).</p>
-      <button onClick={onSubmit}>Log In</button>
+      <button onClick={onSubmit} className="justify-center">Log In</button>
     </>;
   };
 
   return (
-    <div className="w-screen h-screen flex flex-col">
-      <div className="header">
+    <div className="com-patrykmalinowski-pomidor-login-form w-screen h-screen flex flex-col">
+      <div className="com-patrykmalinowski-pomidor-header">
         <HeaderLeft username={null} />
       </div>
-      <div className="login-form-outer flex justify-center items-center h-full">
+      <div className="com-patrykmalinowski-pomidor-login-form__outer flex justify-center h-full items-start md:items-center">
         <div className="login-window border border-black rounded p-2.5 flex flex-col justify-center gap-2.5 w-full max-w-xs">
-          <h2 className="text-center">Log In</h2>
+          <h2 className="text-center font-bold">Log In</h2>
           <div>
-            <label><input type="radio" name="login-method" checked={loginMethod === "spectator"} onChange={() => setLoginMethod("spectator")} />Log in as spectator</label>
-            <label><input type="radio" name="login-method" checked={loginMethod === "user"} onChange={() => setLoginMethod("user")} />Log in with account</label>
+            <label className="flex gap-1 items-center">
+              <input type="radio" name="login-method" checked={loginMethod === "spectator"} onChange={() => setLoginMethod("spectator")} />
+              Log in as spectator
+            </label>
+            <label className="flex gap-1 items-center">
+              <input type="radio" name="login-method" checked={loginMethod === "user"} onChange={() => setLoginMethod("user")} />
+              Log in with account
+            </label>
           </div>
           {loginMethod === "user" ? renderUserLogin() : renderSpectatorLogin()}
         </div>

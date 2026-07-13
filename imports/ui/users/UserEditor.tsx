@@ -3,6 +3,7 @@ import type { User } from "/imports/data/users/User";
 import GroupBox from "/imports/ui/util/GroupBox";
 import DateViewer from "/imports/ui/util/DateViewer";
 import React, { useContext } from "react";
+import { CheckBox } from "/imports/ui/util/CheckBox";
 
 export const UserEditor = (props: { value: User }) => {
   let { value } = props;
@@ -14,14 +15,18 @@ export const UserEditor = (props: { value: User }) => {
 
   return <>
     <div className="flex flex-col gap-4">
-      <div className="max-w-[400px]">
-        <GroupBox label={"Details"}>
-          <form>
-            <label className="flex gap-1.5">Admin: <input type="checkbox" disabled={!currentUser || currentUser._id === value._id || !currentUser.isAdmin} checked={value.isAdmin || false} readOnly={!!currentUser && !currentUser.isAdmin} onChange={onAdminChange} /></label>
-            <label>Username:</label>
-            <input readOnly={true} type="text" value={value.username} className="field" />
-            <label>Date Joined:</label>
-            <DateViewer value={value.createdAt ?? new Date(0)} />
+      <div className="max-w-100">
+        <GroupBox label="Details">
+          <form className="com-patrykmalinowski-pomidor-form">
+            <CheckBox label="Admin" disabled={!currentUser || currentUser._id === value._id || !currentUser.isAdmin} checked={value.isAdmin || false} readOnly={!!currentUser && !currentUser.isAdmin} onChange={onAdminChange} />
+            <label>
+              Username:
+              <input readOnly={true} type="text" value={value.username} className="field" />
+            </label>
+            <label>
+              Date Joined:
+              <DateViewer value={value.createdAt ?? new Date(0)} />
+            </label>
           </form>
         </GroupBox>
       </div>

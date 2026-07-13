@@ -19,12 +19,15 @@ const BUTTON_IDS: ButtonKind[] = Object.keys(BUTTON_INFOS) as ButtonKind[];
 
 type ButtonKind = keyof typeof BUTTON_INFOS;
 
-export function DialogButtons({ show, onPress }: { show?: ButtonKind[], onPress: (btn: ButtonKind) => void }) {
+export function DialogButtons({ show, onPress }: { show?: ButtonKind[] | string, onPress: (btn: ButtonKind) => void }) {
   if (!show) {
     show = ["ok", "cancel"];
   }
+  if (typeof show === "string") {
+    show = show.split(",").map(s => s.trim()) as ButtonKind[];
+  }
   return (
-    <div className="dialog-buttons" >
+    <div className="com-patrykmalinowski-pomidor-dialog-buttons" >
       {
         BUTTON_IDS.map((btn: ButtonKind) => {
           if (!show.includes(btn)) return null;

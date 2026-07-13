@@ -28,15 +28,19 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
   return (
     <SumbittableDlg<Task> title="New Task" myRef={dlgRef}>
       <div className="flex flex-col gap-2.5">
-        <form className="vbox">
-          <label>Title:</label>
-          <input className="field" value={title} onChange={evt => setTitle(evt.target.value)} />
-          <label>Extended Description (optional):</label>
-          <textarea
-            className="field min-h-[200px]"
-            value={description}
-            onChange={evt => setDescription(evt.target.value)}
-          />
+        <form className="com-patrykmalinowski-pomidor-form">
+          <label>
+            Title:
+            <input className="field" value={title} onChange={evt => setTitle(evt.target.value)} />
+          </label>
+          <label>
+            Extended Description (optional):
+            <textarea
+              className="field min-h-50"
+              value={description}
+              onChange={evt => setDescription(evt.target.value)}
+            />
+          </label>
           {
             error ?
               <p className="error-message">{error}</p>

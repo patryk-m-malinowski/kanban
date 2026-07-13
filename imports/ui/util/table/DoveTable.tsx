@@ -73,7 +73,7 @@ export const DoveTable = (props: Props) => {
       : (row as any)[col.value as string];
   }
 
-  return <div className="dove-table overflow-y-auto" style={{ maxHeight: props.maxHeight }}>
+  return <div className="com-patrykmalinowski-pomidor-table overflow-y-auto" style={{ maxHeight: props.maxHeight }}>
     <table className="w-full border-collapse table-fixed">
       <thead className="w-full sticky top-0">
         <tr>
@@ -81,17 +81,20 @@ export const DoveTable = (props: Props) => {
         </tr>
       </thead>
       <tbody>
-        {rows.map((row) => <tr
-          key={idFunction(row)}
-          onClick={() => {
-            onRowClicked(row);
-          }}
-          className={selection.find((id) => id == idFunction(row))
-            ? "selected"
-            : ""}
-        >
-          {columns.map((column) => <td key={column.key} className="text-left w-1/4">{getValueAtCol(column, row)}</td>)}
-        </tr>)}
+        {rows.map((row) => {
+          let selected = selection.find((id) => id == idFunction(row));
+          let classname = "com-patrykmalinowski-pomidor-table__row";
+          if (selected) {
+            classname += ` ${classname}--selected`;
+          }
+          return (<tr
+            key={idFunction(row)}
+            onClick={() => onRowClicked(row)}
+            className={classname}
+          >
+            {columns.map((column) => <td key={column.key} className="text-left w-1/4">{getValueAtCol(column, row)}</td>)}
+          </tr>);
+        })}
       </tbody>
     </table>
   </div>

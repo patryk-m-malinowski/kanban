@@ -49,17 +49,22 @@ export const ChangePasswordDlg = (props: Props) => {
   }
 
   return <SumbittableDlg title="Change Password" myRef={dialog}>
-    <form className="dialog-content" onSubmit={onSubmit}>
+    <form className="com-patrykmalinowski-pomidor-form" onSubmit={onSubmit}>
       {!isAdmin ?
-        <>
-          <label htmlFor="currentPassword">Current Password:</label>
-          <input id="currentPassword" name="currentPassword" className="field" required type="password" value={currentPassword} onChange={evt => setCurrentPassword(evt.target.value)} />
-        </> : null
+        <label >
+          Current Password:
+          <input name="currentPassword" className="field" required type="password" value={currentPassword} onChange={evt => setCurrentPassword(evt.target.value)} />
+        </label>
+        : null
       }
-      <label htmlFor="newPassword">New Password:</label>
-      <input id="newPassword" name="newPassword" className="field" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
-      <label htmlFor="confirmPassword">Confirm Password:</label>
-      <input id="confirmPassword" name="confirmPassword" className="field" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+      <label>
+        New Password:
+        <input name="newPassword" className="field" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
+      </label>
+      <label>
+        Confirm Password:
+        <input name="confirmPassword" className="field" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+      </label>
       {errorMessage && <p className="error-message">{errorMessage}</p>}
       <DialogButtons show={["ok", "cancel"]} onPress={btn => btn == "cancel" && dialog.current!.submit(null)} />
     </form>

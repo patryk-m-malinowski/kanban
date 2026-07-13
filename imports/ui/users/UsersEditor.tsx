@@ -65,12 +65,12 @@ export const UsersEditor = () => {
   let selectedUser: User | null = getSelectedUser();
 
   const renderMobile = () => {
-    return <div className="box p-1.5 flex flex-col">
+    return <div className="com-patrykmalinowski-pomidor-users-editor p-1.5 flex flex-col">
       <strong><p>All Users:</p></strong>
       <div className="list overflow-y-scroll flex flex-col">
         {
           users.map((user) => {
-            return <div key={user._id} className="list-item flex flex-col gap-1.5 p-1.5">
+            return <div key={user._id} className="list-item flex-col gap-1.5 p-1.5">
               <strong>{user.username}</strong>
               <span>Member since {dayjs(user.createdAt).format("DD MMM YYYY")}</span>
             </div>
@@ -81,9 +81,9 @@ export const UsersEditor = () => {
   };
 
   const renderDesktop = () => {
-    return <div className="box flex flex-row h-full">
+    return <div className="com-patrykmalinowski-pomidor-users-editor flex flex-row h-full">
       <div className="flex flex-col gap-1.5 p-1.5">
-        <div className="toolbar flex flex-row">
+        <div className="com-patrykmalinowski-pomidor-toolbar flex flex-row">
           <button
             onClick={async () => {
               newUserDlg.current?.open();
@@ -100,9 +100,9 @@ export const UsersEditor = () => {
         </div>
       </div >
       {
-        selectedUser ? <div className="box flex-1 overflow-scroll flex">
-          <div className="separator h-full w-[5px]"></div>
-          <div className="flex-1 p-1.5">
+        selectedUser ? <div className="flex-1 overflow-scroll flex">
+          <div className="com-patrykmalinowski-pomidor-users-editor__separator h-full w-1"></div>
+          <div className="com-patrykmalinowski-pomidor-users-editor__editor-container flex-1 p-1.5">
             <UserEditor value={selectedUser} />
           </div>
         </div> : null

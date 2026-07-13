@@ -67,9 +67,9 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
   }
 
   return (
-    <div className="task-box flex flex-col gap-2.5 p-2.5">
+    <div className="com-patrykmalinowski-pomidor-tasks-editor-task-box flex flex-col gap-2.5 p-2">
       <div className="top-bar">
-        <div className="toolbar buttons">
+        <div className="com-patrykmalinowski-pomidor-toolbar buttons">
           <Tippy content="Move to left column">
             <button data-id="btnMoveLeft" className="text-xs" onClick={onButtonClicked} disabled={!user || task.status == "todo"}>
               <ArrowBack fontSize="small" />

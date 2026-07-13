@@ -1,116 +1,143 @@
 * {
   --color-background: #fff8dd;
-  --color-header: #d44d20;
+  --color-header: #d44d20; //!todo sort this out, check variables in avocado
   --color-header-selected: #e17f45;
   --color-text-on-header: white;
 }
 
-.ltf-logo {
-  width: 40px;
-  height: auto;
-  padding: 5px;
-  background-color: white;
-  border-radius: 17px;
-}
+.com-patrykmalinowski-pomidor {
 
-.header-left {
-  overflow: hidden;
-}
+  //HEADER
+  &-header {
+    gap: 1rem;
+    background-color: var(--color-header);
+    color: white;
+  }
 
-.title-text {
-  text-wrap: nowrap;
-  margin: 0;
-}
 
-.welcome-text {
-  text-wrap: nowrap;
-}
+  &-header-left {
+    gap: 1rem;
+    padding: 5px;
 
-.available-produce {
 
-  .produce-box {
-    background-color: var(--color-background);
-    padding: 20px;
-    border: 1px solid black;
+    &__title-text {
+      font-weight: bold;
+      font-size: 2rem;
+    }
+
+    &__logo-container {
+      background-color: white;
+      padding: 5px;
+      border-radius: 17px;
+    }
+
+    &__logo {
+      width: 32px;
+      height: auto;
+    }
+
+  }
+
+  &-header-tabs {
+    @mixin header-tabs {
+      background-color: inherit;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    @include header-tabs; //!todo check if this is needed
+
+    &__button {
+      @include header-tabs;
+      border-left: 1px solid white;
+
+      &--selected {
+        background-color: var(--color-header-selected);
+      }
+    }
+  }
+
+  &-login-form {
+    &__outer {
+      background-color: var(--color-background);
+    }
+  }
+
+  // TASKS EDITOR
+  &-tasks-editor-tasks-column {
     border-radius: 5px;
+    padding: 10px;
+
+    &__label {
+      font-weight: bold;
+    }
   }
-}
 
-.assigned-to {
-  /*TODO: move to theme*/
-  border: 1px solid black;
-  border-radius: 5px;
-  padding: 5px;
-}
+  &-tasks-editor-task-box {
+    --color-task-box-background: white;
+    background-color: var(--color-task-box-background); //!todo
 
-.selected .context-menu-item {
-  background-color: var(--color-header-selected) !important;
-}
-
-.registration-form {
-  .outer {
-    background-color: var(--color-background);
-  }
-}
-
-.login-form-outer {
-  background-color: var(--color-background);
-
-  @media screen and (maxWidth: 1000px) {
-    align-items: flex-start;
-  }
-}
-
-.tasks-editor {
-  .task-box {
-    background-color: white;
     border-radius: 5px;
     border: 1px solid rgb(160, 160, 160);
   }
 
-  .label-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  &-headermenu {
+    &__tab-button {
+      border-top: 1px solid white;
+
+      &:first-child {
+        border-top: 3px solid white;
+      }
+
+      background-color: var(--color-header);
+      color: white;
+
+      &--selected {
+        background-color: var(--color-header-selected);
+      }
+    }
   }
 
-  .tasks-column {
+
+  &-users-editor {
+
+    &__separator {
+      background-color: #e17f45;
+    }
+  }
+
+  //TABLE
+  &-table {
+    // background-color: var(--color-pomidor-table-background);
+    background-color: white;
+    border: 1px solid black;
     border-radius: 5px;
-    padding: 10px;
-    width: 300px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
+    border-spacing: 0;
 
-    .label {
-      font-weight: bold;
+    thead {
+      background-color: var(--color-header);
+      color: white;
     }
 
-    .container {
-      flex: 1;
-      overflow-y: scroll;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    th,
+    td {
+      margin: 0;
+      padding: 5px;
+      border-bottom: 1px solid black;
+      border-right: 1px solid black;
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    &__row--selected {
+      background-color: var(--color-selection);
     }
   }
-}
-
-.headermenu .header-tab-button {
-  background-color: var(--color-header);
-  color: white;
-
-  &.selected {
-    background-color: var(--color-header-selected);
-  }
-
-  border-top: 1px solid white;
-
-  &:first-child {
-    border-top: 3px solid white;
-  }
-}
-
-.separator {
-  background-color: #e17f45;
 }

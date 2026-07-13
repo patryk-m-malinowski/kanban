@@ -31,19 +31,25 @@ export const RegistrationForm = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <div className="header">
+      <div className="com-patrykmalinowski-pomidor-header">
         <HeaderLeft username={null} />
       </div>
-      <div className="login-form-outer flex-1 flex justify-center items-center h-full">
+      <div className="p-5 flex-1 flex justify-center items-center h-full">
         <div className="login-window border border-black rounded p-2.5 flex flex-col justify-center gap-2.5">
           <h2 className="text-center">Register</h2>
-          <form className="max-w-xl" onSubmit={register}>
-            <label>Username:</label>
-            <input className="field" type="username" required value={username} onChange={evt => setUsername(evt.target.value)} />
-            <label>Password:</label>
-            <input className="field" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
-            <label>Confirm Password:</label>
-            <input className="field" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+          <form className="com-patrykmalinowski-pomidor-form max-w-xl" onSubmit={register}>
+            <label>
+              Username:
+              <input className="field" type="username" required value={username} onChange={evt => setUsername(evt.target.value)} />
+            </label>
+            <label>
+              Password:
+              <input className="field" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
+            </label>
+            <label>
+              Confirm Password:
+              <input className="field" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+            </label>
             {errorMessage && <p className="error-message">{errorMessage}</p>}
             <div>
               By registering, please be aware that:

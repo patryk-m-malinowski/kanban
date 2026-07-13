@@ -9,12 +9,12 @@ interface Props {
 
 export const HeaderMenu = (props: Props) => {
   return <div className="relative">
-    <div className="headermenu absolute w-screen">
+    <div className="com-patrykmalinowski-pomidor-headermenu absolute w-screen">
       {
         Object.entries(props.pages).map(([id, page]) => {
-          let classname = "header-tab-button";
+          let classname = "com-patrykmalinowski-pomidor-headermenu__tab-button";
           if (props.selectedPage == page) {
-            classname += " selected";
+            classname += ` ${classname}--selected`;
           }
           return <div
             key={id}

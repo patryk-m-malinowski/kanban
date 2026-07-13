@@ -4,67 +4,40 @@ body {
   --color-selection: #8dc9ff;
 }
 
-.dove-table {
-  background-color: white;
-  border: 1px solid black;
-  border-radius: 5px;
-  border-spacing: 0;
-}
-.dove-table thead {
-  background-color: var(--color-header);
-  color: white;
-}
-.dove-table th,
-.dove-table td {
-  margin: 0;
-  padding: 5px;
-  border-bottom: 1px solid black;
-  border-right: 1px solid black;
-}
-.dove-table th:last-child,
-.dove-table td:last-child {
-  border-right: none;
-}
-.dove-table tr:last-child td {
-  border-bottom: none;
-}
-.dove-table .selected {
-  background-color: var(--color-selection);
-}
-
-.header {
-  gap: 1rem;
-  background-color: var(--color-header);
-  color: white;
-}
-
-.header-left {
-  gap: 1rem;
-}
-
-.header-tabs .header-tab-button {
-  background-color: inherit;
-  color: white;
-  font-size: 1.5rem;
-  font-weight: bold;
-  border-left: 1px solid white;
-}
-.header-tabs .header-tab-button.selected {
-  background-color: var(--color-header-selected);
-}
-
-.box {
+.com-patrykmalinowski-pomidor-web-app {
   background-color: var(--color-background);
 }
-
-.group-box .container {
+.com-patrykmalinowski-pomidor-group-box__container {
   border: 1px solid black;
   border-radius: 5px;
   padding: 10px;
 }
-.group-box .label {
+.com-patrykmalinowski-pomidor-group-box__label {
   font-weight: bold;
   margin: 0 0 5px 0;
+}
+.com-patrykmalinowski-pomidor-window__window {
+  border: 2px solid black;
+  border-radius: 5px;
+}
+.com-patrykmalinowski-pomidor-window__header {
+  font-weight: bold;
+  padding: 10px;
+  color: var(--color-text-on-header);
+  background-color: var(--color-header);
+}
+.com-patrykmalinowski-pomidor-window__content {
+  padding: 10px;
+  background-color: var(--color-background);
+}
+.com-patrykmalinowski-pomidor-window__blocker {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.com-patrykmalinowski-pomidor-toolbar {
+  background-color: #ffdcaf;
+  padding: 5px;
+  border-radius: 5px;
+  gap: 5px;
 }
 
 .field {
@@ -102,6 +75,8 @@ select {
 }
 
 button {
+  display: flex;
+  align-items: center;
   cursor: pointer;
   height: 30px;
   transition: background-color 0.2s ease;
@@ -164,46 +139,12 @@ input[type=checkbox]:after {
   display: none;
 }
 
-input[type=checkbox]:checked:after {
+input {
   display: block;
-}
-
-label.checkbox {
-  align-items: center;
-  display: flex;
 }
 
 input.field:read-only {
   cursor: not-allowed;
-}
-
-.toolbar, .dialog-toolbar {
-  background-color: #ffdcaf;
-  padding: 5px;
-  border-radius: 5px;
-  gap: 5px;
-}
-
-.window .blocker {
-  background-color: rgba(0, 0, 0, 0.5);
-}
-.window .window-elem {
-  border: 2px solid black;
-  border-radius: 5px;
-}
-.window .window-elem .header {
-  font-weight: bold;
-  padding: 10px;
-  color: var(--color-text-on-header);
-  background-color: var(--color-header);
-}
-.window .window-elem .content {
-  padding: 10px;
-  background-color: var(--color-background);
-}
-
-.dialog-toolbar {
-  background-color: transparent;
 }
 
 .error-message {
@@ -253,6 +194,25 @@ form button.extra {
 }
 .list .list-item:not(:last-child) {
   border-bottom: 1px solid black;
+}
+
+select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+p {
+  line-height: 1.2rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: revert;
 }
 
 /*# sourceMappingURL=avocado.css.map */

@@ -270,17 +270,17 @@ export const Window = (props: WindowProps) => {
   }));
 
   //RENDER
-  const render = () => (<div className={props.className || "window"} onMouseMove={onMouseMoveDialog}>
-    <div className="blocker fixed inset-0">
+  const render = () => (<div className={props.className || "com-patrykmalinowski-pomidor-window"} onMouseMove={onMouseMoveDialog}>
+    <div className="com-patrykmalinowski-pomidor-window__blocker fixed inset-0">
     </div>
-    <div className="window-elem absolute flex flex-col"
+    <div className="com-patrykmalinowski-pomidor-window__window absolute flex flex-col"
       ref={onWindowMount}
       onMouseDown={props.resizable ? onResizeMouseDown : undefined}>
-      <div className="header flex-none" style={{ cursor: draggable ? "move" : "default" }}
+      <div className="com-patrykmalinowski-pomidor-window__header flex-none" style={{ cursor: draggable ? "move" : "default" }}
         onMouseDown={draggable ? onMouseDownHeader : undefined}>
         {props.title}
       </div>
-      <div className="content flex-1">
+      <div className="com-patrykmalinowski-pomidor-window__content flex-1">
         {props.children}
       </div>
     </div>
