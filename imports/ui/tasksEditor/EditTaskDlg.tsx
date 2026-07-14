@@ -22,8 +22,8 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
   }));
 
 
-  let [title, setTitle] = useBlockInbound(task?.title || "", (value) => onChange?.(({ title: value })));
-  let [description, setDescription] = useBlockInbound(task?.description || "", (value) => onChange?.(({ description: value })));
+  let [title, setTitle] = useBlockInbound(task?.title || "", (value: string) => onChange?.(({ title: value })));
+  let [description, setDescription] = useBlockInbound(task?.description || "", (value: string) => onChange?.(({ description: value })));
 
   return (
     <SumbittableDlg<Task> title="New Task" myRef={dlgRef}>

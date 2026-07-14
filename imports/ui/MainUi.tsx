@@ -9,6 +9,7 @@ import React, { useEffect, useState } from "react";
 import { HeaderLeft } from "./HeaderLeft";
 import { HeaderMenu } from "./header/HeaderMenu";
 import { useTracker } from "meteor/react-meteor-data";
+import { ThemeSelector } from "/imports/ui/header/ThemeSelector";
 
 const PAGES: Record<string, Page> = {
   tasks: {
@@ -42,11 +43,16 @@ export const MainUi = () => {
     <div className="com-patrykmalinowski-avocado-web-app flex flex-col max-h-full">
       <div className="com-patrykmalinowski-pomidor-header">
         <HeaderLeft username={username} />
-        <div className="display-desktop">
-          <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
-        </div>
-        <div className="display-mobile flex items-center justify-center">
-          <div className="p-1.5" onClick={() => setShowingMenu(!showingMenu)} ><Menu /></div>
+        <div className="flex gap-1">
+          <div className="hidden md:block h-full">
+            <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
+          </div>
+          <div className="flex md:hidden items-center justify-center">
+            <div className="p-1.5" onClick={() => setShowingMenu(!showingMenu)} ><Menu /></div>
+          </div>
+          <div className="p-1 flex justify-center items-center">
+            <ThemeSelector />
+          </div>
         </div>
       </div>
       {

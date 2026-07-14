@@ -7,7 +7,7 @@ interface Props {
   onChangeSelectedPage: (page: Page) => void;
 }
 
-export const HeaderMenu = (props: Props) => {
+export function HeaderMenu(props: Props) {
   return <div className="relative">
     <div className="com-patrykmalinowski-pomidor-headermenu absolute w-screen">
       {

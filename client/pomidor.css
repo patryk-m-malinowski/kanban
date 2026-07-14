@@ -5,6 +5,9 @@
   --color-text-on-header: white;
 }
 
+.com-patrykmalinowski-pomidor-dark-theme * {
+  --color-header: black;
+}
 .com-patrykmalinowski-pomidor-header {
   gap: 1rem;
   background-color: var(--color-header);
@@ -35,6 +38,9 @@
 }
 .com-patrykmalinowski-pomidor-header-tabs__button {
   border-left: 1px solid white;
+}
+.com-patrykmalinowski-pomidor-header-tabs__button:last-child {
+  border-right: 1px solid white;
 }
 .com-patrykmalinowski-pomidor-header-tabs__button--selected {
   background-color: var(--color-header-selected);
@@ -95,6 +101,21 @@
 }
 .com-patrykmalinowski-pomidor-table__row--selected {
   background-color: var(--color-selection);
+}
+.com-patrykmalinowski-pomidor-selectable-menu__item {
+  padding: 5px;
+}
+.com-patrykmalinowski-pomidor-selectable-menu__item:not(:last-child) {
+  border-bottom: 1px solid black;
+}
+.com-patrykmalinowski-pomidor-selectable-menu__item--selected {
+  background-color: var(--color-selection);
+}
+
+.MuiPopper-root {
+  border: 2px solid black;
+  border-radius: 5px;
+  background-color: white;
 }
 
 /*# sourceMappingURL=pomidor.css.map */
