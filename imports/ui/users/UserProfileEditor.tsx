@@ -2,13 +2,13 @@ import { Meteor } from "meteor/meteor";
 import GroupBox from "/imports/ui/util/GroupBox";
 import dayjs from "dayjs";
 import ChangePasswordDlg, { ChangePasswordDlgApi } from "./ChangePasswordDlg";
-import { Close, Key, Logout, Edit } from "@mui/icons-material";
+import { Close, Key, Logout, Edit, Link } from "@mui/icons-material";
 import { Accounts } from "meteor/accounts-base";
 import React, { useContext, useRef } from "react";
 import { CommonDialogsApi, CommonDialogsContext } from "../util/dialog/CommonDialogs";
-import { Tooltip } from "@mui/material";
 import { useNavigate } from "react-router";
 import { User } from "/imports/data/users/User";
+import Tippy from "@tippyjs/react";
 
 /**
  * A component that allows the user to edit a system user's details.
@@ -83,7 +83,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
             }
           }}><Close />{"Delete Account"}</button>
         <button onClick={onLogoutClicked}><Logout />Log Out</button>
-        {currentUser?.isAdmin && <button onClick={onShowConnectionInfo}>Show Connection Info</button>}
+        {currentUser?.isAdmin && <button onClick={onShowConnectionInfo}><Link />Show Connection Info</button>}
       </div>
       <div className="max-w-100">
         <GroupBox label="Details">
@@ -92,9 +92,9 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
               Username:
               <div className="flex gap-1.5 items-center">
                 <input type="text" readOnly={true} value={value.username} />
-                <Tooltip title="Change Username">
+                <Tippy content="Change Username">
                   <button onClick={changeUsername}><Edit /></button>
-                </Tooltip>
+                </Tippy>
               </div>
             </label>
             <label>

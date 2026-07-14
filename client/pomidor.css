@@ -75,6 +75,14 @@
 .com-patrykmalinowski-pomidor-users-editor__separator {
   background-color: #e17f45;
 }
+.com-patrykmalinowski-pomidor-users-list {
+  background: white;
+  border: 1px solid black;
+  border-radius: 5px;
+}
+.com-patrykmalinowski-pomidor-users-list__item:not(:last-child) {
+  border-bottom: 1px solid black;
+}
 .com-patrykmalinowski-pomidor-table {
   background-color: white;
   border: 1px solid black;

@@ -9,7 +9,6 @@ import DoveTable, {
 import NewUserDialog, { NewUserDialogApi } from "./NewUserDialog";
 import { useSubscribe, useTracker } from "meteor/react-meteor-data";
 import React, { useRef, useState } from "react";
-import { useIsDesktop } from "../util/window";
 import dayjs from "dayjs";
 
 const COLUMNS: Column<User>[] = [
@@ -32,8 +31,6 @@ const COLUMNS: Column<User>[] = [
 export const UsersEditor = () => {
   // PROPERTIES
   let newUserDlg: React.MutableRefObject<NewUserDialogApi | null> = useRef(null);
-
-  let isDesktop = useIsDesktop();
 
   let loading = useSubscribe("users.allUsers");
 
@@ -65,12 +62,12 @@ export const UsersEditor = () => {
   let selectedUser: User | null = getSelectedUser();
 
   const renderMobile = () => {
-    return <div className="com-patrykmalinowski-pomidor-users-editor p-1.5 flex flex-col">
+    return <div className="com-patrykmalinowski-pomidor-users-editor p-1.5 flex flex-col h-full">
       <strong><p>All Users:</p></strong>
-      <div className="list overflow-y-scroll flex flex-col">
+      <div className="com-patrykmalinowski-pomidor-users-list list overflow-y-scroll flex flex-col">
         {
           users.map((user) => {
-            return <div key={user._id} className="list-item flex-col gap-1.5 p-1.5">
+            return <div key={user._id} className="com-patrykmalinowski-pomidor-users-list__item flex flex-col gap-1 p-1">
               <strong>{user.username}</strong>
               <span>Member since {dayjs(user.createdAt).format("DD MMM YYYY")}</span>
             </div>
@@ -111,7 +108,14 @@ export const UsersEditor = () => {
     </div >
   }
 
-  return isDesktop ? renderDesktop() : renderMobile()
+  return <>
+    <div className="lg:hidden h-full">
+      {renderMobile()}
+    </div>
+    <div className="hidden lg:block h-full">
+      {renderDesktop()}
+    </div>
+  </>
 };
 
 export default UsersEditor;

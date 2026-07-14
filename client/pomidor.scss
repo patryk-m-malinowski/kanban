@@ -110,6 +110,18 @@
     }
   }
 
+  &-users-list {
+    background: white;
+    border: 1px solid black;
+    border-radius: 5px;
+
+    &__item {
+      &:not(:last-child) {
+        border-bottom: 1px solid black;
+      }
+    }
+  }
+
   //TABLE
   &-table {
     // background-color: var(--color-pomidor-table-background);

@@ -51,8 +51,8 @@ export function ThemeSelector() {
     setTheme(id as ThemeId);
   }
 
-  return <>
-    <div ref={buttonRef} onClick={() => setOpen(true)}><Sunny /></div>
+  return <div className='flex items-center justify-center' ref={buttonRef} onClick={() => setOpen(true)}>
+    <Sunny />
     <Popper open={open} anchorEl={buttonRef.current} >
       <ClickAwayListener onClickAway={() => setOpen(false)}>
         <div>
@@ -67,5 +67,5 @@ export function ThemeSelector() {
         </div>
       </ClickAwayListener>
     </Popper>
-  </>
+  </div>
 }

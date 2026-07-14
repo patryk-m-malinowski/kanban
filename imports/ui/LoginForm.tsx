@@ -69,7 +69,7 @@ export function LoginForm() {
       <div className="com-patrykmalinowski-pomidor-header">
         <HeaderLeft username={null} />
       </div>
-      <div className="com-patrykmalinowski-pomidor-login-form__outer flex justify-center h-full items-start md:items-center">
+      <div className="com-patrykmalinowski-pomidor-login-form__outer flex justify-center h-full items-start lg:items-center">
         <div className="border border-black rounded p-2.5 flex flex-col justify-center gap-2.5 w-full max-w-xs">
           <h2 className="text-center font-bold">Log In</h2>
           <div>

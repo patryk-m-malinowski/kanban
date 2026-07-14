@@ -10,6 +10,8 @@ import { HeaderLeft } from "./HeaderLeft";
 import { HeaderMenu } from "./header/HeaderMenu";
 import { useTracker } from "meteor/react-meteor-data";
 import { ThemeSelector } from "/imports/ui/header/ThemeSelector";
+import { ClickAwayListener } from "@mui/material";
+import Tippy from "@tippyjs/react";
 
 const PAGES: Record<string, Page> = {
   tasks: {
@@ -39,24 +41,33 @@ export const MainUi = () => {
 
   let username = user?.username ?? "Spectator";
 
+  function onChangeSelectedPage(page: Page) {
+    setShowingMenu(false);
+    setSelectedPage(page);
+  }
+
   return (
     <div className="com-patrykmalinowski-avocado-web-app flex flex-col max-h-full">
       <div className="com-patrykmalinowski-pomidor-header">
         <HeaderLeft username={username} />
         <div className="flex gap-1">
-          <div className="hidden md:block h-full">
+          <div className="hidden lg:block h-full">
             <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
           </div>
-          <div className="flex md:hidden items-center justify-center">
-            <div className="p-1.5" onClick={() => setShowingMenu(!showingMenu)} ><Menu /></div>
+          <div className="flex lg:hidden items-center justify-center">
+            <ClickAwayListener onClickAway={() => setShowingMenu(false)}>
+              <div className="p-1.5" onClick={() => setShowingMenu(!showingMenu)} ><Menu /></div>
+            </ClickAwayListener>
           </div>
-          <div className="p-1 flex justify-center items-center">
-            <ThemeSelector />
-          </div>
+          <Tippy content="Select theme">
+            <div className="p-1 flex justify-stretch items-stretch">
+              <ThemeSelector />
+            </div>
+          </Tippy>
         </div>
       </div>
       {
-        showingMenu && <HeaderMenu pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
+        showingMenu && <HeaderMenu pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={onChangeSelectedPage} />
       }
       {
         Object.entries(PAGES).map(([id, page]) => {

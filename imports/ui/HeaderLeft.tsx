@@ -7,7 +7,7 @@ export const HeaderLeft = ({ username }: { username: string | null }) => {
         <img src="/ltf-logo-64.jpg" alt="LTF Logo" className="com-patrykmalinowski-pomidor-header-left__logo" />
       </div>
       <h1 className="com-patrykmalinowski-pomidor-header-left__title-text margin-0">Pomidor</h1>
-      {username && <p className="com-patrykmalinowski-pomidor-header-left__welcome-text text-nowrap">Welcome, {username}</p>}
+      {username && <p className="com-patrykmalinowski-pomidor-header-left__welcome-text text-nowrap hidden lg:block">Welcome, {username}</p>}
     </div>
   );
 };

@@ -181,15 +181,6 @@ textarea {
     display: none;
   }
 }
-.list {
-  background: white;
-  border: 1px solid black;
-  border-radius: 5px;
-}
-.list .list-item:not(:last-child) {
-  border-bottom: 1px solid black;
-}
-
 select {
   display: flex;
   align-items: center;
