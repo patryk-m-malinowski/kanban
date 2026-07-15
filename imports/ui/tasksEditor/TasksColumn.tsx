@@ -8,7 +8,7 @@ export function TasksColumn({ label, color, children }: { label: string, color: 
           <p className="com-patrykmalinowski-pomidor-tasks-editor-tasks-column__label">{label}</p>
         </div>
       </div>
-      <div className="flex flex-col gap-1 overflow-y-scroll">
+      <div className="flex flex-col gap-1 overflow-y-auto">
         {children}
       </div>
     </div>

@@ -79,21 +79,21 @@ export function TasksEditor() {
                 setTaskBeingEdited(null);
               }
             }}>
-              <TasksColumn label="To Do" color="#fbd2d2">
+              <TasksColumn label="To Do" color="var(--pomidor-color-tasks-col-todo)">
                 {
                   tasksTodo.map(task => (
                     <TaskBox key={task._id} task={task} onChange={(change: EditInfo) => onTaskChange(task._id, change)} />
                   ))
                 }
               </TasksColumn>
-              <TasksColumn label="In Progress" color="#F9F4B5">
+              <TasksColumn label="In Progress" color="var(--pomidor-color-tasks-col-inprogress)">
                 {
                   tasksInProgress.map(task => (
                     <TaskBox key={task._id} task={task} onChange={(change: EditInfo) => onTaskChange(task._id, change)} />
                   ))
                 }
               </TasksColumn>
-              <TasksColumn label="Done" color="#bcecbc">
+              <TasksColumn label="Done" color="var(--pomidor-color-tasks-col-done)">
                 {
 
                   tasksDone.map(task => (

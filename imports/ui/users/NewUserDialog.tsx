@@ -75,7 +75,7 @@ export const NewUserDialog = (props: Props) => {
     <div className="flex flex-col gap-1.5">
       <label>
         Username:
-        <input value={username} onChange={evt => setUsername(evt.target.value)} />
+        <input type="text" value={username} onChange={evt => setUsername(evt.target.value)} />
       </label>
       <label>
         Password:

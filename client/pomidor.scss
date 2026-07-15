@@ -1,20 +1,32 @@
-* {
-  --color-background: #fff8dd;
-  --color-header: #d44d20; //!todo sort this out, check variables in avocado
-  --color-header-selected: #e17f45;
-  --color-text-on-header: white;
+body:not(.com-patrykmalinowski-avocado-dark-theme) * {
+  --pomidor-color-header: var(--avocado-color-window-header);
+  --pomidor-color-header-text: var(--avocado-color-window-header-text);
+  --pomidor-color-header-selected: #e17f45;
+  --pomidor-color-separator: #e17f45;
+  --pomidor-color-task-box-background: white;
+  --pomidor-color-tasks-col-done: #bcecbc;
+  --pomidor-color-tasks-col-inprogress: #F9F4B5;
+  --pomidor-color-tasks-col-todo: #fbd2d2;
+}
+
+body.com-patrykmalinowski-avocado-dark-theme * {
+  --pomidor-color-header-selected: #a1573d;
+  --pomidor-color-header-text: var(--avocado-color-window-header-text);
+  --pomidor-color-header: var(--avocado-color-window-header);
+  --pomidor-color-separator: #4c4c4c;
+  --pomidor-color-task-box-background: var(--avocado-color-box);
+  --pomidor-color-tasks-col-done: #14450c;
+  --pomidor-color-tasks-col-inprogress: #353802;
+  --pomidor-color-tasks-col-todo: #400e0e;
 }
 
 .com-patrykmalinowski-pomidor {
-  &-dark-theme * {
-    --color-header: black;
-  }
 
   //HEADER
   &-header {
     gap: 1rem;
-    background-color: var(--color-header);
-    color: white;
+    background-color: var(--pomidor-color-header);
+    color: var(--pomidor-color-header-text);
   }
 
 
@@ -42,33 +54,32 @@
   }
 
   &-header-tabs {
-    background-color: inherit;
-    color: white;
     font-size: 1.5rem;
     font-weight: bold;
 
 
     &__button {
-      border-left: 1px solid white;
+      border-left: 1px solid var(--pomidor-color-header-text);
 
       &:last-child {
-        border-right: 1px solid white;
+        border-right: 1px solid var(--pomidor-color-header-text);
       }
 
       &--selected {
-        background-color: var(--color-header-selected);
+        background-color: var(--pomidor-color-header-selected);
       }
     }
   }
 
   &-login-form {
     &__outer {
-      background-color: var(--color-background);
+      background-color: var(--avocado-color-background);
     }
   }
 
   // TASKS EDITOR
   &-tasks-editor-tasks-column {
+    border: 1px solid var(--avocado-color-box-border);
     border-radius: 5px;
     padding: 10px;
 
@@ -78,8 +89,7 @@
   }
 
   &-tasks-editor-task-box {
-    --color-task-box-background: white;
-    background-color: var(--color-task-box-background); //!todo
+    background-color: var(--pomidor-color-task-box-background);
 
     border-radius: 5px;
     border: 1px solid rgb(160, 160, 160);
@@ -87,60 +97,58 @@
 
   &-headermenu {
     &__tab-button {
-      border-top: 1px solid white;
+      border-top: 1px solid var(--pomidor-color-header-text);
 
       &:first-child {
-        border-top: 3px solid white;
+        border-top: 3px solid var(--pomidor-color-header-text);
       }
 
-      background-color: var(--color-header);
-      color: white;
+      background-color: var(--avocado-color-window-header);
+      color: var(--pomidor-color-header-text);
 
       &--selected {
-        background-color: var(--color-header-selected);
+        background-color: var(--pomidor-color-header-selected);
       }
     }
   }
 
 
   &-users-editor {
-
     &__separator {
-      background-color: #e17f45;
+      background-color: var(--pomidor-color-separator);
     }
   }
 
   &-users-list {
-    background: white;
-    border: 1px solid black;
+    background: var(--avocado-color-box);
+    border: 1px solid var(--avocado-color-box-border);
     border-radius: 5px;
 
     &__item {
       &:not(:last-child) {
-        border-bottom: 1px solid black;
+        border-bottom: 1px solid var(--avocado-color-box-border);
       }
     }
   }
 
   //TABLE
   &-table {
-    // background-color: var(--color-pomidor-table-background);
-    background-color: white;
-    border: 1px solid black;
+    background-color: var(--avocado-color-box);
+    border: 1px solid var(--avocado-color-box-border);
     border-radius: 5px;
     border-spacing: 0;
 
     thead {
-      background-color: var(--color-header);
-      color: white;
+      background-color: var(--avocado-color-window-header);
+      color: var(--avocado-color-window-header-text);
     }
 
     th,
     td {
       margin: 0;
       padding: 5px;
-      border-bottom: 1px solid black;
-      border-right: 1px solid black;
+      border-bottom: 1px solid var(--avocado-color-box-border);
+      border-right: 1px solid var(--avocado-color-box-border);
 
       &:last-child {
         border-right: none;
@@ -152,7 +160,7 @@
     }
 
     &__row--selected {
-      background-color: var(--color-selection);
+      background-color: var(--avocado-color-selection);
     }
   }
 
@@ -161,11 +169,11 @@
       padding: 5px;
 
       &:not(:last-child) {
-        border-bottom: 1px solid black;
+        border-bottom: 1px solid var(--avocado-color-box-border);
       }
 
       &--selected {
-        background-color: var(--color-selection);
+        background-color: var(--avocado-color-selection);
       }
     }
   }
@@ -173,7 +181,7 @@
 
 //THIRD-PARTY
 .MuiPopper-root {
-  border: 2px solid black;
+  border: 2px solid var(--avocado-color-box-border);
   border-radius: 5px;
-  background-color: white;
+  background-color: var(--avocado-color-box);
 }
