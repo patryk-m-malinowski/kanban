@@ -2,6 +2,7 @@ import { Meteor } from "meteor/meteor";
 import React, { useState } from "react";
 import HeaderLeft from "./HeaderLeft";
 import { useNavigate } from "react-router";
+import { ThemeSelector } from "./header/ThemeSelector";
 
 export function LoginForm() {
   let [username, setUsername] = useState("");
@@ -68,6 +69,7 @@ export function LoginForm() {
     <div className="com-patrykmalinowski-pomidor-login-form w-screen h-screen flex flex-col">
       <div className="com-patrykmalinowski-pomidor-header">
         <HeaderLeft username={null} />
+        <ThemeSelector />
       </div>
       <div className="com-patrykmalinowski-pomidor-login-form__outer flex justify-center h-full items-start lg:items-center">
         <div className="border border-black rounded p-2.5 flex flex-col justify-center gap-2.5 w-full max-w-xs">
