@@ -70,14 +70,14 @@ export function LoginForm() {
     <div className="com-patrykmalinowski-pomidor-login-form w-screen h-screen flex flex-col">
       <div className="com-patrykmalinowski-pomidor-header">
         <HeaderLeft username={null} />
-        <div className="com-patrykmalinowski-pomidor-header-theme-selector h-full flex items-center justify-center">
-          <Tippy content="Select theme">
+        <Tippy content="Select theme">
+          <div className="com-patrykmalinowski-pomidor-header-theme-selector h-full flex items-center justify-center">
             <ThemeSelector />
-          </Tippy>
-        </div>
+          </div>
+        </Tippy>
       </div>
-      <div className="com-patrykmalinowski-pomidor-login-form__outer flex justify-center h-full items-start lg:items-center">
-        <div className="border border-black rounded p-2.5 flex flex-col justify-center gap-2.5 w-full max-w-xs">
+      <div className="com-patrykmalinowski-pomidor-login-form__outer flex justify-center h-full items-center lg:items-center">
+        <div className="com-patrykmalinowski-pomidor-login-form__box flex flex-col justify-center gap-2.5 w-full max-w-xs">
           <h2 className="text-center font-bold">Log In</h2>
           <div>
             <label className="flex gap-1 items-center">

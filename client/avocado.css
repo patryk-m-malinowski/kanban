@@ -41,8 +41,9 @@ body.com-patrykmalinowski-avocado-dark-theme, body.com-patrykmalinowski-avocado-
   --avocado-color-button-border: var(--avocado-color-box-border);
   --avocado-color-button-disabled-background: #203d22;
   --avocado-color-button-disabled-text: #666;
-  --avocado-color-button-extra-text: black;
-  --avocado-color-button-extra: white;
+  --avocado-color-button-extra: black;
+  --avocado-color-button-extra-border: white;
+  --avocado-color-button-extra-text: white;
   --avocado-color-button-text: white;
   --avocado-color-error-message: red;
   --avocado-color-groupbox-border: #6d6d6d;
@@ -100,7 +101,7 @@ body {
 .com-patrykmalinowski-avocado-button-extra {
   background: var(--avocado-color-button-extra);
   color: var(--avocado-color-button-extra-text);
-  border: 1px solid var(--avocado-color-button-extra);
+  border: 1px solid var(--avocado-color-button-extra-border);
 }
 .com-patrykmalinowski-avocado-error-message {
   color: var(--avocado-color-error-message);
