@@ -1,3 +1,4 @@
+@import "./tailwind.css";
 body:not(.com-patrykmalinowski-avocado-dark-theme) * {
   --pomidor-color-header: var(--avocado-color-window-header);
   --pomidor-color-header-text: var(--avocado-color-window-header-text);
@@ -21,22 +22,25 @@ body.com-patrykmalinowski-avocado-dark-theme * {
 }
 
 .com-patrykmalinowski-pomidor-header {
-  gap: 1rem;
+  @apply gap-1;
   background-color: var(--pomidor-color-header);
   color: var(--pomidor-color-header-text);
 }
+.com-patrykmalinowski-pomidor-header * {
+  --pomidor-header-padding: var(--spacing);
+}
 .com-patrykmalinowski-pomidor-header-left {
-  gap: 1rem;
-  padding: 5px;
+  @apply gap-2;
+  padding: var(--pomidor-header-padding);
 }
 .com-patrykmalinowski-pomidor-header-left__title-text {
   font-weight: bold;
   font-size: 2rem;
 }
 .com-patrykmalinowski-pomidor-header-left__logo-container {
+  @apply p-1 rounded-xl;
+  overflow: hidden;
   background-color: white;
-  padding: 5px;
-  border-radius: 17px;
 }
 .com-patrykmalinowski-pomidor-header-left__logo {
   width: 32px;
@@ -54,6 +58,9 @@ body.com-patrykmalinowski-avocado-dark-theme * {
 }
 .com-patrykmalinowski-pomidor-header-tabs__button--selected {
   background-color: var(--pomidor-color-header-selected);
+}
+.com-patrykmalinowski-pomidor-header-theme-selector {
+  padding: var(--pomidor-header-padding);
 }
 .com-patrykmalinowski-pomidor-login-form__outer {
   background-color: var(--avocado-color-background);

@@ -54,13 +54,13 @@ export const MainUi = () => {
           <div className="hidden lg:block h-full">
             <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
           </div>
-          <div className="flex lg:hidden items-center justify-center">
-            <ClickAwayListener onClickAway={() => setShowingMenu(false)}>
-              <div className="p-1.5" onClick={() => setShowingMenu(!showingMenu)} ><Menu /></div>
-            </ClickAwayListener>
-          </div>
+          <ClickAwayListener onClickAway={() => setShowingMenu(false)}>
+            <div className="flex lg:hidden items-center justify-center h-full" onClick={() => setShowingMenu(!showingMenu)}>
+              <Menu />
+            </div>
+          </ClickAwayListener>
           <Tippy content="Select theme">
-            <div className="p-1 flex justify-stretch items-stretch">
+            <div className="com-patrykmalinowski-pomidor-header-theme-selector flex justify-stretch items-stretch">
               <ThemeSelector />
             </div>
           </Tippy>

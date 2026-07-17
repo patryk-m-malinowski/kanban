@@ -38,6 +38,7 @@ export interface ThemeObject {
 }
 
 export const ThemeContext = createContext<ThemeObject>(null as any);
+
 /**
  * Custom hook which stores the user them selection (system default/light/dark)
  * and updates the document class name accordingly.

@@ -73,7 +73,7 @@ body {
 }
 
 @mixin m-line-height {
-  line-height: 1rem;
+  line-height: 1;
 }
 
 .com-patrykmalinowski-avocado {
@@ -240,6 +240,7 @@ h3,
 h4,
 h5,
 h6 {
+  @include m-line-height;
   font-size: revert;
 }
 
