@@ -1,7 +1,6 @@
 import { Meteor } from "meteor/meteor";
 import { useState } from "react";
 import React from "react";
-import { HeaderLeft } from "../HeaderLeft";
 import { useNavigate } from "react-router";
 
 export const RegistrationForm = () => {
@@ -30,41 +29,36 @@ export const RegistrationForm = () => {
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <div className="com-patrykmalinowski-pomidor-header">
-        <HeaderLeft username={null} />
-      </div>
-      <div className="p-5 flex-1 flex justify-center items-center h-full">
-        <div className="border border-black rounded p-2.5 flex flex-col justify-center gap-2.5">
-          <h2 className="text-center">Register</h2>
-          <form className="com-patrykmalinowski-pomidor-form max-w-xl" onSubmit={register}>
-            <label>
-              Username:
-              <input type="text" required value={username} onChange={evt => setUsername(evt.target.value)} />
-            </label>
-            <label>
-              Password:
-              <input type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
-            </label>
-            <label>
-              Confirm Password:
-              <input type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
-            </label>
-            {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
-            <div>
-              By registering, please be aware that:
-              <ul>
-                <li>Your username will be visible to other users, so please do not enter any personal information into the username field.</li>
-                <li>Your account will be deleted after 7 days of inactivity.</li>
-              </ul>
-              <div className="flex items-start gap-1.5">
-                <input type="checkbox" required /> <p>I have read and agree to the above conditions, and acknowledge the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
-              </div>
+    <div className="p-5 flex-1 flex justify-center items-center h-full">
+      <div className="border border-black rounded p-2.5 flex flex-col justify-center gap-2.5">
+        <h2 className="text-center">Register</h2>
+        <form className="com-patrykmalinowski-pomidor-form max-w-xl" onSubmit={register}>
+          <label>
+            Username:
+            <input type="text" required value={username} onChange={evt => setUsername(evt.target.value)} />
+          </label>
+          <label>
+            Password:
+            <input type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
+          </label>
+          <label>
+            Confirm Password:
+            <input type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+          </label>
+          {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
+          <div>
+            By registering, please be aware that:
+            <ul>
+              <li>Your username will be visible to other users, so please do not enter any personal information into the username field.</li>
+              <li>Your account will be deleted after 7 days of inactivity.</li>
+            </ul>
+            <div className="flex items-start gap-1.5">
+              <input type="checkbox" required /> <p>I have read and agree to the above conditions, and acknowledge the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
             </div>
-            <button type="submit">Register!</button>
-            <button className="extra" type="button" onClick={() => navigate("/")}>Login as existing user</button>
-          </form>
-        </div>
+          </div>
+          <button type="submit">Register!</button>
+          <button className="extra" type="button" onClick={() => navigate("/")}>Login as existing user</button>
+        </form>
       </div>
     </div>);
 }

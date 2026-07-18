@@ -1,11 +1,8 @@
 import React from "react";
-import { HeaderLeft } from "./HeaderLeft";
 
 export const PrivacyPolicy = () => {
   return (<div className="flex flex-col h-screen">
-    <div className="com-patrykmalinowski-pomidor-header flex-none">
-      <HeaderLeft username={null} />
-    </div>
+    //!!todo header
     <div className="overflow-y-scroll flex-1 p-5">
       <h1>Privacy Policy</h1>
       <p>Last updated: 6th February 2026</p>
