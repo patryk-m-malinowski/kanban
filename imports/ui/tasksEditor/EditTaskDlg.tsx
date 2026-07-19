@@ -28,7 +28,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
   return (
     <SumbittableDlg<Task> title={mode == "new" ? "New Task" : "Edit Task"} myRef={dlgRef}>
       <div className="flex flex-col gap-2.5">
-        <form className="com-patrykmalinowski-pomidor-form">
+        <div className="com-patrykmalinowski-pomidor-form">
           <label>
             Title:
             <input type="text" className="field" value={title} onChange={evt => setTitle(evt.target.value)} />
@@ -46,7 +46,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
               <p className="com-patrykmalinowski-avocado-error-message">{error}</p>
               : null
           }
-        </form>
+        </div>
         <DialogButtons show={mode == "new" ? ["ok", "cancel"] : ["close"]} onPress={(btn: string) => {
           if (btn == "cancel") return dlgRef.current!.submit(null);
           if (!title) {

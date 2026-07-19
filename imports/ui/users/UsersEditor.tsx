@@ -63,7 +63,7 @@ export const UsersEditor = () => {
 
   const renderMobile = () => {
     return <div className="com-patrykmalinowski-pomidor-users-editor p-1.5 flex flex-col h-full">
-      <strong><p>All Users:</p></strong>
+      <p>All Users:</p>
       <div className="com-patrykmalinowski-pomidor-users-list list overflow-y-scroll flex flex-col">
         {
           users.map((user) => {
@@ -87,7 +87,7 @@ export const UsersEditor = () => {
             }}><Add />Create User</button>
         </div>
 
-        <div className="w-[500px]">
+        <div className="w-125">
           <DoveTable
             maxHeight="500px"
             columns={COLUMNS}
@@ -97,9 +97,9 @@ export const UsersEditor = () => {
         </div>
       </div >
       {
-        selectedUser ? <div className="flex-1 overflow-scroll flex">
+        selectedUser ? <div className="flex-1 flex">
           <div className="com-patrykmalinowski-pomidor-users-editor__separator h-full w-1"></div>
-          <div className="com-patrykmalinowski-pomidor-users-editor__editor-container flex-1 p-1.5">
+          <div className="com-patrykmalinowski-pomidor-users-editor__editor-container flex-1 p-2">
             <UserEditor value={selectedUser} />
           </div>
         </div> : null

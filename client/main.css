@@ -302,6 +302,9 @@ body.com-patrykmalinowski-avocado-dark-theme * {
 .com-patrykmalinowski-pomidor-header-theme-selector {
   padding: var(--pomidor-header-padding);
 }
+.com-patrykmalinowski-pomidor-login-form {
+  @apply p-1;
+}
 .com-patrykmalinowski-pomidor-login-form__box {
   @apply p-3 rounded-md border border-(--avocado-color-box-border);
 }
@@ -419,7 +422,7 @@ body.com-patrykmalinowski-avocado-dark-theme * {
   gap: 3px;
 }
 .com-patrykmalinowski-pomidor-login-form {
-  @apply p-1 w-full h-full flex flex-col justify-center items-center;
+  @apply w-full h-full flex flex-col justify-center items-center;
 }
 .com-patrykmalinowski-pomidor-login-form__box {
   @apply w-full max-w-xl flex flex-col items-stretch gap-1;

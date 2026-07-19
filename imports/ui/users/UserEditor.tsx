@@ -17,7 +17,7 @@ export const UserEditor = (props: { value: User }) => {
     <div className="flex flex-col gap-4">
       <div className="max-w-100">
         <GroupBox label="Details">
-          <form className="com-patrykmalinowski-pomidor-form">
+          <div className="com-patrykmalinowski-pomidor-form">
             <CheckBox label="Admin" disabled={!currentUser || currentUser._id === value._id || !currentUser.isAdmin} checked={value.isAdmin || false} readOnly={!!currentUser && !currentUser.isAdmin} onChange={onAdminChange} />
             <label>
               Username:
@@ -27,7 +27,7 @@ export const UserEditor = (props: { value: User }) => {
               Date Joined:
               <DateViewer value={value.createdAt ?? new Date(0)} />
             </label>
-          </form>
+          </div>
         </GroupBox>
       </div>
     </div>
