@@ -26,7 +26,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
   let [description, setDescription] = useBlockInbound(task?.description || "", (value: string) => onChange?.(({ description: value })));
 
   return (
-    <SumbittableDlg<Task> title="New Task" myRef={dlgRef}>
+    <SumbittableDlg<Task> title={mode == "new" ? "New Task" : "Edit Task"} myRef={dlgRef}>
       <div className="flex flex-col gap-2.5">
         <form className="com-patrykmalinowski-pomidor-form">
           <label>

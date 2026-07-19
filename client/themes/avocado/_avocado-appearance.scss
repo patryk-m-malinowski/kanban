@@ -117,15 +117,13 @@ a {
     }
 
     &__header {
-      font-weight: bold;
-      padding: 10px;
+      @apply p-1 pl-2 font-bold;
       color: var(--avocado-color-text-on-window-header);
       background-color: var(--avocado-color-window-header);
     }
 
     &__content {
-      padding: 10px;
-      background-color: var(--avocado-color-background);
+      @apply p-2 bg-(--avocado-color-background);
     }
 
     &__blocker {

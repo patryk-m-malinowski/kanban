@@ -33,8 +33,13 @@ h5,
 h6 {
   @include m-line-height;
   font-size: revert;
+  font-weight: revert;
 }
 
 input {
   display: block;
+}
+
+.MuiPopper-root {
+  user-select: none;
 }

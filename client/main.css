@@ -57,6 +57,10 @@ body.com-patrykmalinowski-avocado-dark-theme, body.com-patrykmalinowski-avocado-
   --avocado-color-window-header-text: white;
 }
 
+body {
+  margin: 0;
+}
+
 ul,
 li {
   all: revert;
@@ -84,10 +88,15 @@ h5,
 h6 {
   line-height: 1;
   font-size: revert;
+  font-weight: revert;
 }
 
 input {
   display: block;
+}
+
+.MuiPopper-root {
+  user-select: none;
 }
 
 body {
@@ -190,14 +199,12 @@ a {
   overflow: hidden;
 }
 .com-patrykmalinowski-avocado-window__header {
-  font-weight: bold;
-  padding: 10px;
+  @apply p-1 pl-2 font-bold;
   color: var(--avocado-color-text-on-window-header);
   background-color: var(--avocado-color-window-header);
 }
 .com-patrykmalinowski-avocado-window__content {
-  padding: 10px;
-  background-color: var(--avocado-color-background);
+  @apply p-2 bg-(--avocado-color-background);
 }
 .com-patrykmalinowski-avocado-window__blocker {
   background-color: rgba(0, 0, 0, 0.5);
@@ -223,6 +230,11 @@ a {
   background-color: var(--avocado-color-box);
 }
 
+.com-patrykmalinowski-avocado-web-app {
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
+}
 .com-patrykmalinowski-avocado-toolbar {
   @apply flex justify-start items-center flex-wrap gap-0.5 rounded p-1;
 }
@@ -265,12 +277,12 @@ body.com-patrykmalinowski-avocado-dark-theme * {
   font-weight: bold;
   font-size: 2rem;
 }
-.com-patrykmalinowski-pomidor-header-left__logo-container {
+.com-patrykmalinowski-pomidor-logo-in-box {
   @apply p-1 rounded-xl;
   overflow: hidden;
   background-color: white;
 }
-.com-patrykmalinowski-pomidor-header-left__logo {
+.com-patrykmalinowski-pomidor-logo-in-box__logo {
   width: 32px;
   height: auto;
 }
@@ -364,12 +376,16 @@ body.com-patrykmalinowski-avocado-dark-theme * {
 .com-patrykmalinowski-pomidor-selectable-menu__item--selected {
   background-color: var(--avocado-color-selection);
 }
-
-.com-patrykmalinowski-pomidor-web-app {
-  height: 100vh;
-  width: 100vw;
-  user-select: none;
+.com-patrykmalinowski-pomidor-privacy-policy h1,
+.com-patrykmalinowski-pomidor-privacy-policy h2,
+.com-patrykmalinowski-pomidor-privacy-policy h3,
+.com-patrykmalinowski-pomidor-privacy-policy h4,
+.com-patrykmalinowski-pomidor-privacy-policy h5,
+.com-patrykmalinowski-pomidor-privacy-policy h6 {
+  margin: revert;
+  padding: revert;
 }
+
 .com-patrykmalinowski-pomidor-header {
   display: flex;
   justify-content: space-between;
