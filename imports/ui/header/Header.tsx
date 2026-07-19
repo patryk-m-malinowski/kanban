@@ -1,20 +1,33 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import Tippy from "@tippyjs/react";
 import { useHeaderApiDispatch } from './HeaderApiProvider';
 import { ThemeSelector } from "./ThemeSelector";
-import { useMatch } from 'react-router';
+import { useMatch, useNavigate } from 'react-router';
+import { CommonDialogsContext } from '../util/dialog/CommonDialogs';
 
 export function Header({ username }: { username: string }) {
   let dispatch = useHeaderApiDispatch();
   let isApp = useMatch("/app")
+  let dialogsApi = useContext(CommonDialogsContext);
+  let navigate = useNavigate();
 
+  async function onLogoClick() {
+    if (isApp) {
+      let confirm = await dialogsApi.showConfirmation("Confirm", "Are you sure you want to go back to the main page?");
+      if (!confirm) return;
+    }
+
+    navigate("/");
+  }
   return <>
     <div className="com-patrykmalinowski-pomidor-header">
       <div className="com-patrykmalinowski-pomidor-header-left overflow-hidden flex items-center gap-2.5">
-        <div className="com-patrykmalinowski-pomidor-header-left__logo-container">
-          <img src="/ltf-logo-64.jpg" alt="LTF Logo" className="com-patrykmalinowski-pomidor-header-left__logo" />
+        <div className="com-patrykmalinowski-pomidor-logo-with-text flex gap-2.5 items-center justify-center cursor-pointer" onClick={onLogoClick}>
+          <div className="com-patrykmalinowski-pomidor-logo-in-box">
+            <img src="/ltf-logo-64.jpg" alt="LTF Logo" className="com-patrykmalinowski-pomidor-logo-in-box__logo" />
+          </div>
+          <h1 className="com-patrykmalinowski-pomidor-header-left__title-text margin-0">Pomidor</h1>
         </div>
-        <h1 className="com-patrykmalinowski-pomidor-header-left__title-text margin-0">Pomidor</h1>
         {isApp && username && <p className="com-patrykmalinowski-pomidor-header-left__welcome-text text-nowrap hidden lg:block">Welcome, {username}</p>}
       </div>
       <div className="com-patrykmalinowski-pomidor-header__right flex gap-1">

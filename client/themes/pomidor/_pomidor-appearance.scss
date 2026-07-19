@@ -21,12 +21,12 @@
       font-weight: bold;
       font-size: 2rem;
     }
+  }
 
-    &__logo-container {
-      @apply p-1 rounded-xl;
-      overflow: hidden;
-      background-color: white;
-    }
+  &-logo-in-box {
+    @apply p-1 rounded-xl;
+    overflow: hidden;
+    background-color: white;
 
     &__logo {
       width: 32px;

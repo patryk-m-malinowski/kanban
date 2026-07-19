@@ -15,7 +15,7 @@ export interface CommonDialogsApi {
   showInfo(title: string, message: string): Promise<void>;
 }
 
-export const CommonDialogsContext = createContext<any>(null);
+export const CommonDialogsContext = createContext<CommonDialogsApi>(null as any);
 
 /**
  * Wrapper component that provides a context API for showing common dialogs (confirmation, error, info, etc)
