@@ -1,3 +1,11 @@
+@import "./tailwind.css";
+
+.com-patrykmalinowski-avocado {
+  &-toolbar {
+    @apply flex justify-start items-center flex-wrap gap-0.5 rounded p-1
+  }
+}
+
 .com-patrykmalinowski-pomidor {
   &-web-app {
     height: 100vh;
@@ -44,10 +52,11 @@
     gap: 3px;
   }
 
-  &-toolbar {
-    display: flex;
-    justify-content: left;
-    align-items: center;
-    flex-wrap: wrap;
+  &-login-form {
+    @apply p-1 w-full h-full flex flex-col justify-center items-center;
+
+    &__box {
+      @apply lg:m-0 w-full lg:w-xl flex flex-col items-stretch gap-1;
+    }
   }
 }

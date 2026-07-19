@@ -20,7 +20,7 @@ export const App = () => {
     <ThemeContextProvider>
       <HeaderApiProvider>
         <CommonDialogs>
-          <div className="com-patrykmalinowski-avocado-web-app flex flex-col h-full max-w-full">
+          <div className="com-patrykmalinowski-avocado-web-app flex flex-col h-screen w-screen">
             <BrowserRouter>
               <Header username={username} />
               <Routes>

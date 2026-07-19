@@ -81,14 +81,8 @@ body.com-patrykmalinowski-avocado-dark-theme * {
   }
 
   &-login-form {
-    &__outer {
-      background-color: var(--avocado-color-background);
-    }
-
     &__box {
-      @apply p-3;
-      border: 1px solid var(--avocado-color-box-border);
-      border-radius: 5px;
+      @apply p-3 rounded-md border border-(--avocado-color-box-border);
     }
   }
 

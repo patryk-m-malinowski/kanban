@@ -35,7 +35,7 @@ export function LoginForm() {
 
   const renderUserLogin = () => {
     return <>
-      <form className="com-patrykmalinowski-pomidor-form max-w-xl" onSubmit={onSubmit} action="/" method="POST">
+      <form className="com-patrykmalinowski-pomidor-form" onSubmit={onSubmit} action="/" method="POST">
         <label>
           Username:
           <input type="text" name="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
@@ -64,22 +64,20 @@ export function LoginForm() {
   };
 
   return (
-    <div className="com-patrykmalinowski-pomidor-login-form h-full flex flex-col">
-      <div className="com-patrykmalinowski-pomidor-login-form__outer flex justify-center h-full items-center lg:items-center">
-        <div className="com-patrykmalinowski-pomidor-login-form__box flex flex-col justify-center gap-2.5 w-full max-w-xs">
-          <h2 className="text-center font-bold">Log In</h2>
-          <div>
-            <label className="flex gap-1 items-center">
-              <input type="radio" name="login-method" checked={loginMethod === "spectator"} onChange={() => setLoginMethod("spectator")} />
-              Log in as spectator
-            </label>
-            <label className="flex gap-1 items-center">
-              <input type="radio" name="login-method" checked={loginMethod === "user"} onChange={() => setLoginMethod("user")} />
-              Log in with account
-            </label>
-          </div>
-          {loginMethod === "user" ? renderUserLogin() : renderSpectatorLogin()}
+    <div className="com-patrykmalinowski-pomidor-login-form">
+      <div className="com-patrykmalinowski-pomidor-login-form__box">
+        <h2 className="text-center font-bold">Log In</h2>
+        <div>
+          <label className="flex gap-1 items-center">
+            <input type="radio" name="login-method" checked={loginMethod === "spectator"} onChange={() => setLoginMethod("spectator")} />
+            Log in as spectator
+          </label>
+          <label className="flex gap-1 items-center">
+            <input type="radio" name="login-method" checked={loginMethod === "user"} onChange={() => setLoginMethod("user")} />
+            Log in with account
+          </label>
         </div>
+        {loginMethod === "user" ? renderUserLogin() : renderSpectatorLogin()}
       </div>
     </div>);
 }

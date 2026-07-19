@@ -19,7 +19,9 @@ body:not(.com-patrykmalinowski-avocado-dark-theme) {
     --avocado-color-button-disabled-background: #89b28c;
     --avocado-color-button-disabled-text: #666;
     --avocado-color-button-extra-text: black;
-    --avocado-color-button-extra: white;
+    --avocado-color-button-extra-background: white;
+    --avocado-color-button-extra-background-hover: white;
+    --avocado-color-button-extra-border: var(--avocado-color-box-border);
     --avocado-color-button-text: white;
     --avocado-color-error-message: red;
     --avocado-color-groupbox-border: black;
@@ -41,7 +43,7 @@ body.com-patrykmalinowski-avocado-dark-theme {
 
   &,
   & * {
-    --avocado-color-anchor: blue;
+    --avocado-color-anchor: #9090ff;
     --avocado-color-background: black;
     --avocado-color-border: white;
     --avocado-color-box: #232323;
@@ -51,7 +53,8 @@ body.com-patrykmalinowski-avocado-dark-theme {
     --avocado-color-button-border: var(--avocado-color-box-border);
     --avocado-color-button-disabled-background: #203d22;
     --avocado-color-button-disabled-text: #666;
-    --avocado-color-button-extra: black;
+    --avocado-color-button-extra-background: black;
+    --avocado-color-button-extra-background-hover: #444;
     --avocado-color-button-extra-border: white;
     --avocado-color-button-extra-text: white;
     --avocado-color-button-text: white;
@@ -123,15 +126,16 @@ body {
   //TOOLBAR
   &-toolbar {
     background-color: var(--avocado-color-toolbar);
-    padding: 5px;
-    border-radius: 5px;
-    gap: 5px;
   }
 
   &-button-extra {
-    background: var(--avocado-color-button-extra);
+    background: var(--avocado-color-button-extra-background);
     color: var(--avocado-color-button-extra-text);
     border: 1px solid var(--avocado-color-button-extra-border);
+
+    &:hover:not(:disabled) {
+      background-color: var(--avocado-color-button-extra-background-hover);
+    }
   }
 
   &-error-message {
@@ -249,4 +253,10 @@ a {
   color: var(--avocado-color-anchor);
   text-decoration: underline;
   cursor: pointer;
+}
+
+ul,
+li {
+  all: revert;
+  margin: 0;
 }
