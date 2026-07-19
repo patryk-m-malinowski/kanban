@@ -422,7 +422,7 @@ body.com-patrykmalinowski-avocado-dark-theme * {
   @apply p-1 w-full h-full flex flex-col justify-center items-center;
 }
 .com-patrykmalinowski-pomidor-login-form__box {
-  @apply lg:m-0 w-full lg:w-xl flex flex-col items-stretch gap-1;
+  @apply w-full max-w-xl flex flex-col items-stretch gap-1;
 }
 
 /*# sourceMappingURL=main.css.map */

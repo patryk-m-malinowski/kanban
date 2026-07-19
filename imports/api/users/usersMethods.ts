@@ -38,20 +38,27 @@ Meteor.methods({
     await Accounts.setPasswordAsync(id, password, { logout: false });
   },
 
-  "users.registerUser": async function ({ username, password, profile }): Promise<string | null> {
+  "users.registerUser": async function ({ username, password, profile }): Promise<{ userId?: string, error?: string }> {
     //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
     let ipHash = ConnectionUtils.getClientIpHash(this.connection!);
     let registrationsFromIp = await Meteor.users.countDocuments({ "registrationIp": ipHash });
 
     if (registrationsFromIp >= 20) {
-      throw new Meteor.Error("registration-limit-reached", "You have reached the limit of 20 registrations from your IP address.");
+      return { error: "You have reached the limit of 20 registrations from your IP address." };
+    }
+
+    let sameUsername = await Meteor.users.countDocuments({ username: { $regex: username, $options: "i" } });
+    if (sameUsername > 0) {
+      return {
+        error: "That username already exists. Please choose a different username."
+      };
     }
 
     profile ??= {};
     profile.dateJoined = new Date();
     let userId = await Accounts.createUserAsync({ username, password, profile });
     await Meteor.users.updateAsync(userId, { $set: { "registrationIp": ipHash } });
-    return userId;
+    return { userId };
   },
 
   "users.createUser": async function ({ username, password, profile }): Promise<{ error: string | null, result: string | null }> {

@@ -13,7 +13,7 @@ export function Header({ username }: { username: string }) {
 
   async function onLogoClick() {
     if (isApp) {
-      let confirm = await dialogsApi.showConfirmation("Confirm", "Are you sure you want to go back to the main page?");
+      let confirm = await dialogsApi.showConfirmation("Go back to main page", "Are you sure you want to go back to the main page?");
       if (!confirm) return;
     }
 

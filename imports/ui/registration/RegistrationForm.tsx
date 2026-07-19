@@ -20,12 +20,14 @@ export const RegistrationForm = () => {
       return;
     }
 
-    await Meteor.callAsync("users.registerUser", { username, password }).then(async userId => {
+    let { userId, error } = await Meteor.callAsync("users.registerUser", { username, password }) as { userId?: string, error?: string }
+
+    if (error) {
+      setErrorMessage(error);
+    } else {
       await Meteor.loginWithPassword({ username }, password);
       setTimeout(() => navigate("/app"), 100); // slight delay to ensure login completes before navigating
-    }).catch(error => {
-      setErrorMessage("Registration Failed: " + error.message);
-    });
+    }
   }
 
   return (
@@ -45,7 +47,6 @@ export const RegistrationForm = () => {
             Confirm Password:
             <input type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
           </label>
-          {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
           <p> By registering, please be aware that:</p>
           <ul>
             <li>Your username will be visible to other users, so please do not enter any personal information into the username field.</li>
@@ -55,6 +56,7 @@ export const RegistrationForm = () => {
             <input type="checkbox" required /> <p>I have read and agree to the above conditions, and acknowledge the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
           </div>
 
+          {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
           <button type="submit" className="justify-center">Register!</button>
           <button className="com-patrykmalinowski-avocado-button-extra justify-center" type="button" onClick={() => navigate("/")}>Login as existing user</button>
         </form>
