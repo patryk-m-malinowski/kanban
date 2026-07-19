@@ -9,6 +9,7 @@ import { HeaderMenu } from "./header/HeaderMenu";
 import { createPortal } from "react-dom";
 import { HeaderTabs } from "/imports/ui/header/HeaderTabs";
 import { useHeaderApi } from "/imports/ui/header/HeaderApiProvider";
+import ClickAwayListener from "@mui/material/ClickAwayListener";
 
 const PAGES: Record<string, Page> = {
   tasks: {
@@ -51,13 +52,21 @@ export const MainUi = () => {
     </>;
   }
 
+  function renderMenu() {
+    return <ClickAwayListener onClickAway={() => setShowingMenu(false)}>
+      <div>
+        <HeaderMenu pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={onChangeSelectedPage} />
+      </div>
+    </ClickAwayListener>;
+  }
+
   return (
     <>
       {
         headerRightElem && createPortal(renderHeaderRight(), headerRightElem)
       }
       {
-        showingMenu && menuElem && createPortal(<HeaderMenu pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={onChangeSelectedPage} />, menuElem)
+        showingMenu && menuElem && createPortal(renderMenu(), menuElem)
       }
       {
         Object.entries(PAGES).map(([id, page]) => {
