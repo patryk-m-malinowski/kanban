@@ -8,6 +8,11 @@ async function isAdmin(): Promise<boolean> {
   return !!(await Meteor.userAsync() as User)?.isAdmin;
 }
 
+async function isUsernameTaken(username: string): Promise<boolean> {
+  let count = await Meteor.users.countDocuments({ username: { $regex: username, $options: "i" } });
+  return (count > 0);
+}
+
 Meteor.methods({
   /**
    * 
@@ -24,11 +29,18 @@ Meteor.methods({
     }
     await Meteor.users.updateAsync(id, { $set: { [property]: value } });
   },
-  "users.setUsername": async function (id: string, username: string): Promise<void> {
+  "users.setUsername": async function (id: string, username: string): Promise<{ ok?: boolean, error?: string }> {
     if (!(id === Meteor.userId() || await isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
+
+    let isTaken = await isUsernameTaken(username);
+    if (isTaken) {
+      return { error: "This username is already taken. Please choose a different username." };
+    }
+
     await Accounts.setUsername(id, username);
+    return { ok: true };
   },
 
   "users.changePassword": async function (id: string, password: string): Promise<void> {
@@ -47,8 +59,8 @@ Meteor.methods({
       return { error: "You have reached the limit of 20 registrations from your IP address." };
     }
 
-    let sameUsername = await Meteor.users.countDocuments({ username: { $regex: username, $options: "i" } });
-    if (sameUsername > 0) {
+    let usernameTaken = await isUsernameTaken(username);
+    if (usernameTaken) {
       return {
         error: "That username already exists. Please choose a different username."
       };
@@ -61,12 +73,16 @@ Meteor.methods({
     return { userId };
   },
 
-  "users.createUser": async function ({ username, password, profile }): Promise<{ error: string | null, result: string | null }> {
+  "users.createUser": async function ({ username, password, profile }): Promise<{ error?: string, result?: string }> {
+    let usernameTaken = await isUsernameTaken(username);
+    if (usernameTaken) {
+      return { error: "That username already exists. Please choose a different username." };
+    }
     try {
       let id = await Accounts.createUserAsync({ username, password, profile });
-      return { result: id, error: null };
+      return { result: id };
     } catch (e) {
-      return { error: (e as any).message, result: null };
+      return { error: (e as any).message };
     }
   },
 

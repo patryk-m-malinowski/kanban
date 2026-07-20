@@ -44,7 +44,7 @@ export const NewUserDialog = (props: Props) => {
       profile: {
         name: "Name"
       }
-    }) as { error: string | null; result: string | null; };
+    }) as { error?: string, result?: string };
     if (result.error) {
       setErrorMessage(result.error);
       return;
@@ -75,15 +75,15 @@ export const NewUserDialog = (props: Props) => {
     <div className="flex flex-col gap-1.5">
       <label>
         Username:
-        <input type="text" value={username} onChange={evt => setUsername(evt.target.value)} />
+        <input type="text" autoComplete="username" value={username} onChange={evt => setUsername(evt.target.value)} />
       </label>
       <label>
         Password:
-        <input type="password" value={password} onChange={evt => setPassword(evt.target.value)} />
+        <input type="password" autoComplete="current-password" value={password} onChange={evt => setPassword(evt.target.value)} />
       </label>
       <label>
         Confirm Password:
-        <input type="password" value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+        <input type="password" autoComplete="current-password" value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
       </label>
       <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>
       <DialogButtons show={["ok", "cancel"]} onPress={onButtonPressed} />

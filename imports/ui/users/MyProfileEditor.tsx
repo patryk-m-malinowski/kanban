@@ -11,7 +11,7 @@ import { Link } from "react-router";
 export const MyProfileEditor = () => {
   let user = Meteor.user();
 
-  return <div className="box overflow-scroll p-1.5">
+  return <div className="box p-2">
     <div className="h-full">
       {user ? <UserProfileEditor value={user} /> : <p>You are a spectator. <Link to="/">Click here to log in.</Link></p>}
     </div>

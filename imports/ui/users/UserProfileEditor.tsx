@@ -14,7 +14,7 @@ import Tippy from "@tippyjs/react";
  * A component that allows the user to edit a system user's details.
  */
 
-export const UserProfileEditor = ({ value }: { value: any }) => {
+export const UserProfileEditor = ({ value }: { value: User }) => {
   let changePasswordDlg: React.MutableRefObject<ChangePasswordDlgApi | null> = useRef(null);
 
   let dialogsApi = useContext<CommonDialogsApi>(CommonDialogsContext);
@@ -23,34 +23,40 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
   let currentUser = Meteor.user() as User | null;
 
   async function changePassword(): Promise<void> {
-    let out = await changePasswordDlg.current!.open();
-    if (!out) return;
-    let { currentPassword, newPassword } = out;
+    let userData = await changePasswordDlg.current!.open();
+    if (!userData) return;
+    let { currentPassword, newPassword } = userData;
     try {
       await new Promise((resolve, reject) => {
-        Accounts.changePassword(currentPassword!, newPassword, (err: any) => {
-          if (err) reject(err);
-          else resolve(null);
+        Accounts.changePassword(currentPassword, newPassword, (err: any) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(null);
+          };
         });
       });
-
       dialogsApi.showInfo("Password Changed", "Your password has been changed successfully.");
-    } catch (e) {
-      dialogsApi.showError("Failed to change password", (e as any).toString());
+    } catch (e: any) {
+      if (e.error === 403) {
+        dialogsApi.showError("Failed to change password", "Wrong password entered.");
+      } else {
+        throw e;
+      }
     }
   }
 
   async function changeUsername() {
     let newUsername = await dialogsApi.showPrompt("Change Username", "Enter your new username:", value.username);
     if (!newUsername) return;
-    try {
-      await Meteor.callAsync("users.setUsername", value._id, newUsername);
-    } catch (e) {
-      dialogsApi.showError("Failed to change username", (e as any).toString());
-      return;
-    }
 
-    dialogsApi.showInfo("Username Changed", "Your username has been changed successfully.");
+    let { ok, error } = await Meteor.callAsync("users.setUsername", value._id, newUsername) as { ok?: boolean, error?: string };
+
+    if (error) {
+      dialogsApi.showError("Failed to change username", error);
+    } else {
+      dialogsApi.showInfo("Username Changed", "Your username has been changed successfully.");
+    }
   }
 
   async function onLogoutClicked() {
@@ -109,7 +115,7 @@ export const UserProfileEditor = ({ value }: { value: any }) => {
         </GroupBox>
       </div>
     </div>
-    <ChangePasswordDlg isAdmin={false} myRef={changePasswordDlg} />
+    <ChangePasswordDlg isAdmin={false} myRef={changePasswordDlg} username={value.username} />
   </>;
 }
 

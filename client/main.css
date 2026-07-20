@@ -136,9 +136,7 @@ select {
 }
 
 button {
-  display: flex;
-  align-items: center;
-  cursor: pointer;
+  @apply flex items-center gap-1 cursor-pointer;
   height: 30px;
 }
 button:hover:not(:disabled) {

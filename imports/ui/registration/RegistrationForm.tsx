@@ -37,15 +37,15 @@ export const RegistrationForm = () => {
         <form className="com-patrykmalinowski-pomidor-form" onSubmit={register}>
           <label>
             Username:
-            <input type="text" required value={username} onChange={evt => setUsername(evt.target.value)} />
+            <input type="text" autoComplete="username" required value={username} onChange={evt => setUsername(evt.target.value)} />
           </label>
           <label>
             Password:
-            <input type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
+            <input type="password" autoComplete="current-password" required value={password} onChange={evt => setPassword(evt.target.value)} />
           </label>
           <label>
             Confirm Password:
-            <input type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+            <input type="password" autoComplete="current-password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
           </label>
           <p> By registering, please be aware that:</p>
           <ul>

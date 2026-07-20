@@ -1,7 +1,7 @@
 import { createContext, useRef } from "react";
 import React from "react";
 import { PromptDlg, PromptDlgApi } from "./PromptDlg";
-import { InfoRounded, QuestionMarkRounded } from "@mui/icons-material";
+import { Error, InfoRounded, QuestionMarkRounded } from "@mui/icons-material";
 import { CommonDlg, CommonDlgApi } from "./CommonDialog";
 
 
@@ -47,7 +47,7 @@ export const CommonDialogs = (props: Props) => {
     <CommonDialogsContext.Provider value={impl}>
       {props.children}
       <CommonDlg buttons="yes,no" myRef={confirmDlg} Icon={QuestionMarkRounded} />
-      <CommonDlg buttons="ok" myRef={errorDlg} Icon={QuestionMarkRounded} />
+      <CommonDlg buttons="ok" myRef={errorDlg} Icon={Error} />
       <PromptDlg myRef={promptDlg} />
       <CommonDlg buttons="ok" myRef={infoDlg} Icon={InfoRounded} />
     </CommonDialogsContext.Provider>

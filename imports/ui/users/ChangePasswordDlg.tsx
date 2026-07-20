@@ -13,6 +13,7 @@ export interface ChangePasswordDlgApi {
 
 interface Props {
   isAdmin: boolean;
+  username: string;
   myRef: React.Ref<ChangePasswordDlgApi>;
 }
 
@@ -50,20 +51,21 @@ export const ChangePasswordDlg = (props: Props) => {
 
   return <SumbittableDlg title="Change Password" myRef={dialog}>
     <form className="com-patrykmalinowski-pomidor-form" onSubmit={onSubmit}>
+      <input hidden readOnly autoComplete="username" value={props.username} />
       {!isAdmin ?
         <label >
           Current Password:
-          <input name="currentPassword" required type="password" value={currentPassword} onChange={evt => setCurrentPassword(evt.target.value)} />
+          <input name="currentPassword" autoComplete="current-password" required type="password" value={currentPassword} onChange={evt => setCurrentPassword(evt.target.value)} />
         </label>
         : null
       }
       <label>
         New Password:
-        <input name="newPassword" type="password" required value={password} onChange={evt => setPassword(evt.target.value)} />
+        <input name="newPassword" type="password" autoComplete="new-password" required value={password} onChange={evt => setPassword(evt.target.value)} />
       </label>
       <label>
         Confirm Password:
-        <input name="confirmPassword" type="password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+        <input name="confirmPassword" type="password" autoComplete="new-password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
       </label>
       {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
       <DialogButtons show={["ok", "cancel"]} onPress={btn => btn == "cancel" && dialog.current!.submit(null)} />

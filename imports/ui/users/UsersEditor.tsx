@@ -1,15 +1,17 @@
 import { Meteor } from "meteor/meteor";
 import type { User } from "/imports/data/users/User";
 import { UserEditor } from "./UserEditor";
-import { Add } from "@mui/icons-material";
+import { Add, Delete, Key } from "@mui/icons-material";
 
 import DoveTable, {
   type Column,
 } from "/imports/ui/util/table/DoveTable";
 import NewUserDialog, { NewUserDialogApi } from "./NewUserDialog";
 import { useSubscribe, useTracker } from "meteor/react-meteor-data";
-import React, { useRef, useState } from "react";
+import React, { useContext, useRef, useState } from "react";
 import dayjs from "dayjs";
+import { CommonDialogsContext } from "../util/dialog/CommonDialogs";
+import ChangePasswordDlg, { ChangePasswordDlgApi } from "/imports/ui/users/ChangePasswordDlg";
 
 const COLUMNS: Column<User>[] = [
   {
@@ -39,6 +41,9 @@ export const UsersEditor = () => {
    */
   let users: User[] = useTracker(() => Meteor.users.find({}).fetch() as User[]);
   let [selectedUsers, setSelectedUsers] = useState<string[]>([]);
+  let dialogsApi = useContext(CommonDialogsContext);
+  let appUser = useTracker(() => Meteor.user()) as User;
+  let changePasswordDlg = useRef<ChangePasswordDlgApi>(null);
 
   users.sort((a, b) => {
     return a.username!.localeCompare(b.username!);
@@ -61,6 +66,22 @@ export const UsersEditor = () => {
 
   let selectedUser: User | null = getSelectedUser();
 
+  async function onDeleteUserPressed() {
+    let confirm = await dialogsApi.showConfirmation("Delete User", "Are you sure you want to delete this user? This could have very serious consequences so please ensure you know exactly what you're doing!");
+    if (!confirm) return;
+
+    await Meteor.callAsync("users.removeUser", selectedUser?._id);
+  }
+
+  async function onChangePasswordPressed() {
+    let user = selectedUser!;
+    let userData = await changePasswordDlg.current!.open();
+    if (!userData) return;
+    let { newPassword } = userData;
+    await Meteor.callAsync("users.changePassword", user._id, newPassword);
+    dialogsApi.showInfo("Password changed", "Password changed successfully");
+  }
+
   const renderMobile = () => {
     return <div className="com-patrykmalinowski-pomidor-users-editor p-1.5 flex flex-col h-full">
       <p>All Users:</p>
@@ -80,11 +101,28 @@ export const UsersEditor = () => {
   const renderDesktop = () => {
     return <div className="com-patrykmalinowski-pomidor-users-editor flex flex-row h-full">
       <div className="flex flex-col gap-1.5 p-1.5">
-        <div className="com-patrykmalinowski-avocado-toolbar flex flex-row">
+        <div className="com-patrykmalinowski-avocado-toolbar">
           <button
+            disabled={!appUser.isAdmin}
             onClick={async () => {
               newUserDlg.current?.open();
-            }}><Add />Create User</button>
+            }}>
+            <Add />
+            Create User
+          </button>
+          <button
+            disabled={!(appUser.isAdmin && selectedUser)}
+            onClick={onDeleteUserPressed}>
+            <Delete />
+            Delete User
+          </button>
+          <button
+            disabled={!(appUser.isAdmin && selectedUser)}
+            onClick={onChangePasswordPressed}>
+            <Key />
+            Change Password
+          </button>
+
         </div>
 
         <div className="w-125">
@@ -105,6 +143,7 @@ export const UsersEditor = () => {
         </div> : null
       }
       <NewUserDialog myRef={newUserDlg} />
+      {selectedUser ? <ChangePasswordDlg isAdmin={true} myRef={changePasswordDlg} username={selectedUser.username} /> : null}
     </div >
   }
 

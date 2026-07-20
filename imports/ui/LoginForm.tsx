@@ -42,7 +42,7 @@ export function LoginForm() {
         </label>
         <label>
           Password:
-          <input type="password" name="password" value={password} required onChange={evt => setPassword(evt.target.value)} />
+          <input type="password" name="password" autoComplete="current-password" value={password} required onChange={evt => setPassword(evt.target.value)} />
         </label>
         <button className="justify-center" type="submit">Log In</button>
         <button className="com-patrykmalinowski-avocado-button-extra justify-center" onClick={register}> Create Account</button>
