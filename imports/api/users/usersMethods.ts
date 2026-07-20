@@ -1,11 +1,11 @@
 import { Accounts } from "meteor/accounts-base";
 import { Meteor } from "meteor/meteor";
 import { RegistrationTokensCollection } from "/imports/db/users/RegistrationTokensCollection";
-import { User } from "/imports/data/users/User";
+import { PomidorUser } from "../../data/users/PomidorUser";
 import * as ConnectionUtils from "/imports/util/ConnectionUtils";
 
 async function isAdmin(): Promise<boolean> {
-  return !!(await Meteor.userAsync() as User)?.isAdmin;
+  return !!(await Meteor.userAsync() as PomidorUser)?.isAdmin;
 }
 
 async function isUsernameTaken(username: string): Promise<boolean> {

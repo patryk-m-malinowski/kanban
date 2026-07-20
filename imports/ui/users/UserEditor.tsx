@@ -1,13 +1,13 @@
 import { Meteor } from "meteor/meteor";
-import type { User } from "/imports/data/users/User";
+import type { PomidorUser } from "../../data/users/PomidorUser";
 import GroupBox from "/imports/ui/util/GroupBox";
 import DateViewer from "/imports/ui/util/DateViewer";
 import React, { useContext } from "react";
 import { CheckBox } from "/imports/ui/util/CheckBox";
 
-export const UserEditor = (props: { value: User }) => {
+export const UserEditor = (props: { value: PomidorUser }) => {
   let { value } = props;
-  let currentUser: User | null = Meteor.user() as User | null;
+  let currentUser: PomidorUser | null = Meteor.user() as PomidorUser | null;
 
   const onAdminChange = (evt: React.ChangeEvent<HTMLInputElement>) => {
     Meteor.callAsync("users.updateUser", value._id, "isAdmin", evt.target.checked);

@@ -1,5 +1,5 @@
 import { Meteor } from "meteor/meteor";
-import type { User } from "/imports/data/users/User";
+import type { PomidorUser } from "../../data/users/PomidorUser";
 import { UserEditor } from "./UserEditor";
 import { Add, Delete, Key } from "@mui/icons-material";
 
@@ -13,19 +13,19 @@ import dayjs from "dayjs";
 import { CommonDialogsContext } from "../util/dialog/CommonDialogs";
 import ChangePasswordDlg, { ChangePasswordDlgApi } from "/imports/ui/users/ChangePasswordDlg";
 
-const COLUMNS: Column<User>[] = [
+const COLUMNS: Column<PomidorUser>[] = [
   {
     key: "username",
     title: "Username",
     //@ts-ignore
-    value: (user: User) => user.username,
+    value: (user: PomidorUser) => user.username,
     sortable: true,
   },
   {
     key: "createdAt",
     title: "Date Joined",
     //@ts-ignore
-    value: (user: User) => dayjs(user.createdAt).format("DD MMM YYYY"),
+    value: (user: PomidorUser) => dayjs(user.createdAt).format("DD MMM YYYY"),
     sortable: true
   }
 ];
@@ -39,10 +39,10 @@ export const UsersEditor = () => {
   /**
    * All users shown in the table
    */
-  let users: User[] = useTracker(() => Meteor.users.find({}).fetch() as User[]);
+  let users: PomidorUser[] = useTracker(() => Meteor.users.find({}).fetch() as PomidorUser[]);
   let [selectedUsers, setSelectedUsers] = useState<string[]>([]);
   let dialogsApi = useContext(CommonDialogsContext);
-  let appUser = useTracker(() => Meteor.user()) as User | null;
+  let appUser = useTracker(() => Meteor.user()) as PomidorUser | null;
   let changePasswordDlg = useRef<ChangePasswordDlgApi>(null);
 
   users.sort((a, b) => {
@@ -54,7 +54,7 @@ export const UsersEditor = () => {
   }
 
   // METHODS
-  const getSelectedUser = (): User | null => {
+  const getSelectedUser = (): PomidorUser | null => {
     for (let id of selectedUsers) {
       let user = users.find(u => u._id === id);
       if (user) {
@@ -64,7 +64,7 @@ export const UsersEditor = () => {
     return null;
   }
 
-  let selectedUser: User | null = getSelectedUser();
+  let selectedUser: PomidorUser | null = getSelectedUser();
 
   async function onDeleteUserPressed() {
     let confirm = await dialogsApi.showConfirmation("Delete User", "Are you sure you want to delete this user? This could have very serious consequences so please ensure you know exactly what you're doing!");

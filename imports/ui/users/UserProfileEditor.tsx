@@ -7,20 +7,20 @@ import { Accounts } from "meteor/accounts-base";
 import React, { useContext, useRef } from "react";
 import { CommonDialogsApi, CommonDialogsContext } from "../util/dialog/CommonDialogs";
 import { useNavigate } from "react-router";
-import { User } from "/imports/data/users/User";
+import { PomidorUser } from "../../data/users/PomidorUser";
 import Tippy from "@tippyjs/react";
 
 /**
  * A component that allows the user to edit a system user's details.
  */
 
-export const UserProfileEditor = ({ value }: { value: User }) => {
+export const UserProfileEditor = ({ value }: { value: PomidorUser }) => {
   let changePasswordDlg: React.MutableRefObject<ChangePasswordDlgApi | null> = useRef(null);
 
   let dialogsApi = useContext<CommonDialogsApi>(CommonDialogsContext);
   let navigate = useNavigate();
 
-  let currentUser = Meteor.user() as User | null;
+  let currentUser = Meteor.user() as PomidorUser | null;
 
   async function changePassword(): Promise<void> {
     let userData = await changePasswordDlg.current!.open();
