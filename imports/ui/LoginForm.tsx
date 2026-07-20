@@ -24,7 +24,7 @@ export function LoginForm() {
     });
 
     if (loginError) {
-      setErrorMessage("Login Failed. Please try again.");
+      setErrorMessage("The account matching the username and password does not exist. Please make sure you've entered the details correctly.");
     }
   }
 
@@ -34,21 +34,19 @@ export function LoginForm() {
 
 
   const renderUserLogin = () => {
-    return <>
-      <form className="com-patrykmalinowski-pomidor-form" onSubmit={onSubmit} action="/" method="POST">
-        <label>
-          Username:
-          <input type="text" name="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
-        </label>
-        <label>
-          Password:
-          <input type="password" name="password" autoComplete="current-password" value={password} required onChange={evt => setPassword(evt.target.value)} />
-        </label>
-        <button className="justify-center" type="submit">Log In</button>
-        <button className="com-patrykmalinowski-avocado-button-extra justify-center" onClick={register}> Create Account</button>
-      </form>
+    return <form className="com-patrykmalinowski-pomidor-form" onSubmit={onSubmit} action="/" method="POST">
+      <label>
+        Username:
+        <input type="text" name="username" autoComplete="username" value={username} required onChange={evt => setUsername(evt.target.value)} />
+      </label>
+      <label>
+        Password:
+        <input type="password" name="password" autoComplete="current-password" value={password} required onChange={evt => setPassword(evt.target.value)} />
+      </label>
       {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
-    </>;
+      <button className="justify-center" type="submit">Log In</button>
+      <button className="com-patrykmalinowski-avocado-button-extra justify-center" onClick={register}> Create Account</button>
+    </form>;
   };
 
   const renderSpectatorLogin = () => {

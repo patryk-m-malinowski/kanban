@@ -62,7 +62,7 @@ Meteor.methods({
     let usernameTaken = await isUsernameTaken(username);
     if (usernameTaken) {
       return {
-        error: "That username already exists. Please choose a different username."
+        error: "An account with that username already exists. Please choose a different username."
       };
     }
 
@@ -76,7 +76,7 @@ Meteor.methods({
   "users.createUser": async function ({ username, password, profile }): Promise<{ error?: string, result?: string }> {
     let usernameTaken = await isUsernameTaken(username);
     if (usernameTaken) {
-      return { error: "That username already exists. Please choose a different username." };
+      return { error: "An account with that username already exists. Please choose a different username." };
     }
     try {
       let id = await Accounts.createUserAsync({ username, password, profile });

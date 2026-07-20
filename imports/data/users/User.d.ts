@@ -2,7 +2,7 @@ import { Meteor } from "meteor/meteor";
 import type { UserProfile } from "./UserProfile";
 import type { Document } from "/imports/data/Document";
 
-export interface User extends Meteor.User {
+export interface User extends Meteor.User {//!todo rename to PomidorUser
   /**
    * @override
    * Override this because Pomidor users always have a username
