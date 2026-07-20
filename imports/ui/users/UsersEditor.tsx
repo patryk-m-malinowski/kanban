@@ -42,7 +42,7 @@ export const UsersEditor = () => {
   let users: User[] = useTracker(() => Meteor.users.find({}).fetch() as User[]);
   let [selectedUsers, setSelectedUsers] = useState<string[]>([]);
   let dialogsApi = useContext(CommonDialogsContext);
-  let appUser = useTracker(() => Meteor.user()) as User;
+  let appUser = useTracker(() => Meteor.user()) as User | null;
   let changePasswordDlg = useRef<ChangePasswordDlgApi>(null);
 
   users.sort((a, b) => {
@@ -103,7 +103,7 @@ export const UsersEditor = () => {
       <div className="flex flex-col gap-1.5 p-1.5">
         <div className="com-patrykmalinowski-avocado-toolbar">
           <button
-            disabled={!appUser.isAdmin}
+            disabled={!(appUser?.isAdmin)}
             onClick={async () => {
               newUserDlg.current?.open();
             }}>
@@ -111,13 +111,13 @@ export const UsersEditor = () => {
             Create User
           </button>
           <button
-            disabled={!(appUser.isAdmin && selectedUser)}
+            disabled={!(appUser?.isAdmin && selectedUser)}
             onClick={onDeleteUserPressed}>
             <Delete />
             Delete User
           </button>
           <button
-            disabled={!(appUser.isAdmin && selectedUser)}
+            disabled={!(appUser?.isAdmin && selectedUser)}
             onClick={onChangePasswordPressed}>
             <Key />
             Change Password
