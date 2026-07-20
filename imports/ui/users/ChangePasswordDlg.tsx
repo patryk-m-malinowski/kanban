@@ -51,7 +51,7 @@ export const ChangePasswordDlg = (props: Props) => {
 
   return <SumbittableDlg title="Change Password" myRef={dialog}>
     <form className="com-patrykmalinowski-pomidor-form" onSubmit={onSubmit}>
-      <input hidden readOnly autoComplete="username" value={props.username} />
+      <input hidden readOnly autoComplete="username" name="username" value={props.username} />
       {!isAdmin ?
         <label >
           Current Password:

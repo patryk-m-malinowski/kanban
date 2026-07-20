@@ -9,7 +9,7 @@ async function isAdmin(): Promise<boolean> {
 }
 
 async function isUsernameTaken(username: string): Promise<boolean> {
-  let count = await Meteor.users.countDocuments({ username: { $regex: username, $options: "i" } });
+  let count = await Meteor.users.countDocuments({ username: { $regex: `^${RegExp.escape(username)}$`, $options: "i" } });
   return (count > 0);
 }
 
