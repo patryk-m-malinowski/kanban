@@ -45,7 +45,7 @@ export function LoginForm() {
       </label>
       {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
       <button className="justify-center" type="submit">Log In</button>
-      <button className="com-patrykmalinowski-avocado-button-extra justify-center" onClick={register}> Create Account</button>
+      <button type="button" className="com-patrykmalinowski-avocado-button-extra justify-center" onClick={register}> Create Account</button>
     </form>;
   };
 
