@@ -270,7 +270,7 @@ export const Window = (props: WindowProps) => {
   }));
 
   //RENDER
-  const render = () => (<div className={props.className || "com-patrykmalinowski-avocado-window"} onMouseMove={onMouseMoveDialog}>
+  const render = () => (<div className={"com-patrykmalinowski-avocado-window " + props.className} onMouseMove={onMouseMoveDialog}>
     <div className="com-patrykmalinowski-avocado-window__blocker fixed inset-0">
     </div>
     <div className="com-patrykmalinowski-avocado-window__window absolute flex flex-col"
