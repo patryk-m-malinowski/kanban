@@ -20,7 +20,7 @@ export const RegistrationForm = () => {
       return;
     }
 
-    let { userId, error } = await Meteor.callAsync("users.registerUser", { username, password }) as { userId?: string, error?: string }
+    let { error } = await Meteor.callAsync("users.registerUser", { username, password }) as any
 
     if (error) {
       setErrorMessage(error);

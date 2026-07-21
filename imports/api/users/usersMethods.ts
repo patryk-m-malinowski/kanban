@@ -1,11 +1,12 @@
 import { Accounts } from "meteor/accounts-base";
 import { Meteor } from "meteor/meteor";
 import { RegistrationTokensCollection } from "/imports/db/users/RegistrationTokensCollection";
-import { PomidorUser } from "../../data/users/PomidorUser";
 import * as ConnectionUtils from "/imports/util/ConnectionUtils";
+import * as PomidorUsers from '/imports/db/users/PomidorUsers';
+
 
 async function isAdmin(): Promise<boolean> {
-  return !!(await Meteor.userAsync() as PomidorUser)?.isAdmin;
+  return !!(await PomidorUsers.userAsync())?.isAdmin;
 }
 
 Meteor.methods({
@@ -22,7 +23,7 @@ Meteor.methods({
     if (property === "isAdmin" && !(await isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
-    await Meteor.users.updateAsync(id, { $set: { [property]: value } });
+    await PomidorUsers.users.updateAsync(id, { $set: { [property]: value } });
   },
   "users.setUsername": async function (id: string, username: string): Promise<{ ok?: boolean, error?: string }> {
     if (!(id === Meteor.userId() || await isAdmin())) {
@@ -50,7 +51,7 @@ Meteor.methods({
   "users.registerUser": async function ({ username, password, profile }): Promise<{ userId?: string, error?: string }> {
     //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
     let ipHash = ConnectionUtils.getClientIpHash(this.connection!);
-    let registrationsFromIp = await Meteor.users.countDocuments({ "registrationIp": ipHash });
+    let registrationsFromIp = await PomidorUsers.users.countDocuments({ "registrationIp": ipHash });
 
     if (registrationsFromIp >= 20) {
       return { error: "You have reached the limit of 20 registrations from your IP address." };
@@ -68,7 +69,7 @@ Meteor.methods({
       }
       throw e;
     }
-    await Meteor.users.updateAsync(userId, { $set: { "registrationIp": ipHash } });
+    await PomidorUsers.users.updateAsync(userId, { $set: { "registrationIp": ipHash } });
     return { userId };
   },
 
@@ -88,7 +89,7 @@ Meteor.methods({
     if (!(id === Meteor.userId() || await isAdmin())) {
       throw new Meteor.Error("not-authorized");
     }
-    await Meteor.users.removeAsync(id);
+    await PomidorUsers.users.removeAsync(id);
   },
 
   "users.impersonate": async function (id: string): Promise<string> {

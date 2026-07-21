@@ -14,7 +14,7 @@ function reducer(state: HeaderData, change: Partial<HeaderData>) {
 }
 
 export function HeaderApiProvider({ children }: { children: React.ReactNode }) {
-  let [value, dispatch] = useReducer(reducer, {} as HeaderData);
+  let [value, dispatch] = useReducer(reducer, {} as HeaderData);//!!fix type definitions
   return <HeaderContext.Provider value={value}>
     <HeaderDispatchContext.Provider value={dispatch}>
       {children}

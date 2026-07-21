@@ -1,4 +1,3 @@
-import type { NewUser } from "/imports/data/users/NewUser";
 import { Meteor } from "meteor/meteor";
 import { SubmittableDlgApi, SumbittableDlg } from "../util/dialog/SubmittableDlg";
 import React, { useImperativeHandle, useRef, useState } from "react";
@@ -16,8 +15,6 @@ interface Props {
  * A dialog that allows the user to create a new user.
  */
 export const NewUserDialog = (props: Props) => {
-  let user: NewUser = { profile: {} } as NewUser;
-
   let dialog: React.MutableRefObject<SubmittableDlgApi<void> | null> = useRef(null);
   let [username, setUsername] = useState("");
   let [password, setPassword] = useState("");

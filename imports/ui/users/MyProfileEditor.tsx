@@ -3,13 +3,13 @@
  * A component that allows the user to edit a system user's details.
  * TODO do we even need this?
  */
-import { Meteor } from "meteor/meteor";
 import UserProfileEditor from "./UserProfileEditor";
 import React from "react";
 import { Link } from "react-router";
+import * as PomidorUsers from '/imports/db/users/PomidorUsers';
 
 export const MyProfileEditor = () => {
-  let user = Meteor.user();
+  let user = PomidorUsers.user();
 
   return <div className="box p-2">
     <div className="h-full">

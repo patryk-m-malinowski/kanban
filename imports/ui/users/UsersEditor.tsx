@@ -12,6 +12,8 @@ import React, { useContext, useRef, useState } from "react";
 import { CommonDialogsContext } from "../util/dialog/CommonDialogs";
 import ChangePasswordDlg, { ChangePasswordDlgApi } from "/imports/ui/users/ChangePasswordDlg";
 import * as PomidorGlobals from "/imports/util/PomidorGlobals";
+import * as PomidorUsers from '/imports/db/users/PomidorUsers';
+
 
 const COLUMNS: Column<PomidorUser>[] = [
   {
@@ -43,10 +45,10 @@ export const UsersEditor = () => {
   /**
    * All users shown in the table
    */
-  let users: PomidorUser[] = useTracker(() => Meteor.users.find({}).fetch() as PomidorUser[]);
+  let users: PomidorUser[] = useTracker(() => PomidorUsers.users.find({}).fetch());
   let [selectedUsers, setSelectedUsers] = useState<string[]>([]);
   let dialogsApi = useContext(CommonDialogsContext);
-  let appUser = useTracker(() => Meteor.user()) as PomidorUser | null;
+  let appUser = useTracker(() => PomidorUsers.user());
   let changePasswordDlg = useRef<ChangePasswordDlgApi>(null);
 
   users.sort((a, b) => {

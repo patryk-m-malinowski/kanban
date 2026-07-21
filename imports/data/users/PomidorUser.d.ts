@@ -1,5 +1,4 @@
 import { Meteor } from "meteor/meteor";
-import type { UserProfile } from "./UserProfile";
 
 export interface PomidorUser extends Meteor.User {
   /**
@@ -15,5 +14,4 @@ export interface PomidorUser extends Meteor.User {
   isAdmin: boolean;
   lastLogin: Date;
   registrationIp: string; //Hash of the IP address of the user at the time of registration to prevent abuse of the system. GDPR-sensitive.
-  profile: UserProfile;
 }

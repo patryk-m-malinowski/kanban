@@ -12,7 +12,7 @@ export function LoginForm() {
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     setErrorMessage("");
-    let loginError = await new Promise((resolve, reject) => {
+    let loginError = await new Promise((resolve) => {
       Meteor.loginWithPassword({ username }, password, (error) => {
         if (error) {
           resolve(error);

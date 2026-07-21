@@ -9,6 +9,8 @@ import { CommonDialogsApi, CommonDialogsContext } from "../util/dialog/CommonDia
 import { useNavigate } from "react-router";
 import { PomidorUser } from "../../data/users/PomidorUser";
 import Tippy from "@tippyjs/react";
+import * as PomidorUsers from '/imports/db/users/PomidorUsers';
+
 
 /**
  * A component that allows the user to edit a system user's details.
@@ -20,7 +22,7 @@ export const UserProfileEditor = ({ value }: { value: PomidorUser }) => {
   let dialogsApi = useContext<CommonDialogsApi>(CommonDialogsContext);
   let navigate = useNavigate();
 
-  let currentUser = Meteor.user() as PomidorUser | null;
+  let currentUser = PomidorUsers.user();
 
   async function changePassword(): Promise<void> {
     let userData = await changePasswordDlg.current!.open();
@@ -50,7 +52,7 @@ export const UserProfileEditor = ({ value }: { value: PomidorUser }) => {
     let newUsername = await dialogsApi.showPrompt("Change Username", "Enter your new username:", value.username);
     if (!newUsername) return;
 
-    let { ok, error } = await Meteor.callAsync("users.setUsername", value._id, newUsername) as { ok?: boolean, error?: string };
+    let { error } = await Meteor.callAsync("users.setUsername", value._id, newUsername) as { ok?: boolean, error?: string };
 
     if (error) {
       dialogsApi.showError("Failed to change username", error);

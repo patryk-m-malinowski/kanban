@@ -3,7 +3,7 @@
  * Selection mode is currently single, but we may extend it to support multiple selection in the future.
  */
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 type Row = any;
 
