@@ -17,12 +17,16 @@ Meteor.methods({
    * @param value Value of the property to set
    */
   "users.updateUser": async function (id: string, property: string, value: any): Promise<void> {
+    if (property !== "isAdmin") {
+      throw new Meteor.Error(403, "isAdmin is currently the only supported property name");
+    }
     if (!(id === Meteor.userId() || await isAdmin())) {
-      throw new Meteor.Error("not-authorized");
+      throw new Meteor.Error(403, "not-authorized");
     }
     if (property === "isAdmin" && !(await isAdmin())) {
-      throw new Meteor.Error("not-authorized");
+      throw new Meteor.Error(403, "not-authorized");
     }
+
     await PomidorUsers.users.updateAsync(id, { $set: { [property]: value } });
   },
   "users.setUsername": async function (id: string, username: string): Promise<{ ok?: boolean, error?: string }> {
@@ -50,7 +54,7 @@ Meteor.methods({
 
   "users.registerUser": async function ({ username, password, profile }): Promise<{ userId?: string, error?: string }> {
     //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
-    let ipHash = ConnectionUtils.getClientIpHash(this.connection!);
+    let ipHash = ConnectionUtils.getClientIpHash(this.connection!);//!todo do this for creating users as well
     let registrationsFromIp = await PomidorUsers.users.countDocuments({ "registrationIp": ipHash });
 
     if (registrationsFromIp >= 20) {
@@ -76,6 +80,7 @@ Meteor.methods({
   "users.createUser": async function ({ username, password, profile }): Promise<{ error?: string, result?: string }> {
     try {
       let id = await Accounts.createUserAsync({ username, password, profile });
+      await PomidorUsers.users.updateAsync(id, { $set: { playgroundUser: true } });
       return { result: id };
     } catch (e: any) {
       if (e.error === 403) {
@@ -86,8 +91,18 @@ Meteor.methods({
   },
 
   "users.removeUser": async function (id: string): Promise<void> {
-    if (!(id === Meteor.userId() || await isAdmin())) {
-      throw new Meteor.Error("not-authorized");
+    let user = await PomidorUsers.users.findOneAsync(id);
+
+    if (!user) {
+      throw new Error("User not found");
+    }
+
+    let admin = await isAdmin();
+    //Users can remove themselves
+    //Admins can remove anyone
+    //Playground users can be removed by any registered user
+    if (!(id === Meteor.userId() || admin || Meteor.userId() && user.playgroundUser)) {
+      throw new Meteor.Error(403, "Not authorized");
     }
     await PomidorUsers.users.removeAsync(id);
   },

@@ -49,8 +49,8 @@ export const RegistrationForm = () => {
           </label>
           <p> By registering, please be aware that:</p>
           <ul>
-            <li>Your username will be visible to other users, so please do not enter any personal information into the username field.</li>
-            <li>Your account will be deleted after 7 days of inactivity.</li>
+            <li>Your username will be publicly visible to other users, so please do not enter any personal information into the username field.</li>
+            <li>Your account and any other accounts you create will be deleted after 7 days of inactivity.</li>
           </ul>
           <div className="flex items-start gap-1.5">
             <input type="checkbox" required /> <p>I have read and agree to the above conditions, and acknowledge the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>

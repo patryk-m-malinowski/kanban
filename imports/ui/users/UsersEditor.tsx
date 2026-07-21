@@ -1,18 +1,18 @@
+import { Add, Delete, Key } from "@mui/icons-material";
 import { Meteor } from "meteor/meteor";
 import type { PomidorUser } from "../../data/users/PomidorUser";
 import { UserEditor } from "./UserEditor";
-import { Add, Delete, Key } from "@mui/icons-material";
 
-import DoveTable, {
-  type Column,
-} from "/imports/ui/util/table/DoveTable";
-import NewUserDialog, { NewUserDialogApi } from "./NewUserDialog";
 import { useSubscribe, useTracker } from "meteor/react-meteor-data";
 import React, { useContext, useRef, useState } from "react";
 import { CommonDialogsContext } from "../util/dialog/CommonDialogs";
-import ChangePasswordDlg, { ChangePasswordDlgApi } from "/imports/ui/users/ChangePasswordDlg";
-import * as PomidorGlobals from "/imports/util/PomidorGlobals";
+import NewUserDialog, { NewUserDialogApi } from "./NewUserDialog";
 import * as PomidorUsers from '/imports/db/users/PomidorUsers';
+import ChangePasswordDlg, { ChangePasswordDlgApi } from "/imports/ui/users/ChangePasswordDlg";
+import DoveTable, {
+  type Column,
+} from "/imports/ui/util/table/DoveTable";
+import * as PomidorGlobals from "/imports/util/PomidorGlobals";
 
 
 const COLUMNS: Column<PomidorUser>[] = [
@@ -21,6 +21,11 @@ const COLUMNS: Column<PomidorUser>[] = [
     title: "Username",
     value: (user: PomidorUser) => user.username,
     sortable: true,
+  },
+  {
+    key: "playgroundUser",
+    title: "Playground User",
+    value: (user: PomidorUser) => user.playgroundUser ? "Yes" : "No"
   },
   {
     key: "createdAt",
@@ -105,6 +110,7 @@ export const UsersEditor = () => {
   };
 
   const renderDesktop = () => {
+    let canModifyUser = selectedUser && (appUser?.isAdmin || (appUser && selectedUser.playgroundUser))
     return <div className="com-patrykmalinowski-pomidor-users-editor-desktop flex flex-row h-full">
       <div className="flex flex-col gap-1.5 p-1.5">
         <div className="com-patrykmalinowski-avocado-toolbar">
@@ -117,13 +123,13 @@ export const UsersEditor = () => {
             Create User
           </button>
           <button
-            disabled={!(appUser?.isAdmin && selectedUser)}
+            disabled={!canModifyUser}
             onClick={onDeleteUserPressed}>
             <Delete />
             Delete User
           </button>
           <button
-            disabled={!(appUser?.isAdmin && selectedUser)}
+            disabled={!canModifyUser}
             onClick={onChangePasswordPressed}>
             <Key />
             Change Password
