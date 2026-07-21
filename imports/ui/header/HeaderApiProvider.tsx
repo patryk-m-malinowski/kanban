@@ -5,8 +5,8 @@ const HeaderContext = createContext<HeaderData>(null as any);
 const HeaderDispatchContext = createContext<(x: Partial<HeaderData>) => void>(null as any);
 
 export interface HeaderData {
-  menuElem: any,
-  headerRightElem: any
+  menuElem?: HTMLDivElement,
+  headerRightElem?: HTMLDivElement
 }
 
 function reducer(state: HeaderData, change: Partial<HeaderData>) {
@@ -14,7 +14,7 @@ function reducer(state: HeaderData, change: Partial<HeaderData>) {
 }
 
 export function HeaderApiProvider({ children }: { children: React.ReactNode }) {
-  let [value, dispatch] = useReducer(reducer, {} as HeaderData);//!!fix type definitions
+  let [value, dispatch] = useReducer(reducer, {});
   return <HeaderContext.Provider value={value}>
     <HeaderDispatchContext.Provider value={dispatch}>
       {children}

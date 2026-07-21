@@ -14,7 +14,7 @@ import { Add } from "@mui/icons-material";
 export const EditTaskDlgContext = createContext<any>(null);
 
 export function TasksEditor() {
-  let newTaskDlg: React.MutableRefObject<any> = useRef(null) as any;
+  let newTaskDlg: React.MutableRefObject<EditTaskDlgApi | null> = useRef(null);
   let [newTask, setNewTask] = useState({ title: "", description: "" } as Task);
   let isLoading = useSubscribe("tasks.Task");
 
@@ -59,7 +59,7 @@ export function TasksEditor() {
           <button
             onClick={async () => {
               setNewTask({ title: "", description: "" } as Task);
-              let task = await newTaskDlg.current.open();
+              let task = await newTaskDlg.current!.open();
               if (!task) return;
               await Meteor.callAsync("tasks.addTask", task);
             }}

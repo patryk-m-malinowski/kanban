@@ -18,13 +18,13 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
   function moveTaskRight() {
     let i = statusOrder.indexOf(task.status);
     if (statusOrder[i + 1]) {
-      onChange({ type: "update", data: { status: statusOrder[i + 1] as any } });
+      onChange({ type: "update", data: { status: statusOrder[i + 1] as Task["status"] } });
     }
   }
   function moveTaskLeft() {
     let i = statusOrder.indexOf(task.status);
     if (statusOrder[i - 1]) {
-      onChange({ type: "update", data: { status: statusOrder[i - 1] as any } });
+      onChange({ type: "update", data: { status: statusOrder[i - 1] as Task["status"] } });
     }
   }
 
