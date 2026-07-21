@@ -72,7 +72,7 @@ export const NewUserDialog = (props: Props) => {
   }
 
   return <SumbittableDlg title="New User" myRef={dialog}>
-    <div className="flex flex-col gap-1.5">
+    <div className="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5 max-w-96">
       <label>
         Username:
         <input type="text" autoComplete="username" value={username} onChange={evt => setUsername(evt.target.value)} />

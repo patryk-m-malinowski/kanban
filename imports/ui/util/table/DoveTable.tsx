@@ -25,7 +25,7 @@ export type Column<Row> = {
    */
   value: ((row: Row) => string) | string;
   /**
-   *
+   * Currently not used
    */
   sortable?: boolean;
 };

@@ -9,23 +9,27 @@ import DoveTable, {
 import NewUserDialog, { NewUserDialogApi } from "./NewUserDialog";
 import { useSubscribe, useTracker } from "meteor/react-meteor-data";
 import React, { useContext, useRef, useState } from "react";
-import dayjs from "dayjs";
 import { CommonDialogsContext } from "../util/dialog/CommonDialogs";
 import ChangePasswordDlg, { ChangePasswordDlgApi } from "/imports/ui/users/ChangePasswordDlg";
+import * as PomidorGlobals from "/imports/util/PomidorGlobals";
 
 const COLUMNS: Column<PomidorUser>[] = [
   {
     key: "username",
     title: "Username",
-    //@ts-ignore
     value: (user: PomidorUser) => user.username,
     sortable: true,
   },
   {
     key: "createdAt",
     title: "Date Joined",
-    //@ts-ignore
-    value: (user: PomidorUser) => dayjs(user.createdAt).format("DD MMM YYYY"),
+    value: (user: PomidorUser) => PomidorGlobals.formatDate(user.createdAt),
+    sortable: true
+  },
+  {
+    key: "lastLogin",
+    title: "Last Login",
+    value: (user: PomidorUser) => PomidorGlobals.formatDate(user.lastLogin, true),
     sortable: true
   }
 ];
@@ -83,14 +87,14 @@ export const UsersEditor = () => {
   }
 
   const renderMobile = () => {
-    return <div className="com-patrykmalinowski-pomidor-users-editor p-1.5 flex flex-col h-full">
+    return <div className="flex gap-1 p-1.5 flex-col h-full">
       <p>All Users:</p>
       <div className="com-patrykmalinowski-pomidor-users-list list overflow-y-scroll flex flex-col">
         {
           users.map((user) => {
             return <div key={user._id} className="com-patrykmalinowski-pomidor-users-list__item flex flex-col gap-1 p-1">
               <strong>{user.username}</strong>
-              <span>Member since {dayjs(user.createdAt).format("DD MMM YYYY")}</span>
+              <span>Member since {PomidorGlobals.formatDate(user.createdAt)}</span>
             </div>
           })
         }
@@ -99,7 +103,7 @@ export const UsersEditor = () => {
   };
 
   const renderDesktop = () => {
-    return <div className="com-patrykmalinowski-pomidor-users-editor flex flex-row h-full">
+    return <div className="com-patrykmalinowski-pomidor-users-editor-desktop flex flex-row h-full">
       <div className="flex flex-col gap-1.5 p-1.5">
         <div className="com-patrykmalinowski-avocado-toolbar">
           <button

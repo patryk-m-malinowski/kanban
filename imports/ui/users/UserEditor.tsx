@@ -1,9 +1,10 @@
 import { Meteor } from "meteor/meteor";
+import React from "react";
 import type { PomidorUser } from "../../data/users/PomidorUser";
-import GroupBox from "/imports/ui/util/GroupBox";
-import DateViewer from "/imports/ui/util/DateViewer";
-import React, { useContext } from "react";
 import { CheckBox } from "/imports/ui/util/CheckBox";
+import DateViewer from "/imports/ui/util/DateViewer";
+import GroupBox from "/imports/ui/util/GroupBox";
+import * as PomidorGlobals from "/imports/util/PomidorGlobals";
 
 export const UserEditor = (props: { value: PomidorUser }) => {
   let { value } = props;
@@ -25,7 +26,11 @@ export const UserEditor = (props: { value: PomidorUser }) => {
             </label>
             <label>
               Date Joined:
-              <DateViewer value={value.createdAt ?? new Date(0)} />
+              <DateViewer value={value.createdAt} />
+            </label>
+            <label>
+              Last Logged In:
+              <input type="text" readOnly value={PomidorGlobals.formatDate(value.lastLogin, true)} />
             </label>
           </div>
         </GroupBox>

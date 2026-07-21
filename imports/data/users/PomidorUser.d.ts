@@ -4,6 +4,11 @@ import type { UserProfile } from "./UserProfile";
 export interface PomidorUser extends Meteor.User {
   /**
    * @override
+   * This is always defined
+   */
+  createdAt: Date,
+  /**
+   * @override
    * Override this because Pomidor users always have a username
    */
   username: string;
