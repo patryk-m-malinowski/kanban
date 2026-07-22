@@ -48,7 +48,7 @@ export function OfflineDetector({ children }: { children: React.ReactNode }) {
 
 
   return <>
-    <Window myRef={popupRef} title="Connection Lost" className='w-100'>
+    <Window myRef={popupRef} userCloseable={false} title="Connection Lost" className='w-100'>
       <p>
         Your connection to the server has been lost.
         This means your changes will not be synced and you will not see others' changes.

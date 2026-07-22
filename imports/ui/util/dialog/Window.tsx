@@ -2,49 +2,6 @@ import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import React from "react";
 import { createPortal } from "react-dom";
 
-interface ResizeState {
-  isResizing: boolean,
-  direction: string | null,
-  startX: number,
-  startY: number,
-  startWidth: number,
-  startHeight: number,
-  startLeft: number,
-  startTop: number
-}
-
-interface DragState {
-  /**
-   * The vector of the window's top-left corner from the cursor position.
-   */
-  cursor2Window: {
-    x: number,
-    y: number
-  }
-}
-
-const EDGE_SIZE = 8;
-
-const getResizeDirection = (e: React.MouseEvent<HTMLDivElement>, rect: DOMRect) => {
-  const { clientX, clientY } = e;
-
-  const onLeft = clientX < rect.left + EDGE_SIZE;
-  const onRight = clientX > rect.right - EDGE_SIZE;
-  const onTop = clientY < rect.top + EDGE_SIZE;
-  const onBottom = clientY > rect.bottom - EDGE_SIZE;
-
-  if (onLeft && onTop) return "nw";
-  if (onRight && onTop) return "ne";
-  if (onLeft && onBottom) return "sw";
-  if (onRight && onBottom) return "se";
-  if (onLeft) return "w";
-  if (onRight) return "e";
-  if (onTop) return "n";
-  if (onBottom) return "s";
-
-  return null;
-};
-
 export interface WindowApi {
   open(): void;
   close(): void;
@@ -60,6 +17,8 @@ type WindowProps = {
   myRef: React.Ref<WindowApi>;
   resizable?: boolean;
   draggable?: boolean;
+  userCloseable?: boolean;
+  onClose?: (e?: Event) => void;
 };
 
 export const Window = (props: WindowProps) => {
@@ -69,6 +28,7 @@ export const Window = (props: WindowProps) => {
   let dragState: React.MutableRefObject<DragState | null> = useRef(null);
   let [isOpen, setIsOpen] = useState(props.isOpen || false);
   let needsCenter: React.MutableRefObject<boolean> = useRef(false);
+  let userCloseable = props.userCloseable ?? true;
 
 
   const resizeState: React.MutableRefObject<ResizeState | null> = useRef({
@@ -208,8 +168,9 @@ export const Window = (props: WindowProps) => {
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === "Escape") {
+    if (e.key === "Escape" && userCloseable) {
       setIsOpen(false);
+      props.onClose?.(e);
     }
   }
 
@@ -266,14 +227,15 @@ export const Window = (props: WindowProps) => {
     },
     close() {
       setIsOpen(false);
+      props.onClose?.();
     }
   }));
 
   //RENDER
-  const render = () => (<div className={"com-patrykmalinowski-avocado-window " + props.className} onMouseMove={onMouseMoveDialog}>
+  const render = () => (<div className={"com-patrykmalinowski-avocado-window"} onMouseMove={onMouseMoveDialog}>
     <div className="com-patrykmalinowski-avocado-window__blocker fixed inset-0">
     </div>
-    <div className="com-patrykmalinowski-avocado-window__window absolute flex flex-col"
+    <div className={"com-patrykmalinowski-avocado-window__window absolute flex flex-col " + props.className}
       ref={onWindowMount}
       onMouseDown={props.resizable ? onResizeMouseDown : undefined}>
       <div className="com-patrykmalinowski-avocado-window__header flex-none" style={{ cursor: draggable ? "move" : "default" }}
@@ -290,5 +252,48 @@ export const Window = (props: WindowProps) => {
     isOpen ? createPortal(render(), document.getElementById("window-portal")!) : null
   )
 }
+
+interface ResizeState {
+  isResizing: boolean,
+  direction: string | null,
+  startX: number,
+  startY: number,
+  startWidth: number,
+  startHeight: number,
+  startLeft: number,
+  startTop: number
+}
+
+interface DragState {
+  /**
+   * The vector of the window's top-left corner from the cursor position.
+   */
+  cursor2Window: {
+    x: number,
+    y: number
+  }
+}
+
+const EDGE_SIZE = 8;
+
+const getResizeDirection = (e: React.MouseEvent<HTMLDivElement>, rect: DOMRect) => {
+  const { clientX, clientY } = e;
+
+  const onLeft = clientX < rect.left + EDGE_SIZE;
+  const onRight = clientX > rect.right - EDGE_SIZE;
+  const onTop = clientY < rect.top + EDGE_SIZE;
+  const onBottom = clientY > rect.bottom - EDGE_SIZE;
+
+  if (onLeft && onTop) return "nw";
+  if (onRight && onTop) return "ne";
+  if (onLeft && onBottom) return "sw";
+  if (onRight && onBottom) return "se";
+  if (onLeft) return "w";
+  if (onRight) return "e";
+  if (onTop) return "n";
+  if (onBottom) return "s";
+
+  return null;
+};
 
 export default Window;

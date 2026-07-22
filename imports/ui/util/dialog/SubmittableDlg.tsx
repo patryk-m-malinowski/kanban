@@ -30,6 +30,7 @@ export function SumbittableDlg<T>({ myRef, children, title }: Props<T>) {
   let dlgRef: React.MutableRefObject<WindowApi | null> = useRef(null);
 
   function submit(result: T | null) {
+    if (!resolveRef.current) return;
     resolveRef.current!(result);
     resolveRef.current = null;
     dlgRef.current!.close();
@@ -47,7 +48,7 @@ export function SumbittableDlg<T>({ myRef, children, title }: Props<T>) {
     submit
   }));
 
-  return <Window title={title} myRef={dlgRef}>
+  return <Window title={title} myRef={dlgRef} onClose={() => submit(null)}>
     {children}
   </Window>;
 
