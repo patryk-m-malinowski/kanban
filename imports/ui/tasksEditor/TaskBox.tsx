@@ -56,7 +56,7 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
         break;
       case "btnEdit": {
         editDlgOpen(task);
-        break;
+        return;
       }
 
       default:

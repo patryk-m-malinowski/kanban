@@ -1,4 +1,5 @@
 import React, { useContext } from 'react';
+import { SaveIndicator } from './SaveIndicator';
 import Tippy from "@tippyjs/react";
 import { useHeaderApiDispatch } from './HeaderApiProvider';
 import { ThemeSelector } from "./ThemeSelector";
@@ -29,9 +30,13 @@ export function Header({ username }: { username: string }) {
           <h1 className="com-patrykmalinowski-pomidor-header-left__title-text margin-0">Pomidor</h1>
         </div>
         {isApp && username && <p className="com-patrykmalinowski-pomidor-header-left__welcome-text text-nowrap hidden lg:block">Welcome, {username}</p>}
+        <div className="border-l border-l-white h-8">
+          {/* Separator*/}
+        </div>
+        <SaveIndicator />
       </div>
       <div className="com-patrykmalinowski-pomidor-header__right flex gap-1">
-        <div id="pomidor-portal-header-right" className="h-full" ref={node => dispatch({ headerRightElem: node })} >
+        <div id="pomidor-portal-header-right" className="h-full" ref={node => dispatch({ headerRightElem: node as any })} >
         </div>
         <Tippy content="Select theme">
           <div className="com-patrykmalinowski-pomidor-header-theme-selector flex justify-stretch items-stretch">
@@ -40,6 +45,6 @@ export function Header({ username }: { username: string }) {
         </Tippy>
       </div>
     </div>
-    <div ref={node => dispatch({ menuElem: node })} id="pomidor-portal-header-menu" ></div>
+    <div ref={node => dispatch({ menuElem: node as any })} id="pomidor-portal-header-menu" ></div>
   </>;
 }

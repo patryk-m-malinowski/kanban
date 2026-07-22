@@ -12,6 +12,7 @@ import { CommonDialogs } from './util/dialog/CommonDialogs';
 import { HeaderApiProvider } from './header/HeaderApiProvider';
 import { OfflineDetector } from './OfflineDetector';
 import { MeteorErrorDlg, MeteorErrorDlgApi } from './util/dialog/MeteorErrorDlg';
+import { MethodCallsMonitor } from '../client/MethodCallsState';
 
 export const App = () => {
   let user = useTracker(() => Meteor.user());
@@ -29,26 +30,28 @@ export const App = () => {
   }, [])
 
   return (
-    <OfflineDetector>
-      <ThemeContextProvider>
-        <HeaderApiProvider>
-          <CommonDialogs>
-            <div className="com-patrykmalinowski-avocado-web-app flex flex-col h-screen w-screen">
-              <BrowserRouter>
-                <Header username={username} />
-                <Routes>
-                  <Route path="/register" element={<RegistrationForm />} />
-                  <Route path="/" element={<LoginForm />} />
-                  <Route path="/app/*" element={<MainUi />} />
-                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                </Routes>
-              </BrowserRouter >
-              <div id="window-portal"></div>
-              <MeteorErrorDlg myRef={errorDlgRef} />
-            </div>
-          </CommonDialogs>
-        </HeaderApiProvider>
-      </ThemeContextProvider >
-    </OfflineDetector>
+    <MethodCallsMonitor offlineTimeout={3000}>
+      <OfflineDetector>
+        <ThemeContextProvider>
+          <HeaderApiProvider>
+            <CommonDialogs>
+              <div className="com-patrykmalinowski-avocado-web-app flex flex-col h-screen w-screen">
+                <BrowserRouter>
+                  <Header username={username} />
+                  <Routes>
+                    <Route path="/register" element={<RegistrationForm />} />
+                    <Route path="/" element={<LoginForm />} />
+                    <Route path="/app/*" element={<MainUi />} />
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  </Routes>
+                </BrowserRouter >
+                <div id="window-portal"></div>
+                <MeteorErrorDlg myRef={errorDlgRef} />
+              </div>
+            </CommonDialogs>
+          </HeaderApiProvider>
+        </ThemeContextProvider >
+      </OfflineDetector>
+    </MethodCallsMonitor>
   );
 };
