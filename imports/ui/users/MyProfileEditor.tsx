@@ -10,7 +10,7 @@ import { getPomidorUser } from "/imports/db/users/PomidorUsers";
 export const MyProfileEditor = () => {
   let user = getPomidorUser();
 
-  return <div className="box p-2">
+  return <div className="p-2">
     <div className="h-full">
       {user ? <UserProfileEditor value={user} /> : <p>You are a spectator. <Link to="/">Click here to log in.</Link></p>}
     </div>

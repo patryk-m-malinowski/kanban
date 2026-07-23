@@ -35,7 +35,6 @@ export function DialogButtons({ show, onPress }: { show?: ButtonKind[] | string,
           return (<button
             type={buttonInfo.submit ? "submit" : "button"}
             key={btn}
-            className={`btn-${btn}`}
             onClick={() => onPress(btn)}
           > <buttonInfo.icon /> {buttonInfo.label} </button>)
         })

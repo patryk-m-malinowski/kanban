@@ -33,12 +33,12 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
         <div className="com-patrykmalinowski-pomidor-form">
           <label>
             Title:
-            <input type="text" className="field" maxLength={TASKS_CONSTANTS.MAX_TITLE_LENGTH} value={title} onChange={evt => setTitle(evt.target.value)} />
+            <input type="text" maxLength={TASKS_CONSTANTS.MAX_TITLE_LENGTH} value={title} onChange={evt => setTitle(evt.target.value)} />
           </label>
           <label>
             Extended Description (optional):
             <textarea
-              className="field min-h-50"
+              className="min-h-50"
               value={description}
               maxLength={TASKS_CONSTANTS.MAX_DESCRIPTION_LENGTH}
               onChange={evt => setDescription(evt.target.value)}

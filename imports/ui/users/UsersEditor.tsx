@@ -96,7 +96,7 @@ export const UsersEditor = () => {
   const renderMobile = () => {
     return <div className="flex gap-1 p-1.5 flex-col h-full">
       <p>All Users:</p>
-      <div className="com-patrykmalinowski-pomidor-users-list list overflow-y-scroll flex flex-col">
+      <div className="com-patrykmalinowski-pomidor-users-list overflow-y-scroll flex flex-col">
         {
           users.map((user) => {
             return <div key={user._id} className="com-patrykmalinowski-pomidor-users-list__item flex flex-col gap-1 p-1">

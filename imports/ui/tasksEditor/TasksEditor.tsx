@@ -51,13 +51,13 @@ export function TasksEditor() {
   }
 
   if (isLoading()) {
-    return <div className="loading">Loading tasks...</div>;
+    return <div>Loading tasks...</div>;
   }
 
 
   return (
-    <div className="box p-1.5">
-      <div className="tasks-editor flex flex-col gap-1.5 h-full">
+    <div className="p-1.5">
+      <div className="flex flex-col gap-1.5 h-full">
         <div className="com-patrykmalinowski-avocado-toolbar flex-none">
           <button
             onClick={async () => {
@@ -79,7 +79,7 @@ export function TasksEditor() {
           </button>
         </div>
         <div className="flex-1 overflow-x-scroll w-full">
-          <div className="columns h-full flex gap-2.5 justify-center min-w-fit">
+          <div className="h-full flex gap-2.5 justify-center min-w-fit">
             <EditTaskDlgContext.Provider value={{
               open: async (task: Task) => {
                 setTaskBeingEdited(task);
