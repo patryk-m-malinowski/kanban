@@ -9,8 +9,7 @@ import { CommonDialogsApi, CommonDialogsContext } from "../util/dialog/CommonDia
 import { useNavigate } from "react-router";
 import { PomidorUser } from "../../data/users/PomidorUser";
 import Tippy from "@tippyjs/react";
-import * as PomidorUsers from '/imports/db/users/PomidorUsers';
-
+import { getPomidorUser } from "/imports/db/users/PomidorUsers";
 
 /**
  * A component that allows the user to edit a system user's details.
@@ -22,7 +21,7 @@ export const UserProfileEditor = ({ value }: { value: PomidorUser }) => {
   let dialogsApi = useContext<CommonDialogsApi>(CommonDialogsContext);
   let navigate = useNavigate();
 
-  let currentUser = PomidorUsers.user();
+  let currentUser = getPomidorUser();
 
   async function changePassword(): Promise<void> {
     let userData = await changePasswordDlg.current!.open();

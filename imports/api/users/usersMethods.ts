@@ -2,12 +2,12 @@ import { Accounts } from "meteor/accounts-base";
 import { Meteor } from "meteor/meteor";
 import { RegistrationTokensCollection } from "/imports/db/users/RegistrationTokensCollection";
 import * as ConnectionUtils from "/imports/util/ConnectionUtils";
-import * as PomidorUsers from '/imports/db/users/PomidorUsers';
+import {getPomidorUserAsync, pomidorUsers} from '/imports/db/users/PomidorUsers';
 import { mutexPerUser } from "/imports/srv/util/MutexByUser";
 
 
 async function isAdmin(): Promise<boolean> {
-  return !!(await PomidorUsers.userAsync())?.isAdmin;
+  return !!(await getPomidorUserAsync())?.isAdmin;
 }
 
 Meteor.methods({
@@ -28,7 +28,7 @@ Meteor.methods({
       throw new Meteor.Error(403, "not-authorized");
     }
 
-    await PomidorUsers.users.updateAsync(id, { $set: { [property]: value } });
+    await pomidorUsers.updateAsync(id, { $set: { [property]: value } });
   },
   "users.setUsername": async function (id: string, username: string): Promise<{ ok?: boolean, error?: string }> {
     if (!(id === Meteor.userId() || await isAdmin())) {
@@ -56,7 +56,7 @@ Meteor.methods({
   "users.registerUser": mutexPerUser(async function ({ username, password, profile }): Promise<{ userId?: string, error?: string }> {
     //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
     let ipHash = ConnectionUtils.getClientIpHash(this.connection!);//!todo do this for creating users as well
-    let registrationsFromIp = await PomidorUsers.users.countDocuments({ "registrationIp": ipHash });
+    let registrationsFromIp = await pomidorUsers.countDocuments({ "registrationIp": ipHash });
 
     if (registrationsFromIp >= 20) {
       return { error: "You have reached the limit of 20 registrations from your IP address." };
@@ -74,7 +74,7 @@ Meteor.methods({
       }
       throw e;
     }
-    await PomidorUsers.users.updateAsync(userId, { $set: { "registrationIp": ipHash } });
+    await pomidorUsers.updateAsync(userId, { $set: { "registrationIp": ipHash } });
     return { userId };
   }),
 
@@ -82,7 +82,7 @@ Meteor.methods({
     //!TODO make secure
     try {
       let id = await Accounts.createUserAsync({ username, password, profile });
-      await PomidorUsers.users.updateAsync(id, { $set: { playgroundUser: true } });
+      await pomidorUsers.updateAsync(id, { $set: { playgroundUser: true } });
       return { result: id };
     } catch (e: any) {
       if (e.error === 403) {
@@ -93,7 +93,7 @@ Meteor.methods({
   }),
 
   "users.removeUser": async function (id: string): Promise<void> {
-    let user = await PomidorUsers.users.findOneAsync(id);
+    let user = await pomidorUsers.findOneAsync(id);
 
     if (!user) {
       throw new Error("User not found");
@@ -106,7 +106,7 @@ Meteor.methods({
     if (!(id === Meteor.userId() || admin || Meteor.userId() && user.playgroundUser)) {
       throw new Meteor.Error(403, "Not authorized");
     }
-    await PomidorUsers.users.removeAsync(id);
+    await pomidorUsers.removeAsync(id);
   },
 
   "users.impersonate": async function (id: string): Promise<string> {

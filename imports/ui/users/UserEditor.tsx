@@ -5,12 +5,11 @@ import { CheckBox } from "/imports/ui/util/CheckBox";
 import DateViewer from "/imports/ui/util/DateViewer";
 import GroupBox from "/imports/ui/util/GroupBox";
 import * as PomidorGlobals from "/imports/util/PomidorGlobals";
-import * as PomidorUsers from '/imports/db/users/PomidorUsers';
-
+import { getPomidorUser } from "/imports/db/users/PomidorUsers";
 
 export const UserEditor = (props: { value: PomidorUser }) => {
   let { value } = props;
-  let currentUser = PomidorUsers.user();
+  let currentUser = getPomidorUser();
 
   const onAdminChange = (evt: React.ChangeEvent<HTMLInputElement>) => {
     Meteor.callAsync("users.updateUser", value._id, "isAdmin", evt.target.checked);

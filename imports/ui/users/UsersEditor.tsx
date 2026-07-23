@@ -7,7 +7,7 @@ import { useSubscribe, useTracker } from "meteor/react-meteor-data";
 import React, { useContext, useRef, useState } from "react";
 import { CommonDialogsContext } from "../util/dialog/CommonDialogs";
 import NewUserDialog, { NewUserDialogApi } from "./NewUserDialog";
-import * as PomidorUsers from '/imports/db/users/PomidorUsers';
+import { getPomidorUser, pomidorUsers } from "/imports/db/users/PomidorUsers";
 import ChangePasswordDlg, { ChangePasswordDlgApi } from "/imports/ui/users/ChangePasswordDlg";
 import DoveTable, {
   type Column,
@@ -50,10 +50,10 @@ export const UsersEditor = () => {
   /**
    * All users shown in the table
    */
-  let users: PomidorUser[] = useTracker(() => PomidorUsers.users.find({}).fetch());
+  let users: PomidorUser[] = useTracker(() => pomidorUsers.find({}).fetch());
   let [selectedUsers, setSelectedUsers] = useState<string[]>([]);
   let dialogsApi = useContext(CommonDialogsContext);
-  let appUser = useTracker(() => PomidorUsers.user());
+  let appUser = useTracker(() => getPomidorUser());
   let changePasswordDlg = useRef<ChangePasswordDlgApi>(null);
 
   users.sort((a, b) => {
