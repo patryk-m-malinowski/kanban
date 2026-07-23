@@ -52,7 +52,7 @@ Meteor.methods({
     await Accounts.setPasswordAsync(id, password, { logout: false });
   },
 
-  "users.registerUser": mutexPerUser(async function ({ username, password, profile }): Promise<{ userId?: string, error?: string }> {
+  "users.registerUser": mutexPerUser(async function ({ username, password }): Promise<{ userId?: string, error?: string }> {
     //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
     let ipHash = ConnectionUtils.getClientIpHash(this.connection!);//!todo do this for creating users as well
     let registrationsFromIp = await pomidorUsers.countDocuments({ "registrationIp": ipHash });
@@ -62,11 +62,9 @@ Meteor.methods({
     }
 
     let userId;
-    profile ??= {};
-    profile.dateJoined = new Date();
 
     try {
-      userId = await Accounts.createUserAsync({ username, password, profile });
+      userId = await Accounts.createUserAsync({ username, password });
     } catch (e: any) {
       if (e.error === 403) {
         return { error: "An account with that username already exists. Please choose a different username." };
@@ -77,10 +75,10 @@ Meteor.methods({
     return { userId };
   }),
 
-  "users.createUser": mutexPerUser(async function ({ username, password, profile }): Promise<{ error?: string, result?: string }> {
+  "users.createUser": mutexPerUser(async function ({ username, password }): Promise<{ error?: string, result?: string }> {
     //!TODO make secure
     try {
-      let id = await Accounts.createUserAsync({ username, password, profile });
+      let id = await Accounts.createUserAsync({ username, password });
       await pomidorUsers.updateAsync(id, { $set: { playgroundUser: true } });
       return { result: id };
     } catch (e: any) {

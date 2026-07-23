@@ -38,10 +38,7 @@ export const NewUserDialog = (props: Props) => {
 
     let result = await Meteor.callAsync("users.createUser", {
       username,
-      password,
-      profile: {
-        name: "Name"
-      }
+      password
     }) as { error?: string, result?: string };
     if (result.error) {
       setErrorMessage(result.error);
