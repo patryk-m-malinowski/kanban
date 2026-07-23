@@ -115,7 +115,7 @@ export const UsersEditor = () => {
       <div className="flex flex-col gap-1.5 p-1.5">
         <div className="com-patrykmalinowski-avocado-toolbar">
           <button
-            disabled={!(appUser?.isAdmin)}
+            disabled={!appUser}
             onClick={async () => {
               newUserDlg.current?.open();
             }}>

@@ -2,7 +2,7 @@ import { Meteor } from "meteor/meteor";
 import { MAX_TASKS_PER_USER, TaskCollection } from "/imports/db/tasks/TaskCollection";
 import type { Task } from "/imports/data/tasks/Task";
 import { mutexPerUser } from "/imports/srv/util/MutexByUser";
-import { TASKS_CONSTANTS } from "/imports/common/Tasks";
+import { TASKS_CONSTANTS } from "../../common/TasksConstants";
 
 function validateTask(task: Partial<Task>) {
   if (task.title && task.title.length > TASKS_CONSTANTS.MAX_TITLE_LENGTH) {

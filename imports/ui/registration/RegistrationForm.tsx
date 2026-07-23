@@ -1,7 +1,7 @@
 import { Meteor } from "meteor/meteor";
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
-import { USERS_CONSTANTS } from "/imports/common/Users";
+import { USERS_CONSTANTS } from "../../common/UsersConstants";
 
 export const RegistrationForm = () => {
   let [username, setUsername] = useState("");
@@ -20,7 +20,7 @@ export const RegistrationForm = () => {
       return;
     }
 
-    let { error } = await Meteor.callAsync("users.registerUser", { username, password }) as any
+    let { error } = await Meteor.callAsync("users.createUser", { username, password, playgroundUser: false }) as any
 
     if (error) {
       setErrorMessage(error);

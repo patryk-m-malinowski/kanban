@@ -4,8 +4,7 @@ import { WindowApi, Window } from "./util/dialog/Window";
 import { useMethodCallsState } from '../client/MethodCallsState';
 
 /**
- * 
- * @param param0 //!!
+ * A component that detects if the user is offline and shows a popup window if they are.
  * @returns 
  */
 export function OfflineDetector({ children }: { children: React.ReactNode }) {

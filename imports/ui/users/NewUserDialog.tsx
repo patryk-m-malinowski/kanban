@@ -2,7 +2,7 @@ import { Meteor } from "meteor/meteor";
 import { SubmittableDlgApi, SumbittableDlg } from "../util/dialog/SubmittableDlg";
 import React, { useImperativeHandle, useRef, useState } from "react";
 import { DialogButtons } from "../util/dialog/DialogButtons";
-import { USERS_CONSTANTS } from "/imports/common/Users";
+import { USERS_CONSTANTS } from "../../common/UsersConstants";
 
 export interface NewUserDialogApi {
   open: () => void;
@@ -38,7 +38,8 @@ export const NewUserDialog = (props: Props) => {
 
     let result = await Meteor.callAsync("users.createUser", {
       username,
-      password
+      password,
+      playgroundUser: true
     }) as { error?: string, result?: string };
     if (result.error) {
       setErrorMessage(result.error);

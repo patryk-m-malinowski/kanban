@@ -1,7 +1,6 @@
 
 /**
  * A component that allows the user to edit a system user's details.
- * TODO do we even need this?
  */
 import UserProfileEditor from "./UserProfileEditor";
 import React from "react";

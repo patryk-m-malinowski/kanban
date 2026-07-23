@@ -4,7 +4,7 @@ import { DialogButtons } from "/imports/ui/util/dialog/DialogButtons";
 import { useBlockInbound } from "/imports/ui/util/useBlockInbound";
 import { SubmittableDlgApi, SumbittableDlg } from "/imports/ui/util/dialog/SubmittableDlg";
 import { UserField } from "./UserField";
-import { TASKS_CONSTANTS } from "/imports/common/Tasks";
+import { TASKS_CONSTANTS } from "../../common/TasksConstants";
 
 export interface EditTaskDlgApi {
   open(): Promise<Task | null>;

@@ -2,12 +2,15 @@ import { Accounts } from "meteor/accounts-base";
 import { Meteor } from "meteor/meteor";
 import * as ConnectionUtils from "/imports/util/ConnectionUtils";
 import { getPomidorUserAsync, pomidorUsers } from '/imports/db/users/PomidorUsers';
-import { mutexPerUser } from "/imports/srv/util/MutexByUser";
+import { MutexByKey } from "../../common/util/MutexByKey";
+import { USERS_CONSTANTS } from "../../common/UsersConstants";
 
 
 async function isAdmin(): Promise<boolean> {
   return !!(await getPomidorUserAsync())?.isAdmin;
 }
+
+let mutexCreateUser = new MutexByKey();
 
 Meteor.methods({
   /**
@@ -52,42 +55,36 @@ Meteor.methods({
     await Accounts.setPasswordAsync(id, password, { logout: false });
   },
 
-  "users.registerUser": mutexPerUser(async function ({ username, password }): Promise<{ userId?: string, error?: string }> {
-    //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
-    let ipHash = ConnectionUtils.getClientIpHash(this.connection!);//!todo do this for creating users as well
-    let registrationsFromIp = await pomidorUsers.countDocuments({ "registrationIp": ipHash });
+  "users.createUser": async function ({ username, password, playgroundUser }: { username: string, password: string, playgroundUser: boolean }): Promise<{ userId?: string, error?: string }> {
+    let ipHash = ConnectionUtils.getClientIpHash(this.connection!);
+    async function impl() {
+      //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
 
-    if (registrationsFromIp >= 20) {
-      return { error: "You have reached the limit of 20 registrations from your IP address." };
-    }
-
-    let userId;
-
-    try {
-      userId = await Accounts.createUserAsync({ username, password });
-    } catch (e: any) {
-      if (e.error === 403) {
-        return { error: "An account with that username already exists. Please choose a different username." };
+      let registrationsFromIp = await pomidorUsers.countDocuments({ "registrationIp": ipHash });
+      if (registrationsFromIp >= USERS_CONSTANTS.MAX_REGISTRATIONS_PER_IP) {
+        return { error: `You have reached the limit of ${USERS_CONSTANTS.MAX_REGISTRATIONS_PER_IP} registrations from your IP address. Please delete some of your accounts in order to be able to create more.` };
       }
-      throw e;
-    }
-    await pomidorUsers.updateAsync(userId, { $set: { "registrationIp": ipHash } });
-    return { userId };
-  }),
 
-  "users.createUser": mutexPerUser(async function ({ username, password }): Promise<{ error?: string, result?: string }> {
-    //!TODO make secure
-    try {
-      let id = await Accounts.createUserAsync({ username, password });
-      await pomidorUsers.updateAsync(id, { $set: { playgroundUser: true } });
-      return { result: id };
-    } catch (e: any) {
-      if (e.error === 403) {
-        return { error: "An account with that username already exists. Please choose a different username." };
+      let userId;
+
+      try {
+        userId = await Accounts.createUserAsync({ username, password });
+        if (playgroundUser) {
+          await pomidorUsers.updateAsync(userId, { $set: { playgroundUser: true } });
+        }
+      } catch (e: any) {
+        if (e.error === 403) {
+          return { error: "An account with that username already exists. Please choose a different username." };
+        }
+        throw e;
       }
-      throw e;
+      await pomidorUsers.updateAsync(userId, { $set: { "registrationIp": ipHash } });
+      return { userId };
     }
-  }),
+
+    //Ensure this is mutexed per IP so we can reliably stop abuse of the registration system.
+    return await mutexCreateUser.queue(ipHash, impl);
+  },
 
   "users.removeUser": async function (id: string): Promise<void> {
     let user = await pomidorUsers.findOneAsync(id);
