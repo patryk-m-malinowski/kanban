@@ -1,6 +1,6 @@
 import { Meteor } from "meteor/meteor";
 import { useSubscribe, useTracker } from "meteor/react-meteor-data"
-import React, { createContext, useRef, useState } from "react";
+import React, { createContext, useContext, useRef, useState } from "react";
 
 import { TaskCollection } from "/imports/db/tasks/TaskCollection";
 import { TasksColumn } from "/imports/ui/tasksEditor/TasksColumn";
@@ -10,6 +10,8 @@ import { EditTaskDlg, EditTaskDlgApi } from "/imports/ui/tasksEditor/EditTaskDlg
 import * as Dates from "/imports/util/Dates";
 import { Task } from "/imports/data/tasks/Task";
 import { Add } from "@mui/icons-material";
+import { MAX_TASKS_PER_USER } from "/imports/db/tasks/TaskCollection";
+import { CommonDialogsContext } from "../util/dialog/CommonDialogs";
 
 export const EditTaskDlgContext = createContext<any>(null);
 
@@ -26,15 +28,7 @@ export function TasksEditor() {
     ],
   }).fetch());
 
-  function onTaskChange(id: string, info: EditInfo) {
-    if (info.type === "delete") {
-      Meteor.callAsync("tasks.deleteTask", id);
-      return;
-    } else if (info.type === "update") {
-      Meteor.callAsync("tasks.updateTask", id, { $set: info.data });
-    }
-  }
-
+  let dialogsApi = useContext(CommonDialogsContext);
 
   let tasksTodo = shownTasks?.filter(task => task.status === "todo");
   let tasksInProgress = shownTasks?.filter((it) => it.status == "inProgress");
@@ -45,6 +39,15 @@ export function TasksEditor() {
 
   if (taskBeingEdited) {
     taskBeingEdited = (shownTasks?.find(t => t._id === taskBeingEdited!._id) || null);
+  }
+
+  function onTaskChange(id: string, info: EditInfo) {
+    if (info.type === "delete") {
+      Meteor.callAsync("tasks.deleteTask", id);
+      return;
+    } else if (info.type === "update") {
+      Meteor.callAsync("tasks.updateTask", id, { $set: info.data });
+    }
   }
 
   if (isLoading()) {
@@ -59,6 +62,11 @@ export function TasksEditor() {
           <button
             onClick={async () => {
               setNewTask({ title: "", description: "" } as Task);
+              let tasksPerUser = await TaskCollection.countDocuments({ createdBy: Meteor.userId()! });
+              if (tasksPerUser >= MAX_TASKS_PER_USER) {
+                dialogsApi.showError("Task limit reached", "You have reached the maximum number of " + MAX_TASKS_PER_USER + " tasks per user. Please delete some tasks if you want to create new ones.");
+                return;
+              }
               let task = await newTaskDlg.current!.open();
               if (!task) return;
               await Meteor.callAsync("tasks.addTask", task);

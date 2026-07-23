@@ -1,11 +1,11 @@
-
-import React, { useContext } from "react";
-import type { Task } from "/imports/data/tasks/Task";
+import { UserField } from "./UserField";
 import { ArrowBack, ArrowForward, Delete, Edit } from "@mui/icons-material";
-import { EditTaskDlgContext } from "./TasksEditor";
 import Tippy from '@tippyjs/react';
-import { CommonDialogsApi, CommonDialogsContext } from "/imports/ui/util/dialog/CommonDialogs";
 import { Meteor } from "meteor/meteor";
+import React, { useContext } from "react";
+import { EditTaskDlgContext } from "./TasksEditor";
+import type { Task } from "/imports/data/tasks/Task";
+import { CommonDialogsApi, CommonDialogsContext } from "/imports/ui/util/dialog/CommonDialogs";
 
 export interface EditInfo {
   type: "delete" | "update";
@@ -68,30 +68,27 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
 
   return (
     <div className="com-patrykmalinowski-pomidor-tasks-editor-task-box flex flex-col gap-2.5 p-2">
-      <div className="top-bar">
-        <div className="com-patrykmalinowski-avocado-toolbar buttons">
-          <Tippy content="Move to left column">
-            <button data-id="btnMoveLeft" className="text-xs" onClick={onButtonClicked} disabled={!user || task.status == "todo"}>
-              <ArrowBack fontSize="small" />
-            </button>
-          </Tippy>
-          <Tippy content="Edit task">
-            <button data-id="btnEdit" onClick={onButtonClicked} disabled={!user}><Edit fontSize="small" /></button>
-          </Tippy>
-          <Tippy content="Delete Task">
-            <button data-id="btnDelete" onClick={onButtonClicked} disabled={!user}><Delete fontSize="small" /></button>
-          </Tippy>
-          <Tippy content="Move to right column">
-            <button data-id="btnMoveRight" onClick={onButtonClicked} disabled={!user || task.status == "done"}>
-              <ArrowForward fontSize="small" />
-            </button>
-          </Tippy>
-
-        </div>
-
+      <div className="com-patrykmalinowski-avocado-toolbar buttons">
+        <Tippy content="Move to left column">
+          <button data-id="btnMoveLeft" className="text-xs" onClick={onButtonClicked} disabled={!user || task.status == "todo"}>
+            <ArrowBack fontSize="small" />
+          </button>
+        </Tippy>
+        <Tippy content="Edit task">
+          <button data-id="btnEdit" onClick={onButtonClicked} disabled={!user}><Edit fontSize="small" /></button>
+        </Tippy>
+        <Tippy content="Delete Task">
+          <button data-id="btnDelete" onClick={onButtonClicked} disabled={!user}><Delete fontSize="small" /></button>
+        </Tippy>
+        <Tippy content="Move to right column">
+          <button data-id="btnMoveRight" onClick={onButtonClicked} disabled={!user || task.status == "done"}>
+            <ArrowForward fontSize="small" />
+          </button>
+        </Tippy>
       </div>
       <h3 className="font-bold text-xl">{task.title}</h3>
-      <p className="description">{task.description}</p>
+      {<UserField userId={task.createdBy} />}
+      <p className="max-h-12 overflow-hidden text-ellipsis">{task.description}</p>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import type { Task } from "/imports/data/tasks/Task";
 import { DialogButtons } from "/imports/ui/util/dialog/DialogButtons";
 import { useBlockInbound } from "/imports/ui/util/useBlockInbound";
 import { SubmittableDlgApi, SumbittableDlg } from "/imports/ui/util/dialog/SubmittableDlg";
+import { UserField } from "./UserField";
 
 export interface EditTaskDlgApi {
   open(): Promise<Task | null>;
@@ -47,6 +48,9 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
               : null
           }
         </div>
+        {mode === "edit" && task && <label className="flex gap-1">Created by:
+          <UserField userId={task.createdBy || ""} showIcon={false} />
+        </label>}
         <DialogButtons show={mode == "new" ? ["ok", "cancel"] : ["close"]} onPress={(btn: string) => {
           if (btn == "cancel") return dlgRef.current!.submit(null);
           if (!title) {
