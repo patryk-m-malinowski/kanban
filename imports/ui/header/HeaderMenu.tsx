@@ -2,9 +2,9 @@ import type { Page } from "./Page";
 import React from "react";
 
 interface Props {
-  selectedPage: Page;
+  selectedPage: string;
   pages: Record<string, Page>;
-  onChangeSelectedPage: (page: Page) => void;
+  onChangeSelectedPage: (pageId: string) => void;
 }
 
 export function HeaderMenu(props: Props) {
@@ -13,13 +13,13 @@ export function HeaderMenu(props: Props) {
       {
         Object.entries(props.pages).map(([id, page]) => {
           let classname = "com-patrykmalinowski-pomidor-headermenu__tab-button";
-          if (props.selectedPage == page) {
+          if (props.selectedPage == id) {
             classname += ` ${classname}--selected`;
           }
           return <div
             key={id}
             className={classname + " flex w-full items-center justify-center gap-1 p-1"}
-            onMouseDown={() => props.onChangeSelectedPage(page)}
+            onMouseDown={() => props.onChangeSelectedPage(id)}
           >
             <page.icon
               className="text-[1.5rem]"

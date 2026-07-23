@@ -31,20 +31,23 @@ const PAGES: Record<string, Page> = {
 
 export const MainUi = () => {
   let { menuElem, headerRightElem } = useHeaderApi();
-  let [selectedPage, setSelectedPage]: [Page, any] = useState(PAGES.tasks);
+  let [selectedPage, setSelectedPage]: [string, any] = useState(window.localStorage.getItem("pomidor.selectedPage") || "tasks");
   let [showingMenu, setShowingMenu] = useState(false);
 
-  useEffect(() => setShowingMenu(false), [selectedPage]); // close menu when page changes
-
-  function onChangeSelectedPage(page: Page) {
+  useEffect(() => {
     setShowingMenu(false);
-    setSelectedPage(page);
+    window.localStorage.setItem("pomidor.selectedPage", selectedPage);
+  }, [selectedPage]); // close menu when page changes
+
+  function onChangeSelectedPage(pageId: string) {
+    setShowingMenu(false);
+    setSelectedPage(pageId);
   }
 
   function renderHeaderRight() {
     return <>
       <div className="hidden lg:block h-full">
-        <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={setSelectedPage} />
+        <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={onChangeSelectedPage} />
       </div>
       <div className="flex lg:hidden items-center justify-center h-full" onClick={() => setShowingMenu(!showingMenu)}>
         <Menu />
@@ -71,7 +74,7 @@ export const MainUi = () => {
       {
         Object.entries(PAGES).map(([id, page]) => {
           let Component = page.component;
-          return <div key={id} className="com-patrykmalinowski-pomidor-page" hidden={page !== selectedPage}>
+          return <div key={id} className="com-patrykmalinowski-pomidor-page" hidden={id !== selectedPage}>
             <Component />
           </div>
         })
