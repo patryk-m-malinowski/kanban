@@ -1,7 +1,7 @@
 import { Meteor } from "meteor/meteor";
-import { useState } from "react";
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router";
+import { USERS_CONSTANTS } from "/imports/common/Users";
 
 export const RegistrationForm = () => {
   let [username, setUsername] = useState("");
@@ -37,15 +37,15 @@ export const RegistrationForm = () => {
         <form className="com-patrykmalinowski-pomidor-form" onSubmit={register}>
           <label>
             Username:
-            <input type="text" autoComplete="username" required value={username} onChange={evt => setUsername(evt.target.value)} />
+            <input type="text" autoComplete="username" maxLength={USERS_CONSTANTS.MAX_USERNAME_LENGTH} required value={username} onChange={evt => setUsername(evt.target.value)} />
           </label>
           <label>
             Password:
-            <input type="password" autoComplete="current-password" required value={password} onChange={evt => setPassword(evt.target.value)} />
+            <input type="password" autoComplete="current-password" maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} required value={password} onChange={evt => setPassword(evt.target.value)} />
           </label>
           <label>
             Confirm Password:
-            <input type="password" autoComplete="current-password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+            <input type="password" autoComplete="current-password" maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
           </label>
           <p> By registering, please be aware that:</p>
           <ul>

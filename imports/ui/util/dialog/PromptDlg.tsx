@@ -7,7 +7,7 @@ export interface PromptDlgApi {
   open(title: string, message: string, defaultValue?: string): Promise<string | null>;
 }
 
-export const PromptDlg = ({ myRef }: { myRef: React.MutableRefObject<PromptDlgApi | null> }) => {
+export const PromptDlg = ({ myRef, maxLength }: { myRef: React.MutableRefObject<PromptDlgApi | null>, maxLength?: number }) => {
   let [title, setTitle] = useState("Prompt");
   let [message, setMessage] = useState("Enter a value:");
   let [value, setValue] = useState("");
@@ -34,7 +34,7 @@ export const PromptDlg = ({ myRef }: { myRef: React.MutableRefObject<PromptDlgAp
   return <SumbittableDlg<string> title={title} myRef={dlgRef}>
     <form className="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5" onSubmit={onSubmit}>
       <p className="max-w-lg">{message}</p>
-      <input type="text" defaultValue={value} required onChange={e => setValue(e.target.value)} />
+      <input type="text" defaultValue={value} maxLength={maxLength} required onChange={e => setValue(e.target.value)} />
       <DialogButtons show={["ok", "cancel"]} onPress={(btn: string) => dlgRef.current!.submit(btn == "ok" ? value : null)} />
     </form>
   </SumbittableDlg>;

@@ -1,8 +1,7 @@
 import { Accounts } from "meteor/accounts-base";
 import { Meteor } from "meteor/meteor";
-import { RegistrationTokensCollection } from "/imports/db/users/RegistrationTokensCollection";
 import * as ConnectionUtils from "/imports/util/ConnectionUtils";
-import {getPomidorUserAsync, pomidorUsers} from '/imports/db/users/PomidorUsers';
+import { getPomidorUserAsync, pomidorUsers } from '/imports/db/users/PomidorUsers';
 import { mutexPerUser } from "/imports/srv/util/MutexByUser";
 
 
@@ -115,11 +114,6 @@ Meteor.methods({
     }
     this.setUserId(id);
     return id;
-  },
-
-  "users.isRegistrationTokenValid": async function (token: string): Promise<boolean> {
-    const found = await RegistrationTokensCollection.findOneAsync(token);
-    return found;
   },
 
   "users.getConnectionInfo": async function (): Promise<Object> {

@@ -1,9 +1,17 @@
 import { Meteor } from "meteor/meteor";
 import { MAX_TASKS_PER_USER, TaskCollection } from "/imports/db/tasks/TaskCollection";
 import type { Task } from "/imports/data/tasks/Task";
-import { setDefaultProperties } from "/imports/data/Document";
 import { mutexPerUser } from "/imports/srv/util/MutexByUser";
+import { TASKS_CONSTANTS } from "/imports/common/Tasks";
 
+function validateTask(task: Partial<Task>) {
+  if (task.title && task.title.length > TASKS_CONSTANTS.MAX_TITLE_LENGTH) {
+    throw new Meteor.Error("title-too-long", "Title is too long. Maximum length is " + TASKS_CONSTANTS.MAX_TITLE_LENGTH + " characters.");
+  }
+  if (task.description && task.description.length > TASKS_CONSTANTS.MAX_DESCRIPTION_LENGTH) {
+    throw new Meteor.Error("description-too-long", "Description is too long. Maximum length is " + TASKS_CONSTANTS.MAX_DESCRIPTION_LENGTH + " characters.");
+  }
+}
 
 Meteor.methods({
   "tasks.addTask": mutexPerUser(async function (task: Task): Promise<void> {
@@ -19,7 +27,6 @@ Meteor.methods({
 
     task.status = "todo";
     task.createdBy = Meteor.userId()!;
-    setDefaultProperties(task);
     await TaskCollection.insertAsync(task);
   }),
   "tasks.deleteTask": async function (taskId: string): Promise<void> {
@@ -33,10 +40,12 @@ Meteor.methods({
       throw new Meteor.Error("not-authorized");
     }
 
-    //TODO improve this
-    //Ignore changes to assignedTo because they are handles by assignToUser and unassignFromUser
-    if (changes.$set && Object.keys(changes.$set).find(it => it.startsWith("assignedTo"))) {
-      return;
+    if (changes.$set) {
+      let set = changes.$set;
+      if (Object.keys(set).find(it => it == "createdBy")) {
+        throw new Meteor.Error("not-authorized", "You cannot change the createdBy property of a task.");
+      }
+      validateTask(set);
     }
 
     await TaskCollection.updateAsync(taskId, changes);

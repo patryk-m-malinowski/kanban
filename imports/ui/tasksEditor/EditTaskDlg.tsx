@@ -4,6 +4,7 @@ import { DialogButtons } from "/imports/ui/util/dialog/DialogButtons";
 import { useBlockInbound } from "/imports/ui/util/useBlockInbound";
 import { SubmittableDlgApi, SumbittableDlg } from "/imports/ui/util/dialog/SubmittableDlg";
 import { UserField } from "./UserField";
+import { TASKS_CONSTANTS } from "/imports/common/Tasks";
 
 export interface EditTaskDlgApi {
   open(): Promise<Task | null>;
@@ -32,13 +33,14 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
         <div className="com-patrykmalinowski-pomidor-form">
           <label>
             Title:
-            <input type="text" className="field" value={title} onChange={evt => setTitle(evt.target.value)} />
+            <input type="text" className="field" maxLength={TASKS_CONSTANTS.MAX_TITLE_LENGTH} value={title} onChange={evt => setTitle(evt.target.value)} />
           </label>
           <label>
             Extended Description (optional):
             <textarea
               className="field min-h-50"
               value={description}
+              maxLength={TASKS_CONSTANTS.MAX_DESCRIPTION_LENGTH}
               onChange={evt => setDescription(evt.target.value)}
             />
           </label>

@@ -2,6 +2,7 @@ import { Meteor } from "meteor/meteor";
 import { SubmittableDlgApi, SumbittableDlg } from "../util/dialog/SubmittableDlg";
 import React, { useImperativeHandle, useRef, useState } from "react";
 import { DialogButtons } from "../util/dialog/DialogButtons";
+import { USERS_CONSTANTS } from "/imports/common/Users";
 
 export interface NewUserDialogApi {
   open: () => void;
@@ -72,15 +73,15 @@ export const NewUserDialog = (props: Props) => {
     <div className="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5 max-w-96">
       <label>
         Username:
-        <input type="text" autoComplete="username" value={username} onChange={evt => setUsername(evt.target.value)} />
+        <input type="text" autoComplete="username" value={username} maxLength={USERS_CONSTANTS.MAX_USERNAME_LENGTH} onChange={evt => setUsername(evt.target.value)} />
       </label>
       <label>
         Password:
-        <input type="password" autoComplete="current-password" value={password} onChange={evt => setPassword(evt.target.value)} />
+        <input type="password" autoComplete="current-password" value={password} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setPassword(evt.target.value)} />
       </label>
       <label>
         Confirm Password:
-        <input type="password" autoComplete="current-password" value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+        <input type="password" autoComplete="current-password" value={confirmPassword} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setConfirmPassword(evt.target.value)} />
       </label>
       <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>
       <DialogButtons show={["ok", "cancel"]} onPress={onButtonPressed} />
