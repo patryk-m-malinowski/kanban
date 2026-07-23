@@ -2,14 +2,14 @@ import { Meteor } from "meteor/meteor";
 import { TaskCollection } from "/imports/db/tasks/TaskCollection";
 import type { Task } from "/imports/data/tasks/Task";
 import { setDefaultProperties } from "/imports/data/Document";
+import { mutexPerUser } from "/imports/srv/util/MutexByUser";
 
 
 Meteor.methods({
-  "tasks.addTask": async function (task: Task): Promise<void> {
+  "tasks.addTask": mutexPerUser(async function (task: Task): Promise<void> {
     if (!Meteor.userId()) {
       throw new Meteor.Error("not-authorized");
     }
-
 
     let tasksFromUser = await TaskCollection.countDocuments({ createdBy: Meteor.userId()! });
 
@@ -21,7 +21,7 @@ Meteor.methods({
     task.createdBy = Meteor.userId()!;
     setDefaultProperties(task);
     await TaskCollection.insertAsync(task);
-  },
+  }),
   "tasks.deleteTask": async function (taskId: string): Promise<void> {
     if (!Meteor.userId()) {
       throw new Meteor.Error("not-authorized");

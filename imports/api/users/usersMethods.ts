@@ -3,6 +3,7 @@ import { Meteor } from "meteor/meteor";
 import { RegistrationTokensCollection } from "/imports/db/users/RegistrationTokensCollection";
 import * as ConnectionUtils from "/imports/util/ConnectionUtils";
 import * as PomidorUsers from '/imports/db/users/PomidorUsers';
+import { mutexPerUser } from "/imports/srv/util/MutexByUser";
 
 
 async function isAdmin(): Promise<boolean> {
@@ -52,7 +53,7 @@ Meteor.methods({
     await Accounts.setPasswordAsync(id, password, { logout: false });
   },
 
-  "users.registerUser": async function ({ username, password, profile }): Promise<{ userId?: string, error?: string }> {
+  "users.registerUser": mutexPerUser(async function ({ username, password, profile }): Promise<{ userId?: string, error?: string }> {
     //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
     let ipHash = ConnectionUtils.getClientIpHash(this.connection!);//!todo do this for creating users as well
     let registrationsFromIp = await PomidorUsers.users.countDocuments({ "registrationIp": ipHash });
@@ -75,9 +76,10 @@ Meteor.methods({
     }
     await PomidorUsers.users.updateAsync(userId, { $set: { "registrationIp": ipHash } });
     return { userId };
-  },
+  }),
 
-  "users.createUser": async function ({ username, password, profile }): Promise<{ error?: string, result?: string }> {
+  "users.createUser": mutexPerUser(async function ({ username, password, profile }): Promise<{ error?: string, result?: string }> {
+    //!TODO make secure
     try {
       let id = await Accounts.createUserAsync({ username, password, profile });
       await PomidorUsers.users.updateAsync(id, { $set: { playgroundUser: true } });
@@ -88,7 +90,7 @@ Meteor.methods({
       }
       throw e;
     }
-  },
+  }),
 
   "users.removeUser": async function (id: string): Promise<void> {
     let user = await PomidorUsers.users.findOneAsync(id);
