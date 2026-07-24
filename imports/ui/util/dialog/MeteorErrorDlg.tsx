@@ -1,6 +1,8 @@
 import React, { useImperativeHandle, useRef, useState } from "react";
 import Window, { WindowApi } from "/imports/ui/util/dialog/Window";
 import { DialogButtons } from "./DialogButtons";
+import { Meteor } from "meteor/meteor";
+import { Cancel, Error } from "@mui/icons-material";
 
 interface Props {
   detail?: string;
@@ -25,11 +27,15 @@ export const MeteorErrorDlg = (props: Props) => {
 
   return <Window title="Runtime Error" myRef={dialog}>
     <div className="flex flex-col gap-1.5">
-      <p>
-        An error has occused in the application (unhandled exception). Please
-        report it to the developers, quoting the information below:
-      </p>
-      <textarea className="min-h-[400px]" readOnly>{detail}</textarea>
+      <div className="flex gap-2">
+        <Cancel />
+        <p>
+          We're sorry, but an unrecoverable error has occurred in the application, causing it to crash.
+          If the problem persists, please report it to the developer (<a className="select-text" href={`mailto:${Meteor.settings.public.developer.email}`}>{Meteor.settings.public.developer.email}</a>),
+          quoting the information below:
+        </p>
+      </div>
+      <textarea className="min-h-100" readOnly>{detail}</textarea>
       <DialogButtons onPress={(btn: string) => document.location.href = document.location.href} show={["ok"]} />
     </div>
   </Window>;
