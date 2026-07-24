@@ -62,7 +62,7 @@ function monkeyPatchCallAsync(tracker: CallTracker) {
   function newImpl(this: any): typeof Meteor.callAsync {
     tracker.beginRequest();
     let promise = impl.apply(this, arguments as any);
-    promise.then(() => tracker.endRequest());
+    promise.finally(() => tracker.endRequest());
     return promise as any;
   }
   Meteor.callAsync = newImpl as any;
