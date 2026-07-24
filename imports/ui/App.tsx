@@ -7,7 +7,7 @@ import LoginForm from "./LoginForm";
 import MainUi from "./MainUi";
 import PrivacyPolicy from './PrivacyPolicy';
 import RegistrationForm from "./registration/RegistrationForm";
-import { ThemeContextProvider } from './ThemeContext';
+import { ThemeApiProvider } from './ThemeApiProvider';
 import { CommonDialogs } from './util/dialog/CommonDialogs';
 import { HeaderApiProvider } from './header/HeaderApiProvider';
 import { OfflineDetector } from './OfflineDetector';
@@ -32,7 +32,7 @@ export const App = () => {
   return (
     <MethodCallsMonitor offlineTimeout={3000}>
       <OfflineDetector>
-        <ThemeContextProvider>
+        <ThemeApiProvider>
           <HeaderApiProvider>
             <CommonDialogs>
               <div className="com-patrykmalinowski-avocado-web-app flex flex-col h-screen w-screen">
@@ -50,7 +50,7 @@ export const App = () => {
               </div>
             </CommonDialogs>
           </HeaderApiProvider>
-        </ThemeContextProvider >
+        </ThemeApiProvider >
       </OfflineDetector>
     </MethodCallsMonitor>
   );

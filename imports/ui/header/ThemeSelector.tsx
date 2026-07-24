@@ -1,13 +1,13 @@
-import React, { useContext } from 'react';
+import React from "react";
 import { ClickAwayListener, Popper } from "@mui/material";
 import { useRef, useState } from "react";
+import { THEMES, useTheme, type ThemeId } from '../ThemeApiProvider';
 import { SelectableMenu } from '/imports/ui/util/SelectableMenu';
-import { ThemeContext, THEMES, type ThemeId } from '/imports/ui/ThemeContext';
 
 export function ThemeSelector() {
   let buttonRef = useRef(null);
   let [open, setOpen] = useState(false);
-  let { userChoice, setUserChoice, activeTheme } = useContext(ThemeContext);
+  let { userChoice, setUserChoice, activeTheme } = useTheme();
 
   function onChangeSelection(id: string) {
     setOpen(false);
