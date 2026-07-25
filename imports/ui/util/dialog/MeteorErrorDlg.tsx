@@ -1,8 +1,8 @@
 import React, { useImperativeHandle, useRef, useState } from "react";
 import Window, { WindowApi } from "/imports/ui/util/dialog/Window";
 import { DialogButtons } from "./DialogButtons";
-import { Meteor } from "meteor/meteor";
-import { Cancel, Error } from "@mui/icons-material";
+import { Cancel } from "@mui/icons-material";
+import { pomidorSettings } from "/imports/common/PomidorSettings";
 
 interface Props {
   detail?: string;
@@ -31,7 +31,7 @@ export const MeteorErrorDlg = (props: Props) => {
         <Cancel />
         <p>
           We're sorry, but an unrecoverable error has occurred in the application, causing it to crash.
-          If the problem persists, please report it to the developer (<a className="select-text" href={`mailto:${Meteor.settings.public.developer.email}`}>{Meteor.settings.public.developer.email}</a>),
+          If the problem persists, please report it to the developer (<a className="select-text" href={`mailto:${pomidorSettings.public.developer.email}`}>{pomidorSettings.public.developer.email}</a>),
           quoting the information below:
         </p>
       </div>

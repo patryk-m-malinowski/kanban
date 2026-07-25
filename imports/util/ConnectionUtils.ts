@@ -1,8 +1,9 @@
 import { Meteor } from "meteor/meteor";
+import { pomidorSettings } from "/imports/common/PomidorSettings";
 var crypto = require("crypto");
 
 export function getClientIpHash(connection: Meteor.Connection): string {
-  let settings: any = Meteor.settings.proxy;
+  let settings: any = pomidorSettings.proxy;
   let knownProxyCount = settings.knownProxyCount || 0;
   let headers = connection.httpHeaders["x-forwarded-for"]?.split(",");
   let clientIp = headers && headers[headers.length - 1 - knownProxyCount]?.trim();
