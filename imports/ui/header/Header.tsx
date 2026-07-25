@@ -30,10 +30,14 @@ export function Header({ username }: { username: string }) {
           <h1 className="com-patrykmalinowski-pomidor-header-left__title-text margin-0">Pomidor</h1>
         </div>
         {isApp && username && <p className="com-patrykmalinowski-pomidor-header-left__welcome-text text-nowrap hidden lg:block">Welcome, {username}</p>}
-        <div className="border-l border-l-white h-8">
-          {/* Separator*/}
-        </div>
-        <SaveIndicator />
+        {
+          isApp && <>
+            <div className="border-l border-l-white h-8">
+              {/* Separator*/}
+            </div>
+            <SaveIndicator />
+          </>
+        }
       </div>
       <div className="com-patrykmalinowski-pomidor-header__right flex gap-1">
         <div id="pomidor-portal-header-right" className="h-full" ref={node => dispatch({ headerRightElem: node as any })} >
