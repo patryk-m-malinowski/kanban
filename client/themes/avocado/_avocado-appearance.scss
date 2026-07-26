@@ -3,7 +3,8 @@ body {
   color: var(--avocado-color-text)
 }
 
-input:read-only {
+input:read-only,
+input[type="checkbox"]:disabled {
   cursor: not-allowed;
 }
 
