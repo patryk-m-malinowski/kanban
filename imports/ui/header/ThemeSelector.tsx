@@ -16,8 +16,10 @@ export function ThemeSelector() {
 
   let currentTheme = THEMES[activeTheme];
 
-  return <div className='flex items-center justify-center' ref={buttonRef} onClick={() => setOpen(true)}>
-    <currentTheme.icon />
+  return <div className='flex items-center justify-center' ref={buttonRef}>
+    <div onClick={() => setOpen(true)}>
+      <currentTheme.icon />
+    </div>
     <Popper open={open} anchorEl={buttonRef.current} >
       <ClickAwayListener onClickAway={() => setOpen(false)}>
         <div>

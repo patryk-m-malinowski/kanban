@@ -42,11 +42,9 @@ export function Header({ username }: { username: string }) {
       <div className="com-patrykmalinowski-pomidor-header__right flex gap-1">
         <div id="pomidor-portal-header-right" className="h-full" ref={node => dispatch({ headerRightElem: node as any })} >
         </div>
-        <Tippy content="Select theme">
-          <div className="com-patrykmalinowski-pomidor-header-theme-selector flex justify-stretch items-stretch">
-            <ThemeSelector />
-          </div>
-        </Tippy>
+        <div className="com-patrykmalinowski-pomidor-header-theme-selector flex justify-stretch items-stretch">
+          <ThemeSelector />
+        </div>
       </div>
     </div>
     <div ref={node => dispatch({ menuElem: node as any })} id="pomidor-portal-header-menu" ></div>

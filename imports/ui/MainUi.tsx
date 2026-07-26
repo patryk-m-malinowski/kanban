@@ -19,7 +19,7 @@ const PAGES: Record<string, Page> = {
   },
   users: {
     icon: ShieldTwoTone,
-    title: "Admin",
+    title: "Users",
     component: UsersEditor,
   },
   myProfile: {
