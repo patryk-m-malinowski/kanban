@@ -9,8 +9,7 @@ export interface PomidorSettings {
     }
   },
   proxy: {
-    knownProxyCount: number;
-    useClientIp: boolean;
+    useRealIp: boolean;
   }
 }
 

@@ -4,12 +4,7 @@ var crypto = require("crypto");
 
 export function getClientIpHash(connection: Meteor.Connection): string {
   let settings: any = pomidorSettings.proxy;
-  let knownProxyCount = settings.knownProxyCount || 0;
-  let headers = connection.httpHeaders["x-forwarded-for"]?.split(",");
-  let clientIp = headers && headers[headers.length - 1 - knownProxyCount]?.trim();
-  if (!clientIp && settings.useClientIp) {
-    clientIp = connection.clientAddress;
-  }
+  let clientIp = settings.useRealIp ? connection.httpHeaders["x-real-ip"] : connection.httpHeaders["x-forwarded-for"]?.split(",")[0]?.trim();
 
   if (!clientIp) {
     throw new Meteor.Error("client-ip-not-found", `Could not determine client IP address. Headers: ${JSON.stringify(connection.httpHeaders)}, 
