@@ -21,7 +21,7 @@ export const App = () => {
   let username = user?.username ?? "Spectator";
 
   let errorHandler = useCallback(function errorHandler(evt: PromiseRejectionEvent) {
-    errorDlgRef.current!.open(evt.reason?.stack ?? "Unknown error");
+    errorDlgRef.current!.open(evt.reason ?? "Unknown error");
   }, []);
 
   useEffect(() => {
