@@ -7,9 +7,6 @@ export interface PomidorSettings {
       email: string;
       homepage: string;
     }
-  },
-  proxy: {
-    useRealIp: boolean;
   }
 }
 
