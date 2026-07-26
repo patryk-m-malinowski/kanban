@@ -1,6 +1,7 @@
 import { Meteor } from "meteor/meteor";
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
+import { CentralBox } from "./util/CentralBox";
 
 export function LoginForm() {
   let [username, setUsername] = useState("");
@@ -62,22 +63,21 @@ export function LoginForm() {
   };
 
   return (
-    <div className="com-patrykmalinowski-pomidor-login-form">
-      <div className="com-patrykmalinowski-pomidor-login-form__box">
-        <h2 className="text-center font-bold">Log In</h2>
-        <div>
-          <label className="flex gap-1 items-center">
-            <input type="radio" name="login-method" checked={loginMethod === "spectator"} onChange={() => setLoginMethod("spectator")} />
-            Log in as spectator
-          </label>
-          <label className="flex gap-1 items-center">
-            <input type="radio" name="login-method" checked={loginMethod === "user"} onChange={() => setLoginMethod("user")} />
-            Log in with account
-          </label>
-        </div>
-        {loginMethod === "user" ? renderUserLogin() : renderSpectatorLogin()}
+    <CentralBox>
+      <h2 className="text-center font-bold">Log In</h2>
+      <div>
+        <label className="flex gap-1 items-center">
+          <input type="radio" name="login-method" checked={loginMethod === "spectator"} onChange={() => setLoginMethod("spectator")} />
+          Log in as spectator
+        </label>
+        <label className="flex gap-1 items-center">
+          <input type="radio" name="login-method" checked={loginMethod === "user"} onChange={() => setLoginMethod("user")} />
+          Log in with account
+        </label>
       </div>
-    </div>);
+      {loginMethod === "user" ? renderUserLogin() : renderSpectatorLogin()}
+    </CentralBox>
+  );
 }
 
 export default LoginForm;
