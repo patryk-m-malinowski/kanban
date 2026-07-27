@@ -1,4 +1,4 @@
-import { SubmittableDlgApi, SumbittableDlg } from "./SubmittableDlg";
+import { SubmittableDlgApi, SubmittableDlg } from "./SubmittableDlg";
 import { DialogButtons } from "./DialogButtons";
 import { useImperativeHandle, useRef, useState } from "react";
 import React from "react";
@@ -31,11 +31,11 @@ export const PromptDlg = ({ myRef, maxLength }: { myRef: React.MutableRefObject<
     dlgRef.current!.submit(value);
   };
 
-  return <SumbittableDlg<string> title={title} myRef={dlgRef}>
+  return <SubmittableDlg<string> title={title} myRef={dlgRef}>
     <form className="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5" onSubmit={onSubmit}>
       <p className="max-w-lg">{message}</p>
       <input type="text" defaultValue={value} maxLength={maxLength} required onChange={e => setValue(e.target.value)} />
       <DialogButtons show={["ok", "cancel"]} onPress={(btn: string) => dlgRef.current!.submit(btn == "ok" ? value : null)} />
     </form>
-  </SumbittableDlg>;
+  </SubmittableDlg>;
 }

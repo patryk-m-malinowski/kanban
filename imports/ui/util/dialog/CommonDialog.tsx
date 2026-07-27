@@ -1,6 +1,6 @@
 import React, { useImperativeHandle, useRef, useState } from "react";
 import { ButtonKind, DialogButtons } from "./DialogButtons";
-import { SubmittableDlgApi, SumbittableDlg } from "./SubmittableDlg";
+import { SubmittableDlgApi, SubmittableDlg } from "./SubmittableDlg";
 
 export interface CommonDlgApi {
   /**
@@ -45,7 +45,7 @@ export function CommonDlg({ myRef, buttons, Icon }: CommonDlgProps) {
     }
   });
 
-  return <SumbittableDlg<ButtonKind> title={title} myRef={dlgRef}>
+  return <SubmittableDlg<ButtonKind> title={title} myRef={dlgRef}>
     <div className="flex flex-col gap-1.5">
       <div className="flex gap-2.5">
         <Icon className="text-2xl border-2 rounded-full" />
@@ -53,5 +53,5 @@ export function CommonDlg({ myRef, buttons, Icon }: CommonDlgProps) {
       </div>
       <DialogButtons onPress={(btn: string) => dlgRef.current!.submit(btn)} show={buttons} />
     </div>
-  </SumbittableDlg>;
+  </SubmittableDlg>;
 }

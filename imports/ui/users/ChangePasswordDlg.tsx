@@ -1,5 +1,5 @@
 import React, { useImperativeHandle, useRef, useState } from "react";
-import { SubmittableDlgApi, SumbittableDlg } from "../util/dialog/SubmittableDlg";
+import { SubmittableDlgApi, SubmittableDlg } from "../util/dialog/SubmittableDlg";
 import { DialogButtons } from "../util/dialog/DialogButtons";
 
 interface ReturnData {
@@ -49,7 +49,7 @@ export const ChangePasswordDlg = (props: Props) => {
     });
   }
 
-  return <SumbittableDlg title="Change Password" myRef={dialog}>
+  return <SubmittableDlg title="Change Password" myRef={dialog}>
     <form className="com-patrykmalinowski-pomidor-form" onSubmit={onSubmit}>
       <input hidden readOnly autoComplete="username" name="username" value={props.username} />
       {!isAdmin ?
@@ -70,7 +70,7 @@ export const ChangePasswordDlg = (props: Props) => {
       {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
       <DialogButtons show={["ok", "cancel"]} onPress={btn => btn == "cancel" && dialog.current!.submit(null)} />
     </form>
-  </SumbittableDlg>
+  </SubmittableDlg>
 };
 
 export default ChangePasswordDlg;

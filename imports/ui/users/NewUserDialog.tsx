@@ -1,5 +1,5 @@
 import { Meteor } from "meteor/meteor";
-import { SubmittableDlgApi, SumbittableDlg } from "../util/dialog/SubmittableDlg";
+import { SubmittableDlgApi, SubmittableDlg } from "../util/dialog/SubmittableDlg";
 import React, { useImperativeHandle, useRef, useState } from "react";
 import { DialogButtons } from "../util/dialog/DialogButtons";
 import { USERS_CONSTANTS } from "../../common/UsersConstants";
@@ -67,7 +67,7 @@ export const NewUserDialog = (props: Props) => {
     }
   }
 
-  return <SumbittableDlg title="New User" myRef={dialog}>
+  return <SubmittableDlg title="New User" myRef={dialog}>
     <div className="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5 max-w-96">
       <label>
         Username:
@@ -84,7 +84,7 @@ export const NewUserDialog = (props: Props) => {
       <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>
       <DialogButtons show={["ok", "cancel"]} onPress={onButtonPressed} />
     </div>
-  </SumbittableDlg>;
+  </SubmittableDlg>;
 }
 
 export default NewUserDialog;

@@ -2,7 +2,7 @@ import React, { useImperativeHandle, useRef, useState } from "react";
 import type { Task } from "/imports/data/tasks/Task";
 import { DialogButtons } from "/imports/ui/util/dialog/DialogButtons";
 import { useBlockInbound } from "/imports/ui/util/useBlockInbound";
-import { SubmittableDlgApi, SumbittableDlg } from "/imports/ui/util/dialog/SubmittableDlg";
+import { SubmittableDlgApi, SubmittableDlg } from "/imports/ui/util/dialog/SubmittableDlg";
 import { UserField } from "./UserField";
 import { TASKS_CONSTANTS } from "../../common/TasksConstants";
 
@@ -28,7 +28,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
   let [description, setDescription] = useBlockInbound(task?.description || "", (value: string) => onChange?.(({ description: value })));
 
   return (
-    <SumbittableDlg<Task> title={mode == "new" ? "New Task" : "Edit Task"} myRef={dlgRef}>
+    <SubmittableDlg<Task> title={mode == "new" ? "New Task" : "Edit Task"} myRef={dlgRef}>
       <div className="flex flex-col gap-2.5">
         <div className="com-patrykmalinowski-pomidor-form">
           <label>
@@ -62,6 +62,6 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
           dlgRef.current!.submit(task);
         }} />
       </div>
-    </SumbittableDlg>
+    </SubmittableDlg>
   )
 }
