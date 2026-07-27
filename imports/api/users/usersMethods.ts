@@ -41,7 +41,7 @@ Meteor.methods({
       await Accounts.setUsername(id, username);
     } catch (e: any) {
       if (e.error === 403) {
-        return { error: "This username is already taken. Please choose a different username." };
+        return { error: "username-taken" };
       }
       throw e;
     }
@@ -64,7 +64,7 @@ Meteor.methods({
       if (maxAccountsPerIp) {
         let registrationsFromIp = await pomidorUsers.countDocuments({ "registrationIp": ipHash });
         if (registrationsFromIp >= maxAccountsPerIp) {
-          return { error: `You have reached the limit of ${maxAccountsPerIp} registrations from your IP address. Please delete some of your accounts in order to be able to create more.` };
+          return { error: `account-limit-reached` };
         }
       }
 
@@ -77,7 +77,7 @@ Meteor.methods({
         }
       } catch (e: any) {
         if (e.error === 403) {
-          return { error: "An account with that username already exists. Please choose a different username." };
+          return { error: "username-taken" };
         }
         throw e;
       }

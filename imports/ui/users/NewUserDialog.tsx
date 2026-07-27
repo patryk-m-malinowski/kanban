@@ -3,6 +3,7 @@ import { SubmittableDlgApi, SubmittableDlg } from "../util/dialog/SubmittableDlg
 import React, { useImperativeHandle, useRef, useState } from "react";
 import { DialogButtons } from "../util/dialog/DialogButtons";
 import { USERS_CONSTANTS } from "../../common/UsersConstants";
+import { StackLayout, StackPage } from "../util/StackLayout";
 
 export interface NewUserDialogApi {
   open: () => void;
@@ -22,9 +23,10 @@ export const NewUserDialog = (props: Props) => {
   let [confirmPassword, setConfirmPassword] = useState("");
   let [errorMessage, setErrorMessage] = useState("");
 
-  const onSubmit = async () => {
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     if (password !== confirmPassword) {
-      setErrorMessage("Passwords do not match.");
+      setErrorMessage("passwords-do-not-match");
       return;
     }
 
@@ -65,7 +67,14 @@ export const NewUserDialog = (props: Props) => {
         Confirm Password:
         <input type="password" autoComplete="current-password" required value={confirmPassword} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setConfirmPassword(evt.target.value)} />
       </label>
-      <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>
+      <StackLayout selection={errorMessage}>
+        <StackPage id="passwords-do-not-match">
+          <p className="com-patrykmalinowski-avocado-error-message">Passwords do not match.</p>
+        </StackPage>
+        <StackPage id="username-taken">
+          <p className="com-patrykmalinowski-avocado-error-message">The username is already taken. Please choose a different one.</p>
+        </StackPage>
+      </StackLayout>
       <DialogButtons show={["ok", "cancel"]} onCancel={() => dialog.current!.submit()} />
     </form>
   </SubmittableDlg>;

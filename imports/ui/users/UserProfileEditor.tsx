@@ -53,8 +53,8 @@ export const UserProfileEditor = ({ value }: { value: PomidorUser }) => {
 
     let { error } = await Meteor.callAsync("users.setUsername", value._id, newUsername) as { ok?: boolean, error?: string };
 
-    if (error) {
-      dialogsApi.showError("Failed to change username", error);
+    if (error == "username-taken") {
+      dialogsApi.showError("Failed to change username", "This username is already taken. Please choose a different username.");
     } else {
       dialogsApi.showInfo("Username Changed", "Your username has been changed successfully.");
     }

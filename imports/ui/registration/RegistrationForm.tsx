@@ -3,6 +3,8 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router";
 import { USERS_CONSTANTS } from "../../common/UsersConstants";
 import { CentralBox } from "../util/CentralBox";
+import { StackLayout, StackPage } from "../util/StackLayout";
+import { pomidorSettings } from "/imports/common/PomidorSettings";
 
 export const RegistrationForm = () => {
   let [username, setUsername] = useState("");
@@ -17,7 +19,7 @@ export const RegistrationForm = () => {
     setErrorMessage("");
 
     if (password !== confirmPassword) {
-      setErrorMessage("Passwords do not match.");
+      setErrorMessage("passwords-do-not-match");
       return;
     }
 
@@ -55,8 +57,17 @@ export const RegistrationForm = () => {
         <div className="flex items-start gap-1.5">
           <input type="checkbox" required /> <p>I have read and agree to the above conditions, and acknowledge the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
         </div>
-
-        {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
+        <StackLayout selection={errorMessage}>
+          <StackPage id="username-taken">
+            <p className="com-patrykmalinowski-avocado-error-message">The username is already taken. Please choose a different one.</p>
+          </StackPage>
+          <StackPage id="passwords-do-not-match">
+            <p className="com-patrykmalinowski-avocado-error-message">Passwords do not match.</p>
+          </StackPage>
+          <StackPage id="account-limit-reached">
+            <p className="com-patrykmalinowski-avocado-error-message">You have reached the limit of {pomidorSettings.public.users.maxAccountsPerIp} user accounts from your IP address. Please delete some of your accounts in order to be able to create more.</p>
+          </StackPage>
+        </StackLayout>
         <button type="submit" className="justify-center">Register!</button>
         <button className="com-patrykmalinowski-avocado-button-extra justify-center" type="button" onClick={() => navigate("/")}>Login as existing user</button>
       </form>
