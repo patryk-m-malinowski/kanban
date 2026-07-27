@@ -6,6 +6,7 @@ import { TaskCollection } from "/imports/db/tasks/TaskCollection";
 import { TasksColumn } from "/imports/ui/tasksEditor/TasksColumn";
 import { TaskBox, type EditInfo } from "/imports/ui/tasksEditor/TaskBox";
 import { EditTaskDlg, EditTaskDlgApi } from "/imports/ui/tasksEditor/EditTaskDlg";
+import SearchField from "/imports/ui/util/SearchField";
 
 import * as Dates from "/imports/util/Dates";
 import { Task } from "/imports/data/tasks/Task";
@@ -18,6 +19,8 @@ export const EditTaskDlgContext = createContext<any>(null);
 export function TasksEditor() {
   let newTaskDlg: React.MutableRefObject<EditTaskDlgApi | null> = useRef(null);
   let [newTask, setNewTask] = useState({ title: "", description: "" } as Task);
+  let [searchDraft, setSearchDraft] = useState("");
+  let [searchQuery, setSearchQuery] = useState("");
   let isLoading = useSubscribe("tasks.Task");
 
 
@@ -28,11 +31,18 @@ export function TasksEditor() {
     ],
   }).fetch());
 
+  let normalizedSearch = searchQuery.trim().toLowerCase();
+  let filteredTasks = normalizedSearch
+    ? shownTasks.filter((task) => {
+      return task.title.toLowerCase().includes(normalizedSearch) || task.description.toLowerCase().includes(normalizedSearch);
+    })
+    : shownTasks;
+
   let dialogsApi = useContext(CommonDialogsContext);
 
-  let tasksTodo = shownTasks?.filter(task => task.status === "todo");
-  let tasksInProgress = shownTasks?.filter((it) => it.status == "inProgress");
-  let tasksDone = shownTasks?.filter((it) => it.status == "done");
+  let tasksTodo = filteredTasks?.filter(task => task.status === "todo");
+  let tasksInProgress = filteredTasks?.filter((it) => it.status == "inProgress");
+  let tasksDone = filteredTasks?.filter((it) => it.status == "done");
 
   let editTaskDlg: React.MutableRefObject<EditTaskDlgApi | null> = useRef(null);
   let [taskBeingEdited, setTaskBeingEdited] = useState<Task | null>(null);
@@ -58,7 +68,19 @@ export function TasksEditor() {
   return (
     <div className="p-1.5">
       <div className="flex flex-col gap-1.5 h-full">
-        <div className="com-patrykmalinowski-avocado-toolbar flex-none">
+        <div className="com-patrykmalinowski-avocado-toolbar flex! items-center gap-2!">
+          <div className="w-full max-w-sm flex-none">
+            <SearchField
+              placeholder="Search tasks"
+              value={searchDraft}
+              onChange={(event) => setSearchDraft(event.target.value)}
+              onSearch={(value) => setSearchQuery(value)}
+              onClear={() => {
+                setSearchDraft("");
+                setSearchQuery("");
+              }}
+            />
+          </div>
           <button
             onClick={async () => {
               setNewTask({ title: "", description: "" } as Task);

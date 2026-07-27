@@ -148,6 +148,19 @@ a {
   &-error-message {
     color: var(--avocado-color-error-message);
   }
+
+  &-searchfield {
+    &__field {
+      @apply m-0 h-8.75 border-0 bg-transparent px-2 pr-14 outline-none focus:outline-none;
+      color: var(--avocado-color-text) !important;
+    }
+
+    &__btn-search,
+    &__btn-clear {
+      @apply p-0 m-0 text-(--avocado-color-text);
+      color: var(--avocado-color-text) !important;
+    }
+  }
 }
 
 //THIRD-PARTY
