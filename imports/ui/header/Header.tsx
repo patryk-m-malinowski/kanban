@@ -1,6 +1,5 @@
 import React, { useContext } from 'react';
 import { SaveIndicator } from './SaveIndicator';
-import Tippy from "@tippyjs/react";
 import { useHeaderApiDispatch } from './HeaderApiProvider';
 import { ThemeSelector } from "./ThemeSelector";
 import { useMatch, useNavigate } from 'react-router';

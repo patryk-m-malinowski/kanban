@@ -8,7 +8,7 @@ interface Props {
 }
 
 export function HeaderMenu(props: Props) {
-  return <div className="relative">
+  return <div className="relative z-10">
     <div className="com-patrykmalinowski-pomidor-headermenu absolute w-screen">
       {
         Object.entries(props.pages).map(([id, page]) => {

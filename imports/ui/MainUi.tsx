@@ -49,7 +49,7 @@ export const MainUi = () => {
       <div className="hidden lg:block h-full">
         <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={onChangeSelectedPage} />
       </div>
-      <div className="flex lg:hidden items-center justify-center h-full" onClick={() => setShowingMenu(!showingMenu)}>
+      <div className="flex lg:hidden items-center justify-center h-full" onClick={() => !showingMenu && setShowingMenu(true)}>
         <Menu />
       </div>
     </>;
