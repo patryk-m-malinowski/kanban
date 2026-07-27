@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { USERS_CONSTANTS } from "../../common/UsersConstants";
 import { CentralBox } from "../util/CentralBox";
 import { StackLayout, StackPage } from "../util/StackLayout";
+import PasswordEditor from "../util/PasswordEditor";
 import { pomidorSettings } from "/imports/common/PomidorSettings";
 
 export const RegistrationForm = () => {
@@ -43,11 +44,11 @@ export const RegistrationForm = () => {
         </label>
         <label>
           Password:
-          <input type="password" autoComplete="current-password" maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} required value={password} onChange={evt => setPassword(evt.target.value)} />
+          <PasswordEditor autoComplete="current-password" maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} required value={password} onChange={evt => setPassword(evt.target.value)} />
         </label>
         <label>
           Confirm Password:
-          <input type="password" autoComplete="current-password" maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+          <PasswordEditor autoComplete="current-password" maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
         </label>
         <p> By registering, please be aware that:</p>
         <ul>

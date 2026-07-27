@@ -4,6 +4,7 @@ import React, { useImperativeHandle, useRef, useState } from "react";
 import { DialogButtons } from "../util/dialog/DialogButtons";
 import { USERS_CONSTANTS } from "../../common/UsersConstants";
 import { StackLayout, StackPage } from "../util/StackLayout";
+import PasswordEditor from "../util/PasswordEditor";
 
 export interface NewUserDialogApi {
   open: () => void;
@@ -61,11 +62,11 @@ export const NewUserDialog = (props: Props) => {
       </label>
       <label>
         Password:
-        <input type="password" autoComplete="current-password" required value={password} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setPassword(evt.target.value)} />
+        <PasswordEditor autoComplete="current-password" required value={password} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setPassword(evt.target.value)} />
       </label>
       <label>
         Confirm Password:
-        <input type="password" autoComplete="current-password" required value={confirmPassword} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setConfirmPassword(evt.target.value)} />
+        <PasswordEditor autoComplete="current-password" required value={confirmPassword} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setConfirmPassword(evt.target.value)} />
       </label>
       <StackLayout selection={errorMessage}>
         <StackPage id="passwords-do-not-match">

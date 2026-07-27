@@ -2,6 +2,7 @@ import React, { useImperativeHandle, useRef, useState } from "react";
 import { SubmittableDlgApi, SubmittableDlg } from "../util/dialog/SubmittableDlg";
 import { DialogButtons } from "../util/dialog/DialogButtons";
 import { StackLayout, StackPage } from "../util/StackLayout";
+import PasswordEditor from "../util/PasswordEditor";
 
 interface ReturnData {
   currentPassword: string;
@@ -56,17 +57,17 @@ export const ChangePasswordDlg = (props: Props) => {
       {!isAdmin ?
         <label >
           Current Password:
-          <input name="currentPassword" autoComplete="current-password" required type="password" value={currentPassword} onChange={evt => setCurrentPassword(evt.target.value)} />
+          <PasswordEditor name="currentPassword" autoComplete="current-password" required value={currentPassword} onChange={evt => setCurrentPassword(evt.target.value)} />
         </label>
         : null
       }
       <label>
         New Password:
-        <input name="newPassword" type="password" autoComplete="new-password" required value={password} onChange={evt => setPassword(evt.target.value)} />
+        <PasswordEditor name="newPassword" autoComplete="new-password" required value={password} onChange={evt => setPassword(evt.target.value)} />
       </label>
       <label>
         Confirm Password:
-        <input name="confirmPassword" type="password" autoComplete="new-password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
+        <PasswordEditor name="confirmPassword" autoComplete="new-password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
       </label>
       <StackLayout selection={errorMessage}>
         <StackPage id="passwords-do-not-match">

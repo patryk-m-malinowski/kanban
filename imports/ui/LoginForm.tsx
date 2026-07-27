@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router";
 import { StackLayout, StackPage } from "./util/StackLayout";
 import { CentralBox } from "./util/CentralBox";
+import PasswordEditor from "./util/PasswordEditor";
 
 export function LoginForm() {
   let [username, setUsername] = useState("");
@@ -43,7 +44,7 @@ export function LoginForm() {
       </label>
       <label>
         Password:
-        <input type="password" name="password" autoComplete="current-password" value={password} required onChange={evt => setPassword(evt.target.value)} />
+        <PasswordEditor name="password" autoComplete="current-password" value={password} required onChange={evt => setPassword(evt.target.value)} />
       </label>
       <StackLayout selection={errorMessage}>
         <StackPage id="invalid-username-password">
