@@ -68,7 +68,7 @@ export const ChangePasswordDlg = (props: Props) => {
         <input name="confirmPassword" type="password" autoComplete="new-password" required value={confirmPassword} onChange={evt => setConfirmPassword(evt.target.value)} />
       </label>
       {errorMessage && <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>}
-      <DialogButtons show={["ok", "cancel"]} onPress={btn => btn == "cancel" && dialog.current!.submit(null)} />
+      <DialogButtons show={["ok", "cancel"]} onCancel={() => dialog.current!.submit(null)} />
     </form>
   </SubmittableDlg>
 };

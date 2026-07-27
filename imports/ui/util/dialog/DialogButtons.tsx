@@ -19,7 +19,13 @@ const BUTTON_IDS: ButtonKind[] = Object.keys(BUTTON_INFOS) as ButtonKind[];
 
 export type ButtonKind = keyof typeof BUTTON_INFOS;
 
-export function DialogButtons({ show, onPress }: { show?: ButtonKind[] | string, onPress: (btn: ButtonKind) => void }) {
+interface DialogButtonsProps {
+  show?: ButtonKind[] | string;
+  onPress?: (btn: ButtonKind) => void;
+  onCancel?: () => void;
+}
+
+export function DialogButtons({ show, onPress, onCancel }: DialogButtonsProps) {
   if (!show) {
     show = ["ok", "cancel"];
   }
@@ -35,7 +41,12 @@ export function DialogButtons({ show, onPress }: { show?: ButtonKind[] | string,
           return (<button
             type={buttonInfo.submit ? "submit" : "button"}
             key={btn}
-            onClick={() => onPress(btn)}
+            onClick={() => {
+              onPress?.(btn);
+              if (btn === "cancel") {
+                onCancel?.();
+              }
+            }}
           > <buttonInfo.icon /> {buttonInfo.label} </button>)
         })
       }

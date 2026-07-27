@@ -35,7 +35,7 @@ export const PromptDlg = ({ myRef, maxLength }: { myRef: React.MutableRefObject<
     <form className="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5" onSubmit={onSubmit}>
       <p className="max-w-lg">{message}</p>
       <input type="text" defaultValue={value} maxLength={maxLength} required onChange={e => setValue(e.target.value)} />
-      <DialogButtons show={["ok", "cancel"]} onPress={(btn: string) => dlgRef.current!.submit(btn == "ok" ? value : null)} />
+      <DialogButtons show={["ok", "cancel"]} onCancel={() => dlgRef.current!.submit(null)} />
     </form>
   </SubmittableDlg>;
 }

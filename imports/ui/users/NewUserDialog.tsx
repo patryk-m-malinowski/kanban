@@ -23,14 +23,6 @@ export const NewUserDialog = (props: Props) => {
   let [errorMessage, setErrorMessage] = useState("");
 
   const onSubmit = async () => {
-    if (!username) {
-      setErrorMessage("Username is required.");
-      return;
-    }
-    if (!password) {
-      setErrorMessage("Password is required.");
-      return;
-    }
     if (password !== confirmPassword) {
       setErrorMessage("Passwords do not match.");
       return;
@@ -59,31 +51,23 @@ export const NewUserDialog = (props: Props) => {
     }
   }));
 
-  const onButtonPressed = (btn: string) => {
-    if (btn === "ok") {
-      onSubmit();
-    } else {
-      dialog.current!.submit();
-    }
-  }
-
   return <SubmittableDlg title="New User" myRef={dialog}>
-    <div className="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5 max-w-96">
+    <form className="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5 max-w-96" onSubmit={onSubmit}>
       <label>
         Username:
-        <input type="text" autoComplete="username" value={username} maxLength={USERS_CONSTANTS.MAX_USERNAME_LENGTH} onChange={evt => setUsername(evt.target.value)} />
+        <input type="text" autoComplete="username" required value={username} maxLength={USERS_CONSTANTS.MAX_USERNAME_LENGTH} onChange={evt => setUsername(evt.target.value)} />
       </label>
       <label>
         Password:
-        <input type="password" autoComplete="current-password" value={password} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setPassword(evt.target.value)} />
+        <input type="password" autoComplete="current-password" required value={password} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setPassword(evt.target.value)} />
       </label>
       <label>
         Confirm Password:
-        <input type="password" autoComplete="current-password" value={confirmPassword} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setConfirmPassword(evt.target.value)} />
+        <input type="password" autoComplete="current-password" required value={confirmPassword} maxLength={USERS_CONSTANTS.MAX_PASSWORD_LENGTH} onChange={evt => setConfirmPassword(evt.target.value)} />
       </label>
       <p className="com-patrykmalinowski-avocado-error-message">{errorMessage}</p>
-      <DialogButtons show={["ok", "cancel"]} onPress={onButtonPressed} />
-    </div>
+      <DialogButtons show={["ok", "cancel"]} onCancel={() => dialog.current!.submit()} />
+    </form>
   </SubmittableDlg>;
 }
 
