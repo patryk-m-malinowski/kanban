@@ -3,7 +3,7 @@ import { Meteor } from "meteor/meteor";
 import * as ConnectionUtils from "/imports/util/ConnectionUtils";
 import { getPomidorUserAsync, pomidorUsers } from '/imports/db/users/PomidorUsers';
 import { MutexByKey } from "../../common/util/MutexByKey";
-import { USERS_CONSTANTS } from "../../common/UsersConstants";
+import { pomidorSettings } from "/imports/common/PomidorSettings";
 
 
 async function isAdmin(): Promise<boolean> {
@@ -58,11 +58,14 @@ Meteor.methods({
   "users.createUser": async function ({ username, password, playgroundUser }: { username: string, password: string, playgroundUser: boolean }): Promise<{ userId?: string, error?: string }> {
     let ipHash = ConnectionUtils.getClientIpHash(this.connection!);
     async function impl() {
+      const maxAccountsPerIp = pomidorSettings.users.maxAccountsPerIp;
       //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
 
-      let registrationsFromIp = await pomidorUsers.countDocuments({ "registrationIp": ipHash });
-      if (registrationsFromIp >= USERS_CONSTANTS.MAX_REGISTRATIONS_PER_IP) {
-        return { error: `You have reached the limit of ${USERS_CONSTANTS.MAX_REGISTRATIONS_PER_IP} registrations from your IP address. Please delete some of your accounts in order to be able to create more.` };
+      if (maxAccountsPerIp) {
+        let registrationsFromIp = await pomidorUsers.countDocuments({ "registrationIp": ipHash });
+        if (registrationsFromIp >= maxAccountsPerIp) {
+          return { error: `You have reached the limit of ${maxAccountsPerIp} registrations from your IP address. Please delete some of your accounts in order to be able to create more.` };
+        }
       }
 
       let userId;
