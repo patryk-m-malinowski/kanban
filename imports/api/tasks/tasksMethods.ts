@@ -22,7 +22,7 @@ Meteor.methods({
     let tasksFromUser = await TaskCollection.countDocuments({ createdBy: Meteor.userId()! });
 
     if (tasksFromUser >= MAX_TASKS_PER_USER) {
-      throw new Meteor.Error("task-limit-reached", "You have reached the limit of " + MAX_TASKS_PER_USER + " tasks created from your account.");
+      throw new Meteor.Error("task-limit-reached", "You have reached the limit of " + MAX_TASKS_PER_USER + " tasks created from your account. Please delete some tasks if you want to create new ones.");
     }
 
     task.status = "todo";
