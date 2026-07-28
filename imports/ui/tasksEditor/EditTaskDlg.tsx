@@ -59,12 +59,12 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
           }
         </div>
         {mode === "edit" && task && <label className="flex gap-1">Created by:
-          <UserField userId={task.createdBy || ""} showIcon={false} />
+          <UserField userId={task.createdBy || ""} showIcon={true} />
         </label>}
         <div className="flex gap-1 items-center">
           Assigned to:
           <div className="flex items-center gap-1">
-            <p>{assignedTo?.username || "Unassigned"}</p>
+            {assignedTo ? <UserField userId={assignedTo._id} showIcon={true} /> : <span className="italic">Unassigned</span>}
             <button
               type="button"
               aria-label="Select User"

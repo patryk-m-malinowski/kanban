@@ -13,13 +13,15 @@ import DoveTable, {
   type Column,
 } from "/imports/ui/util/table/DoveTable";
 import PomidorGlobals from "/imports/util/PomidorGlobals";
+import { UserField } from "../tasksEditor/UserField";
 
 
 const COLUMNS: Column<PomidorUser>[] = [
   {
     key: "username",
     title: "Username",
-    value: (user: PomidorUser) => user.username,
+    value: (user: PomidorUser) => <UserField userId={user._id} showIcon={true} />,
+    width: 180,
     sortable: true,
   },
   {
@@ -100,7 +102,7 @@ export const UsersEditor = () => {
         {
           users.map((user) => {
             return <div key={user._id} className="com-patrykmalinowski-pomidor-users-list__item flex flex-col gap-1 p-1">
-              <strong>{user.username}</strong>
+              <UserField userId={user._id} showIcon={true} />
               <span>Member since {PomidorGlobals.formatDate(user.createdAt)}</span>
             </div>
           })

@@ -5,6 +5,7 @@ import type { PomidorUser } from "../../data/users/PomidorUser";
 import { pomidorUsers } from "/imports/db/users/PomidorUsers";
 import { useImperativeHandle, useRef } from "react";
 import { DialogButtons } from "../util/dialog/DialogButtons";
+import { UserField } from "../tasksEditor/UserField";
 
 export interface SelectUserDlgApi {
   /**
@@ -43,7 +44,7 @@ export function SelectUserDlg({ myRef }: { myRef: React.MutableRefObject<SelectU
                 dlgRef.current!.submit(user._id);
               }}
             >
-              <strong>{user.username}</strong>
+              <UserField userId={user._id} showIcon={true} />
             </div>
           })
         }

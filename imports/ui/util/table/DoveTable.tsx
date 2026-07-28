@@ -23,11 +23,12 @@ export type Column<Row> = {
   /**
    * Function to get the value of the column for a row.
    */
-  value: ((row: Row) => string) | string;
+  value: ((row: Row) => React.ReactNode) | React.ReactNode;
   /**
    * Currently not used
    */
   sortable?: boolean;
+  width?: number | string;
 };
 
 
@@ -67,7 +68,7 @@ export const DoveTable = (props: Props) => {
    */
   let idFunction = props.idFunction ?? ((row: Row) => (row as any)._id);
 
-  function getValueAtCol(col: Column<Row>, row: Row): string {
+  function getValueAtCol(col: Column<Row>, row: Row): React.ReactNode {
     return typeof col.value == "function"
       ? col.value(row)
       : (row as any)[col.value as string];
@@ -77,7 +78,7 @@ export const DoveTable = (props: Props) => {
     <table className="w-full border-collapse table-fixed">
       <thead className="w-full sticky top-0">
         <tr>
-          {columns.map((col) => <th className="text-left w-1/4" key={col.key}>{col.title}</th>)}
+          {columns.map((col) => <th className="text-left w-1/4" style={{ width: col.width }} key={col.key}>{col.title}</th>)}
         </tr>
       </thead>
       <tbody>
