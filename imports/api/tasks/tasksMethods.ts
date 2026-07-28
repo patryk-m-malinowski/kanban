@@ -3,6 +3,7 @@ import { MAX_TASKS_PER_USER, TaskCollection } from "/imports/db/tasks/TaskCollec
 import type { Task } from "/imports/data/tasks/Task";
 import { mutexPerUser } from "/imports/srv/util/MutexByUser";
 import { TASKS_CONSTANTS } from "../../common/TasksConstants";
+import { isAdmin } from "../apiUtils";
 
 function validateTask(task: Partial<Task>) {
   if (task.title && task.title.length > TASKS_CONSTANTS.MAX_TITLE_LENGTH) {
@@ -19,10 +20,12 @@ Meteor.methods({
       throw new Meteor.Error("not-authorized");
     }
 
-    let tasksFromUser = await TaskCollection.countDocuments({ createdBy: Meteor.userId()! });
+    if (!await isAdmin()) {
+      let tasksFromUser = await TaskCollection.countDocuments({ createdBy: Meteor.userId()! });
 
-    if (tasksFromUser >= MAX_TASKS_PER_USER) {
-      throw new Meteor.Error("task-limit-reached", "You have reached the limit of " + MAX_TASKS_PER_USER + " tasks created from your account. Please delete some tasks if you want to create new ones.");
+      if (tasksFromUser >= MAX_TASKS_PER_USER) {
+        throw new Meteor.Error("task-limit-reached", "You have reached the limit of " + MAX_TASKS_PER_USER + " tasks created from your account. Please delete some tasks if you want to create new ones.");
+      }
     }
 
     task.status = "todo";
@@ -55,13 +58,13 @@ Meteor.methods({
     if (!Meteor.userId()) {
       throw new Meteor.Error("not-authorized");
     }
-    await TaskCollection.updateAsync(taskId, { $addToSet: { assignedTo: userId } });
+    await TaskCollection.updateAsync(taskId, { $addToSet: { assignedTo: userId } } as any);
   },
 
   "tasks.unassignFromUser": async function (taskId: string, userId: string): Promise<void> {
     if (!Meteor.userId()) {
       throw new Meteor.Error("not-authorized");
     }
-    await TaskCollection.updateAsync(taskId, { $pull: { assignedTo: userId } });
+    await TaskCollection.updateAsync(taskId, { $pull: { assignedTo: userId } } as any);
   }
 });

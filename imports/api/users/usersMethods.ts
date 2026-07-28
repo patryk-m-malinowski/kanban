@@ -1,15 +1,11 @@
 import { Accounts } from "meteor/accounts-base";
 import { Meteor } from "meteor/meteor";
 import * as ConnectionUtils from "/imports/util/ConnectionUtils";
-import { getPomidorUserAsync, pomidorUsers } from '/imports/db/users/PomidorUsers';
+import { pomidorUsers } from '/imports/db/users/PomidorUsers';
 import { MutexByKey } from "../../common/util/MutexByKey";
 import { pomidorSettings } from "/imports/common/PomidorSettings";
 import { TaskCollection } from "/imports/db/tasks/TaskCollection";
-
-
-async function isAdmin(): Promise<boolean> {
-  return !!(await getPomidorUserAsync())?.isAdmin;
-}
+import { isAdmin } from "../apiUtils";
 
 let mutexCreateUser = new MutexByKey();
 

@@ -31,7 +31,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
   }
 
   return (
-    <span className="com-patrykmalinowski-avocado-searchfield relative inline-flex w-full items-stretch rounded-[5px] border border-(--avocado-color-text-input-border) bg-(--avocado-color-text-input-background) transition-colors focus-within:border-(--avocado-color-selection)">
+    <span className="com-patrykmalinowski-avocado-searchfield relative inline-flex w-full items-stretch">
       <input
         {...inputProps}
         ref={setInputRef}
@@ -52,7 +52,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
         <IconButton
           type="button"
           size="small"
-          className="com-patrykmalinowski-avocado-searchfield__btn-search hidden lg:block hover:bg-transparent!"
+          className="com-patrykmalinowski-avocado-searchfield__btn-search hover:bg-transparent!"
           aria-label="Search"
           onMouseDown={(event) => event.preventDefault()}
           onClick={triggerSearch}
@@ -62,7 +62,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
         <IconButton
           type="button"
           size="small"
-          className="com-patrykmalinowski-avocado-searchfield__btn-clear hidden lg:block hover:bg-transparent!"
+          className="com-patrykmalinowski-avocado-searchfield__btn-clear hover:bg-transparent!"
           aria-label="Clear search"
           disabled={!currentValue}
           onMouseDown={(event) => event.preventDefault()}

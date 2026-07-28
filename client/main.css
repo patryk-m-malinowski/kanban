@@ -7,6 +7,7 @@ body:not(.com-patrykmalinowski-avocado-dark-theme), body:not(.com-patrykmalinows
   --avocado-color-box-border: #c2c2c2;
   --avocado-color-button: #15951d;
   --avocado-color-button-background-hover: #1cba26;
+  --avocado-color-button-background-pressed: #6cff76;
   --avocado-color-button-border: white;
   --avocado-color-button-disabled-background: #89b28c;
   --avocado-color-button-disabled-text: #666;
@@ -16,6 +17,7 @@ body:not(.com-patrykmalinowski-avocado-dark-theme), body:not(.com-patrykmalinows
   --avocado-color-button-extra-border: var(--avocado-color-box-border);
   --avocado-color-button-text: white;
   --avocado-color-error-message: red;
+  --avocado-color-focus: var(--avocado-color-button);
   --avocado-color-groupbox-border: black;
   --avocado-color-selection: #8dc9ff;
   --avocado-color-text: black;
@@ -35,6 +37,7 @@ body.com-patrykmalinowski-avocado-dark-theme, body.com-patrykmalinowski-avocado-
   --avocado-color-box: #232323;
   --avocado-color-box-border: #545454;
   --avocado-color-button: #006a07;
+  --avocado-color-button-background-pressed: #64d96c;
   --avocado-color-button-background-hover: #2c9b33;
   --avocado-color-button-border: var(--avocado-color-box-border);
   --avocado-color-button-disabled-background: #203d22;
@@ -45,6 +48,7 @@ body.com-patrykmalinowski-avocado-dark-theme, body.com-patrykmalinowski-avocado-
   --avocado-color-button-extra-text: white;
   --avocado-color-button-text: white;
   --avocado-color-error-message: red;
+  --avocado-color-focus: var(--avocado-color-button);
   --avocado-color-groupbox-border: #6d6d6d;
   --avocado-color-selection: #4d7eaa;
   --avocado-color-text-input-background: #393939;
@@ -119,10 +123,7 @@ input[type=text],
 input[type=password],
 input[type=email],
 textarea {
-  padding: 0.5rem;
-  border-radius: 5px;
-  border: 1px solid var(--avocado-color-text-input-border);
-  background-color: var(--avocado-color-text-input-background);
+  @apply box-border p-2 rounded-[5px] border border-(--avocado-color-text-input-border) bg-(--avocado-color-text-input-background) transition-colors focus-within:border-2 focus-within:border-(--avocado-color-focus) outline-none focus:outline-none;
 }
 
 button,
@@ -140,9 +141,12 @@ button {
   @apply flex items-center gap-1 cursor-pointer;
   height: 30px;
 }
-button:hover:not(:disabled) {
+button:hover:not(:disabled):not(:active) {
   transition: background-color 0.2s ease;
   background-color: var(--avocado-color-button-background-hover);
+}
+button:active {
+  background-color: var(--avocado-color-button-background-pressed);
 }
 button:disabled {
   cursor: not-allowed;
@@ -222,8 +226,12 @@ a {
 .com-patrykmalinowski-avocado-error-message {
   color: var(--avocado-color-error-message);
 }
+.com-patrykmalinowski-avocado-searchfield {
+  @apply box-border p-2 rounded-[5px] border border-(--avocado-color-text-input-border) bg-(--avocado-color-text-input-background) transition-colors focus-within:border-2 focus-within:border-(--avocado-color-focus) outline-none focus:outline-none;
+  @apply h-8.75;
+}
 .com-patrykmalinowski-avocado-searchfield__field {
-  @apply m-0 h-8.75 border-0 bg-transparent px-2 pr-14 outline-none focus:outline-none;
+  @apply m-0 h-full border-0 bg-transparent px-2 pr-14 outline-none focus:outline-none;
   color: var(--avocado-color-text) !important;
 }
 .com-patrykmalinowski-avocado-searchfield__btn-search, .com-patrykmalinowski-avocado-searchfield__btn-clear {
