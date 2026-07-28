@@ -5,6 +5,10 @@ import { useBlockInbound } from "/imports/ui/util/useBlockInbound";
 import { SubmittableDlgApi, SubmittableDlg } from "/imports/ui/util/dialog/SubmittableDlg";
 import { UserField } from "./UserField";
 import { TASKS_CONSTANTS } from "../../common/TasksConstants";
+import { Close, Edit } from "@mui/icons-material";
+import { pomidorUsers } from "/imports/db/users/PomidorUsers";
+import { usePromise } from "/imports/client/util/UsePromise";
+import { SelectUserDlg, SelectUserDlgApi } from "../users/SelectUserDlg";
 
 export interface EditTaskDlgApi {
   open(): Promise<Task | null>;
@@ -26,6 +30,10 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
 
   let [title, setTitle] = useBlockInbound(task?.title || "", (value: string) => onChange?.(({ title: value })));
   let [description, setDescription] = useBlockInbound(task?.description || "", (value: string) => onChange?.(({ description: value })));
+  let selectUserDlg = useRef<SelectUserDlgApi | null>(null);
+
+  let assignedToUserId = task?.assignedTo;
+  let { value: assignedTo } = usePromise(assignedToUserId, async () => assignedToUserId ? pomidorUsers.findOneAsync(assignedToUserId) : null);
 
   return (
     <SubmittableDlg<Task> title={mode == "new" ? "New Task" : "Edit Task"} myRef={dlgRef}>
@@ -53,6 +61,31 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
         {mode === "edit" && task && <label className="flex gap-1">Created by:
           <UserField userId={task.createdBy || ""} showIcon={false} />
         </label>}
+        <div className="flex gap-1 items-center">
+          Assigned to:
+          <div className="flex items-center gap-1">
+            <p>{assignedTo?.username || "Unassigned"}</p>
+            <button
+              type="button"
+              onClick={async () => {
+                let userId = await selectUserDlg.current!.open();
+                if (!userId) return;
+                onChange?.({ assignedTo: userId });
+              }}
+            >
+              <Edit />
+            </button>
+            {assignedTo && (
+              <button
+                type="button"
+                className=""
+                onClick={() => onChange?.({ assignedTo: null })}
+              >
+                <Close />
+              </button>
+            )}
+          </div>
+        </div>
         <DialogButtons show={mode == "new" ? ["ok", "cancel"] : ["close"]} onPress={(btn: string) => {
           if (btn == "cancel") return dlgRef.current!.submit(null);
           if (!title) {
@@ -62,6 +95,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
           dlgRef.current!.submit(task);
         }} />
       </div>
+      <SelectUserDlg myRef={selectUserDlg} />
     </SubmittableDlg>
   )
 }

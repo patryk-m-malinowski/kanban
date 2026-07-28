@@ -3,6 +3,7 @@ import { ArrowBack, ArrowForward, Delete, Edit } from "@mui/icons-material";
 import Tippy from '@tippyjs/react';
 import { Meteor } from "meteor/meteor";
 import React, { useContext } from "react";
+import { AccountCircle } from "@mui/icons-material";
 import { EditTaskDlgContext } from "./TasksEditor";
 import type { Task } from "/imports/data/tasks/Task";
 import { CommonDialogsApi, CommonDialogsContext } from "/imports/ui/util/dialog/CommonDialogs";
@@ -87,8 +88,11 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
         </Tippy>
       </div>
       <h3 className="font-bold text-xl">{task.title}</h3>
-      {<UserField userId={task.createdBy} />}
-      <p className="max-h-12 overflow-hidden text-ellipsis">{task.description}</p>
+      {task.assignedTo ?
+        <UserField userId={task.assignedTo} /> :
+        <div className="flex gap-1 items-center"><AccountCircle /><i>Unassigned</i></div>
+      }
+      <p className="overflow-hidden whitespace-nowrap text-ellipsis">{task.description}</p>
     </div>
   );
 }

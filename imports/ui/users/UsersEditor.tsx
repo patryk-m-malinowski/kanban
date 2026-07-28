@@ -12,7 +12,7 @@ import ChangePasswordDlg, { ChangePasswordDlgApi } from "/imports/ui/users/Chang
 import DoveTable, {
   type Column,
 } from "/imports/ui/util/table/DoveTable";
-import * as PomidorGlobals from "/imports/util/PomidorGlobals";
+import PomidorGlobals from "/imports/util/PomidorGlobals";
 
 
 const COLUMNS: Column<PomidorUser>[] = [

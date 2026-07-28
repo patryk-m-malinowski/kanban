@@ -4,7 +4,7 @@ import type { PomidorUser } from "../../data/users/PomidorUser";
 import { CheckBox } from "/imports/ui/util/CheckBox";
 import DateViewer from "/imports/ui/util/DateViewer";
 import GroupBox from "/imports/ui/util/GroupBox";
-import * as PomidorGlobals from "/imports/util/PomidorGlobals";
+import PomidorGlobals from "/imports/util/PomidorGlobals";
 import { getPomidorUser } from "/imports/db/users/PomidorUsers";
 
 export const UserEditor = (props: { value: PomidorUser }) => {
