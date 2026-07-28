@@ -61,7 +61,7 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
       }
 
       default:
-        throw new Error("Unknown source id: " + source.id);
+        throw new Error("Unknown source id: " + source.dataset.id);
     }
     task.dateModified = new Date();
     onChange({ type: "update", data: { dateModified: task.dateModified } });
@@ -71,18 +71,18 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
     <div className="com-patrykmalinowski-pomidor-tasks-editor-task-box flex flex-col gap-2.5 p-2">
       <div className="com-patrykmalinowski-avocado-toolbar">
         <Tippy content="Move to left column">
-          <button data-id="btnMoveLeft" className="text-xs" onClick={onButtonClicked} disabled={!user || task.status == "todo"}>
+          <button data-id="btnMoveLeft" className="text-xs" aria-label="Move to left column" onClick={onButtonClicked} disabled={!user || task.status == "todo"}>
             <ArrowBack fontSize="small" />
           </button>
         </Tippy>
         <Tippy content="Edit task">
-          <button data-id="btnEdit" onClick={onButtonClicked} disabled={!user}><Edit fontSize="small" /></button>
+          <button data-id="btnEdit" aria-label="Edit task" onClick={onButtonClicked} disabled={!user}><Edit fontSize="small" /></button>
         </Tippy>
         <Tippy content="Delete Task">
-          <button data-id="btnDelete" onClick={onButtonClicked} disabled={!user}><Delete fontSize="small" /></button>
+          <button data-id="btnDelete" aria-label="Delete Task" onClick={onButtonClicked} disabled={!user}><Delete fontSize="small" /></button>
         </Tippy>
         <Tippy content="Move to right column">
-          <button data-id="btnMoveRight" onClick={onButtonClicked} disabled={!user || task.status == "done"}>
+          <button data-id="btnMoveRight" aria-label="Move to right column" onClick={onButtonClicked} disabled={!user || task.status == "done"}>
             <ArrowForward fontSize="small" />
           </button>
         </Tippy>

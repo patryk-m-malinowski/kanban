@@ -100,7 +100,7 @@ export const UserProfileEditor = ({ value }: { value: PomidorUser }) => {
               <div className="flex gap-1.5 items-center">
                 <input type="text" readOnly={true} value={value.username} />
                 <Tippy content="Change Username">
-                  <button onClick={changeUsername}><Edit /></button>
+                  <button onClick={changeUsername} aria-label="Change Username"><Edit /></button>
                 </Tippy>
               </div>
             </label>

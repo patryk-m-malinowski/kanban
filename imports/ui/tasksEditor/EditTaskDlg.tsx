@@ -67,6 +67,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
             <p>{assignedTo?.username || "Unassigned"}</p>
             <button
               type="button"
+              aria-label="Select User"
               onClick={async () => {
                 let userId = await selectUserDlg.current!.open();
                 if (!userId) return;
@@ -78,7 +79,7 @@ export function EditTaskDlg({ mode, task, myRef, onChange }: { mode?: "new" | "e
             {assignedTo && (
               <button
                 type="button"
-                className=""
+                aria-label="Unassign User"
                 onClick={() => onChange?.({ assignedTo: null })}
               >
                 <Close />
