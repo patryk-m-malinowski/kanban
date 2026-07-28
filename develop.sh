@@ -1,3 +1,3 @@
 #!/bin/bash
 
-meteor --settings settings.json --inspect
+meteor --settings settings.json --inspect=9001

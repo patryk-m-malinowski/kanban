@@ -7,6 +7,7 @@ _build
 */build-assets
 */build-chunks
 .rsdoctor
+.vscode/
 settings.json
 todo.md
 scratchpad

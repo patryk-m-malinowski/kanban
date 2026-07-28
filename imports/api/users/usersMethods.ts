@@ -4,6 +4,7 @@ import * as ConnectionUtils from "/imports/util/ConnectionUtils";
 import { getPomidorUserAsync, pomidorUsers } from '/imports/db/users/PomidorUsers';
 import { MutexByKey } from "../../common/util/MutexByKey";
 import { pomidorSettings } from "/imports/common/PomidorSettings";
+import { TaskCollection } from "/imports/db/tasks/TaskCollection";
 
 
 async function isAdmin(): Promise<boolean> {
@@ -103,7 +104,7 @@ Meteor.methods({
     if (!(id === Meteor.userId() || admin || Meteor.userId() && user.playgroundUser)) {
       throw new Meteor.Error(403, "Not authorized");
     }
-    await pomidorUsers.removeAsync(id);
+    await deletePomidorUser(id);
   },
 
   "users.impersonate": async function (id: string): Promise<string> {
@@ -121,3 +122,18 @@ Meteor.methods({
     }
   }
 });
+
+/**
+ * Deletes a Pomidor user, and all tasks created by that user.
+ * @param id 
+ * @returns 
+ */
+export async function deletePomidorUser(id: string) {
+  let user = await pomidorUsers.findOneAsync(id);
+  if (!user) {
+    return; //perhops something else has deleted it
+  }
+  await pomidorUsers.removeAsync(id);
+  //delete all tasks created by this user
+  await TaskCollection.removeAsync({ createdBy: id });
+}

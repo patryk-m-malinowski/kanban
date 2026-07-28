@@ -6,10 +6,15 @@ import * as Dates from '/imports/util/Dates';
 import { Accounts } from 'meteor/accounts-base';
 import { PomidorUser } from '../imports/data/users/PomidorUser';
 import { pomidorUsers } from '/imports/db/users/PomidorUsers';
+import { deletePomidorUser } from '/imports/api/users/usersMethods';
 
 async function cleanupOldUsers() {
   let cutoffDate = Dates.addDays(new Date(), -7);
-  await pomidorUsers.removeAsync({ "isAdmin": false, "lastLogin": { $lt: cutoffDate } });
+  let toDelete = await pomidorUsers.rawCollection().find({ "isAdmin": { $ne: true }, "lastLogin": { $lt: cutoffDate } }, { projection: { _id: 1 } }).toArray();
+  await Promise.all(toDelete.map(user => {
+    return deletePomidorUser(user._id);
+  }));
+
   setTimeout(cleanupOldUsers, 60 * 1000); // run every minute
 }
 
