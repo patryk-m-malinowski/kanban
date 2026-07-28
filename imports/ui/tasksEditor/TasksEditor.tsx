@@ -21,7 +21,8 @@ export function TasksEditor() {
   let [newTask, setNewTask] = useState({ title: "", description: "" } as Task);
   let [searchDraft, setSearchDraft] = useState("");
   let [searchQuery, setSearchQuery] = useState("");
-  let isLoading = useSubscribe("tasks.Task");
+  let getTasksLoading = useSubscribe("tasks.Task");
+  let getUsersLoading = useSubscribe("users.allUsers");
 
 
   let shownTasks = useTracker(() => TaskCollection.find({
@@ -60,7 +61,7 @@ export function TasksEditor() {
     }
   }
 
-  if (isLoading()) {
+  if (getTasksLoading() || getUsersLoading()) {
     return <div>Loading tasks...</div>;
   }
 
