@@ -13,7 +13,7 @@ export function UserField(props: { userId: string, showIcon?: boolean }) {
       : "(loading...)";
 
   return (
-    <div className="flex gap-1 items-center">
+    <div className="flex gap-1 items-center overflow-hidden text-ellipsis text-nowrap">
       {showIcon && <AccountCircle style={{ color: idToColor(props.userId) }} />}
       {text}
     </div>

@@ -11,38 +11,13 @@ import { CommonDialogsContext } from "../util/dialog/CommonDialogs";
 import NewUserDialog, { NewUserDialogApi } from "./NewUserDialog";
 import { getPomidorUser, pomidorUsers } from "/imports/db/users/PomidorUsers";
 import ChangePasswordDlg, { ChangePasswordDlgApi } from "/imports/ui/users/ChangePasswordDlg";
-import DoveTable, {
-  type Column,
-} from "/imports/ui/util/table/DoveTable";
+import PomidorTable, {
+  Column,
+  Columns,
+  Row,
+} from "/imports/ui/util/table/PomidorTable";
 import PomidorGlobals from "/imports/util/PomidorGlobals";
 
-
-const COLUMNS: Column<PomidorUser>[] = [
-  {
-    key: "username",
-    title: "Username",
-    value: (user: PomidorUser) => <UserField userId={user._id} showIcon={true} />,
-    width: 180,
-    sortable: true,
-  },
-  {
-    key: "playgroundUser",
-    title: "Playground User",
-    value: (user: PomidorUser) => user.playgroundUser ? "Yes" : "No"
-  },
-  {
-    key: "createdAt",
-    title: "Date Joined",
-    value: (user: PomidorUser) => PomidorGlobals.formatDate(user.createdAt),
-    sortable: true
-  },
-  {
-    key: "lastLogin",
-    title: "Last Login",
-    value: (user: PomidorUser) => PomidorGlobals.formatDate(user.lastLogin, true),
-    sortable: true
-  }
-];
 
 export function UsersEditor() {
   let loading = useSubscribe("users.allUsers");
@@ -118,8 +93,8 @@ const MainEditor = () => {
 
   const selectedUser: PomidorUser | null = getSelectedUser();
 
-  function onChangeSelection(rows: PomidorUser[]) {
-    setSelectedUsers(rows.map((row) => row._id));
+  function onChangeSelection(rowIds: string[]) {
+    setSelectedUsers(rowIds);
   }
 
   let canModifyUser = selectedUser && (appUser?.isAdmin || (appUser && selectedUser.playgroundUser));
@@ -143,7 +118,7 @@ const MainEditor = () => {
 
 
   let toolbarAndTable =
-    <div className="flex flex-col gap-1.5 p-1.5">
+    <div className="h-full min-h-0 flex flex-col gap-1.5 p-1.5">
       <div className="com-patrykmalinowski-avocado-toolbar">
         <button
           disabled={!appUser}
@@ -168,14 +143,27 @@ const MainEditor = () => {
         <button className="lg:hidden!" disabled={!selectedUser} onClick={() => navigate(`/app/users/${selectedUser?._id}`)}><OpenInNew /> View Details</button>
       </div>
 
-      <div className="flex-1">
-        <DoveTable
-          maxHeight="500px"//!todo getridof
-          columns={COLUMNS}
-          rows={users}
-          selectedRows={selectedUser ? [selectedUser] : []}
+      <div className="flex-1 min-h-0">
+        <PomidorTable
+          selection={selectedUsers}
+          selectionMode="single"
           onChangeSelection={onChangeSelection}
-        />
+        >
+          <Columns>
+            <Column id="username" title="Username" width={180} />
+            <Column id="playgroundUser" title="Playground User" />
+            <Column id="createdAt" title="Date Joined" />
+            <Column id="lastLogin" title="Last Login" />
+          </Columns>
+          {users.map((user) => (
+            <Row key={user._id} id={user._id}>
+              <td className="overflow-hidden"><UserField userId={user._id} /></td>
+              <td>{user.playgroundUser ? "Yes" : "No"}</td>
+              <td>{PomidorGlobals.formatDate(user.createdAt)}</td>
+              <td>{PomidorGlobals.formatDate(user.lastLogin, true)}</td>
+            </Row>
+          ))}
+        </PomidorTable>
       </div>
     </div>;
 
