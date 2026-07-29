@@ -160,7 +160,7 @@ const MainEditor = () => {
               <td className="overflow-hidden"><UserField userId={user._id} /></td>
               <td>{user.playgroundUser ? "Yes" : "No"}</td>
               <td>{PomidorGlobals.formatDate(user.createdAt)}</td>
-              <td>{PomidorGlobals.formatDate(user.lastLogin, true)}</td>
+              <td>{user.lastLogin ? PomidorGlobals.formatDate(user.lastLogin, true) : "Never"}</td>
             </Row>
           ))}
         </PomidorTable>

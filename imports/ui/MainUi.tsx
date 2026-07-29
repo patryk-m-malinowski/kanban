@@ -32,8 +32,7 @@ const PAGES: Record<string, Page> = {
 
 function getPageFromPathname(pathname: string): string | null {
   let match = pathname.match(/^\/app\/([^\/]+)/);
-  if (!match?.[1]) throw new Error("Invalid pathname: " + pathname);
-  return match[1];
+  return match?.[1] ?? null;
 }
 
 export const MainUi = () => {

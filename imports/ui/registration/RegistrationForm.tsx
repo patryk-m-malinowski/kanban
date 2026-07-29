@@ -52,7 +52,10 @@ export const RegistrationForm = () => {
         </label>
         <p> By registering, please be aware that:</p>
         <ul>
-          <li>Your username will be publicly visible to other users, so please do not enter any personal information into the username field.</li>
+          <li>Your username and any text you enter into the tasks will be publicly visible to other users.
+            The author of this application accepts no responsibility for GDPR breaches or harm caused to users resulting from usage of this app.
+            It is your responsibility that you do not enter anything confidential or inappropriate into this app.
+          </li>
           <li>Your account and any other accounts you create will be deleted after 7 days of inactivity.</li>
         </ul>
         <div className="flex items-start gap-1.5">

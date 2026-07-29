@@ -30,7 +30,7 @@ export const UserEditor = (props: { value: PomidorUser }) => {
           </label>
           <label>
             Last Logged In:
-            <input type="text" readOnly value={PomidorGlobals.formatDate(value.lastLogin, true)} />
+            <input type="text" readOnly value={value.lastLogin ? PomidorGlobals.formatDate(value.lastLogin, true) : "Never"} />
           </label>
         </div>
       </GroupBox>
