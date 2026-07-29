@@ -1,10 +1,12 @@
-import { Add, Delete, Key } from "@mui/icons-material";
+import { Add, ArrowBack, Delete, Key, OpenInNew } from "@mui/icons-material";
 import { Meteor } from "meteor/meteor";
 import type { PomidorUser } from "../../data/users/PomidorUser";
 import { UserEditor } from "./UserEditor";
 
 import { useSubscribe, useTracker } from "meteor/react-meteor-data";
 import React, { useContext, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
+import { UserField } from "../tasksEditor/UserField";
 import { CommonDialogsContext } from "../util/dialog/CommonDialogs";
 import NewUserDialog, { NewUserDialogApi } from "./NewUserDialog";
 import { getPomidorUser, pomidorUsers } from "/imports/db/users/PomidorUsers";
@@ -13,7 +15,6 @@ import DoveTable, {
   type Column,
 } from "/imports/ui/util/table/DoveTable";
 import PomidorGlobals from "/imports/util/PomidorGlobals";
-import { UserField } from "../tasksEditor/UserField";
 
 
 const COLUMNS: Column<PomidorUser>[] = [
@@ -43,11 +44,51 @@ const COLUMNS: Column<PomidorUser>[] = [
   }
 ];
 
-export const UsersEditor = () => {
+export function UsersEditor() {
+  let loading = useSubscribe("users.allUsers");
+  let location = useLocation();
+
+  const userId = location.pathname.match(/^\/app\/users\/([^/]+)$/)?.[1] ?? null;
+
+
+  if (loading()) {
+    return <p>Loading...</p>;
+  }
+
+  return <>
+    <div hidden={!!userId}>
+      <MainEditor />
+    </div>
+    <div hidden={!userId}>
+      <UserEditorPage />
+    </div>
+  </>;
+}
+
+function UserEditorPage() {
+  let location = useLocation();
+  let navigate = useNavigate();
+
+  const userId = location.pathname.match(/^\/app\/users\/([^/]+)$/)?.[1] ?? null;
+  let user = useTracker<PomidorUser | undefined>(() => pomidorUsers.find({ _id: userId! }).fetch()[0]);
+
+  if (user == null) {
+    return <p>User not found</p>;
+  }
+
+  return <div className="flex h-full flex-col gap-2 p-1.5 overflow-y-auto">
+    <div>
+      <button type="button" onClick={() => navigate("/app/users")}><ArrowBack />Go Back</button>
+    </div>
+    <div className="flex-1">
+      <UserEditor value={user} />
+    </div>
+  </div>;
+}
+
+const MainEditor = () => {
   // PROPERTIES
   let newUserDlg: React.MutableRefObject<NewUserDialogApi | null> = useRef(null);
-
-  let loading = useSubscribe("users.allUsers");
 
   /**
    * All users shown in the table
@@ -57,14 +98,12 @@ export const UsersEditor = () => {
   let dialogsApi = useContext(CommonDialogsContext);
   let appUser = useTracker(() => getPomidorUser());
   let changePasswordDlg = useRef<ChangePasswordDlgApi>(null);
+  let navigate = useNavigate();
+
 
   users.sort((a, b) => {
     return a.username!.localeCompare(b.username!);
   });
-
-  if (loading()) {
-    return <p>Loading...</p>;
-  }
 
   // METHODS
   const getSelectedUser = (): PomidorUser | null => {
@@ -77,7 +116,13 @@ export const UsersEditor = () => {
     return null;
   }
 
-  let selectedUser: PomidorUser | null = getSelectedUser();
+  const selectedUser: PomidorUser | null = getSelectedUser();
+
+  function onChangeSelection(rows: PomidorUser[]) {
+    setSelectedUsers(rows.map((row) => row._id));
+  }
+
+  let canModifyUser = selectedUser && (appUser?.isAdmin || (appUser && selectedUser.playgroundUser));
 
   async function onDeleteUserPressed() {
     let confirm = await dialogsApi.showConfirmation("Delete User", "Are you sure you want to delete this user? This could have very serious consequences so please ensure you know exactly what you're doing!");
@@ -95,58 +140,49 @@ export const UsersEditor = () => {
     dialogsApi.showInfo("Password changed", "Password changed successfully");
   }
 
-  const renderMobile = () => {
-    return <div className="flex gap-1 p-1.5 flex-col h-full">
-      <p>All Users:</p>
-      <div className="com-patrykmalinowski-pomidor-users-list overflow-y-scroll flex flex-col">
-        {
-          users.map((user) => {
-            return <div key={user._id} className="com-patrykmalinowski-pomidor-users-list__item flex flex-col gap-1 p-1">
-              <UserField userId={user._id} showIcon={true} />
-              <span>Member since {PomidorGlobals.formatDate(user.createdAt)}</span>
-            </div>
-          })
-        }
+
+
+  let toolbarAndTable =
+    <div className="flex flex-col gap-1.5 p-1.5">
+      <div className="com-patrykmalinowski-avocado-toolbar">
+        <button
+          disabled={!appUser}
+          onClick={async () => {
+            newUserDlg.current?.open();
+          }}>
+          <Add />
+          Create User
+        </button>
+        <button
+          disabled={!canModifyUser}
+          onClick={onDeleteUserPressed}>
+          <Delete />
+          Delete User
+        </button>
+        <button
+          disabled={!canModifyUser}
+          onClick={onChangePasswordPressed}>
+          <Key />
+          Change Password
+        </button>
+        <button className="lg:hidden!" disabled={!selectedUser} onClick={() => navigate(`/app/users/${selectedUser?._id}`)}><OpenInNew /> View Details</button>
+      </div>
+
+      <div className="flex-1">
+        <DoveTable
+          maxHeight="500px"//!todo getridof
+          columns={COLUMNS}
+          rows={users}
+          selectedRows={selectedUser ? [selectedUser] : []}
+          onChangeSelection={onChangeSelection}
+        />
       </div>
     </div>;
-  };
 
   const renderDesktop = () => {
-    let canModifyUser = selectedUser && (appUser?.isAdmin || (appUser && selectedUser.playgroundUser))
     return <div className="com-patrykmalinowski-pomidor-users-editor-desktop flex flex-row h-full">
-      <div className="flex flex-col gap-1.5 p-1.5">
-        <div className="com-patrykmalinowski-avocado-toolbar">
-          <button
-            disabled={!appUser}
-            onClick={async () => {
-              newUserDlg.current?.open();
-            }}>
-            <Add />
-            Create User
-          </button>
-          <button
-            disabled={!canModifyUser}
-            onClick={onDeleteUserPressed}>
-            <Delete />
-            Delete User
-          </button>
-          <button
-            disabled={!canModifyUser}
-            onClick={onChangePasswordPressed}>
-            <Key />
-            Change Password
-          </button>
-
-        </div>
-
-        <div className="w-125">
-          <DoveTable
-            maxHeight="500px"
-            columns={COLUMNS}
-            rows={users}
-            onChangeSelection={setSelectedUsers}
-          ></DoveTable>
-        </div>
+      <div className="flex flex-col gap-1.5 p-1.5 w-125">
+        {toolbarAndTable}
       </div >
       {
         selectedUser ? <div className="flex-1 flex">
@@ -156,18 +192,18 @@ export const UsersEditor = () => {
           </div>
         </div> : null
       }
-      <NewUserDialog myRef={newUserDlg} />
-      {selectedUser ? <ChangePasswordDlg isAdmin={true} myRef={changePasswordDlg} username={selectedUser.username} /> : null}
     </div >
   }
 
   return <>
     <div className="lg:hidden h-full">
-      {renderMobile()}
+      {toolbarAndTable}
     </div>
     <div className="hidden lg:block h-full">
       {renderDesktop()}
     </div>
+    <NewUserDialog myRef={newUserDlg} />
+    {selectedUser ? <ChangePasswordDlg isAdmin={true} myRef={changePasswordDlg} username={selectedUser.username} /> : null}
   </>
 };
 

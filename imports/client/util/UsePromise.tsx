@@ -6,6 +6,10 @@ export interface ValueType<T> {
    */
   value?: T;
   /**
+   * True if the async function is still pending.
+   */
+  pending?: boolean;
+  /**
    * The error returned by the async function, if it has rejected.
    */
   error?: any;
@@ -22,12 +26,12 @@ export interface ValueType<T> {
  * @returns An object containing the value or error from the async function.
  */
 export function usePromise<KeyType, T>(key: KeyType, provider: () => Promise<T>): ValueType<T> {
-  let [value, setValue] = useState({} as ValueType<T>);
+  let [value, setValue] = useState({ pending: true } as ValueType<T>);
   let keyRef = useRef<KeyType | undefined>(undefined);
 
   keyRef.current = key;
   useEffect(() => {
-    setValue({} as ValueType<T>);
+    setValue({ pending: true } as ValueType<T>);
     const update = (newValue: ValueType<T>) => {
       if (keyRef.current === key) {
         setValue(newValue);

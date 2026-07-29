@@ -7,7 +7,7 @@ import { CommonDialogsContext } from '../util/dialog/CommonDialogs';
 
 export function Header({ username }: { username: string }) {
   let dispatch = useHeaderApiDispatch();
-  let isApp = useMatch("/app")
+  let isApp = useMatch("/app/*")
   let dialogsApi = useContext(CommonDialogsContext);
   let navigate = useNavigate();
 

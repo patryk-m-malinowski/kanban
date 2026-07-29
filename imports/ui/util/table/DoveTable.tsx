@@ -3,7 +3,7 @@
  * Selection mode is currently single, but we may extend it to support multiple selection in the future.
  */
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 type Row = any;
 
@@ -44,29 +44,38 @@ interface Props {
   maxHeight?: string;
   idFunction?: (row: Row) => string;
   onChangeSelection?: (rows: Row[]) => void;
+  selectedRows?: Row[];
 }
 
 export const DoveTable = (props: Props) => {
-  let { columns, rows, onChangeSelection } = props;
+  let { columns, rows, onChangeSelection, selectedRows } = props;
+
+  /**
+   * Function to get a unique id of a row.
+   */
+  let idFunction = props.idFunction ?? ((row: Row) => (row as any)._id);
 
   /**
    * The IDs of the selected rows.
    */
   let [selection, setSelection] = useState<string[]>([]);
 
+  let controlledSelection = selectedRows?.map((row) => idFunction(row)) ?? null;
+
+  useEffect(() => {
+    if (controlledSelection) {
+      setSelection(controlledSelection);
+    }
+  }, [controlledSelection?.join("|")]);
+
 
   function onRowClicked(row: Row): void {
     if (!selection.length || selection[0] !== idFunction(row)) {
       let newSelection = [idFunction(row)];
       setSelection(newSelection);
-      onChangeSelection?.(newSelection);
+      onChangeSelection?.([row]);
     }
   }
-
-  /**
-   * Function to get a unique id of a row.
-   */
-  let idFunction = props.idFunction ?? ((row: Row) => (row as any)._id);
 
   function getValueAtCol(col: Column<Row>, row: Row): React.ReactNode {
     return typeof col.value == "function"
@@ -93,7 +102,7 @@ export const DoveTable = (props: Props) => {
             onClick={() => onRowClicked(row)}
             className={classname}
           >
-            {columns.map((column) => <td key={column.key} className="text-left w-1/4">{getValueAtCol(column, row)}</td>)}
+            {columns.map((column) => <td key={column.key} className="text-left w-1/4 text-ellipsis overflow-hidden">{getValueAtCol(column, row)}</td>)}
           </tr>);
         })}
       </tbody>

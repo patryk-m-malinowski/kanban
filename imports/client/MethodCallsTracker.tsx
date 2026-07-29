@@ -99,7 +99,8 @@ export class CallTracker {
 
   /**
    * Useful for debugging purposes
-   */
+  */
+  //@ts-ignore
   private printDebug() {
     let info = {
       pendingRequests: this.nRequests,

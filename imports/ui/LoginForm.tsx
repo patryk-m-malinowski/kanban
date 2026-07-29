@@ -31,9 +31,6 @@ export function LoginForm() {
     }
   }
 
-  function register() {
-    navigate("/register");
-  }
 
 
   const renderUserLogin = () => {
@@ -58,7 +55,7 @@ export function LoginForm() {
         </StackPage>
       </StackLayout>
       <button className="justify-center" type="submit">Log In</button>
-      <button type="button" className="com-patrykmalinowski-avocado-button-extra justify-center" onClick={register}> Create Account</button>
+      <button type="button" className="com-patrykmalinowski-avocado-button-extra justify-center" onClick={() => navigate("/register")}> Create Account</button>
     </form>;
   };
 

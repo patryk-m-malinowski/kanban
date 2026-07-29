@@ -10,6 +10,7 @@ import { createPortal } from "react-dom";
 import { HeaderTabs } from "/imports/ui/header/HeaderTabs";
 import { useHeaderApi } from "/imports/ui/header/HeaderApiProvider";
 import ClickAwayListener from "@mui/material/ClickAwayListener";
+import { useLocation, useNavigate } from "react-router";
 
 const PAGES: Record<string, Page> = {
   tasks: {
@@ -22,32 +23,44 @@ const PAGES: Record<string, Page> = {
     title: "Users",
     component: UsersEditor,
   },
-  myProfile: {
+  me: {
     icon: AccountCircle,
     title: "Me",
     component: MyProfileEditor
   }
 };
 
+function getPageFromPathname(pathname: string): string | null {
+  let match = pathname.match(/^\/app\/([^\/]+)/);
+  if (!match?.[1]) throw new Error("Invalid pathname: " + pathname);
+  return match[1];
+}
+
 export const MainUi = () => {
   let { menuElem, headerRightElem } = useHeaderApi();
-  let [selectedPage, setSelectedPage]: [string, any] = useState(window.localStorage.getItem("pomidor.selectedPage") || "tasks");
-  let [showingMenu, setShowingMenu] = useState(false);
+  let location = useLocation();
+  let navigate = useNavigate();
+  let lastSelectedPage = window.localStorage.getItem("pomidor.selectedPage");
+  let selectedPage = getPageFromPathname(location.pathname);
 
   useEffect(() => {
-    setShowingMenu(false);
-    window.localStorage.setItem("pomidor.selectedPage", selectedPage);
-  }, [selectedPage]); // close menu when page changes
+    if (!selectedPage) {
+      navigate("/app/" + (lastSelectedPage || "tasks"));
+    }
+    window.localStorage.setItem("pomidor.selectedPage", selectedPage!);
+  }, [selectedPage]);
+
+  let [showingMenu, setShowingMenu] = useState(false);
 
   function onChangeSelectedPage(pageId: string) {
     setShowingMenu(false);
-    setSelectedPage(pageId);
+    navigate("/app/" + pageId);
   }
 
   function renderHeaderRight() {
     return <>
       <div className="hidden lg:block h-full">
-        <HeaderTabs pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={onChangeSelectedPage} />
+        <HeaderTabs pages={PAGES} selectedPage={selectedPage!} onChangeSelectedPage={onChangeSelectedPage} />
       </div>
       <div className="flex lg:hidden items-center justify-center h-full" onClick={() => !showingMenu && setShowingMenu(true)}>
         <Menu />
@@ -58,9 +71,13 @@ export const MainUi = () => {
   function renderMenu() {
     return <ClickAwayListener onClickAway={() => setShowingMenu(false)}>
       <div>
-        <HeaderMenu pages={PAGES} selectedPage={selectedPage} onChangeSelectedPage={onChangeSelectedPage} />
+        <HeaderMenu pages={PAGES} selectedPage={selectedPage!} onChangeSelectedPage={onChangeSelectedPage} />
       </div>
     </ClickAwayListener>;
+  }
+
+  if (!selectedPage) {
+    return <p>Loading...</p>;
   }
 
   return (

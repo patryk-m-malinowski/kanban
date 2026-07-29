@@ -16,26 +16,24 @@ export const UserEditor = (props: { value: PomidorUser }) => {
   };
 
   return <>
-    <div className="flex flex-col gap-4">
-      <div className="max-w-100">
-        <GroupBox label="Details">
-          <div className="com-patrykmalinowski-pomidor-form">
-            <CheckBox label="Admin" disabled={!currentUser || currentUser._id === value._id || !currentUser.isAdmin} checked={value.isAdmin || false} readOnly={!!currentUser && !currentUser.isAdmin} onChange={onAdminChange} />
-            <label>
-              Username:
-              <input readOnly={true} type="text" value={value.username} />
-            </label>
-            <label>
-              Date Joined:
-              <DateViewer value={value.createdAt} />
-            </label>
-            <label>
-              Last Logged In:
-              <input type="text" readOnly value={PomidorGlobals.formatDate(value.lastLogin, true)} />
-            </label>
-          </div>
-        </GroupBox>
-      </div>
+    <div className="flex flex-col gap-4 max-w-100">
+      <GroupBox label="Details">
+        <div className="com-patrykmalinowski-pomidor-form">
+          <CheckBox label="Admin" disabled={!currentUser || currentUser._id === value._id || !currentUser.isAdmin} checked={value.isAdmin || false} readOnly={!!currentUser && !currentUser.isAdmin} onChange={onAdminChange} />
+          <label>
+            Username:
+            <input readOnly={true} type="text" value={value.username} />
+          </label>
+          <label>
+            Date Joined:
+            <DateViewer value={value.createdAt} />
+          </label>
+          <label>
+            Last Logged In:
+            <input type="text" readOnly value={PomidorGlobals.formatDate(value.lastLogin, true)} />
+          </label>
+        </div>
+      </GroupBox>
     </div>
   </>;
 }

@@ -43,6 +43,11 @@
     "esModuleInterop": true,
     "preserveSymlinks": true
   },
+  "include": [
+    "./imports/**/*",
+    "./client/**/*",
+    "./server/**/*"
+  ],
   "exclude": [
     "./.meteor/**",
     "./packages/**"
