@@ -227,8 +227,8 @@ export function PomidorTable(props: TableProps) {
   }
 
   return (
-    <div className="com-patrykmalinowski-pomidor-table overflow-y-auto max-h-full">
-      <table className="w-full border-collapse table-fixed">
+    <div className="com-patrykmalinowski-pomidor-table overflow-auto max-h-full max-w-fit">
+      <table className="border-collapse table-fixed">
         <colgroup>
           {columns.map((column) => (
             <col key={column.id} style={{ width: getColumnWidth(column) }} />
@@ -260,15 +260,6 @@ export function PomidorTable(props: TableProps) {
             return <tr key={rowRecord.id} className={className} onClick={() => onRowClick(rowRecord.id)}>
               {rowRecord.cells}
             </tr>
-            // return (
-            // <tr key={rowRecord.id} className={className} onClick={() => onRowClick(rowRecord.id)}>
-            //   {columns.map((column, index) => (
-            //     <td key={column.id} className="text-left">
-            //       {rowRecord.cells[index]}
-            //     </td>
-            //   ))}
-            // </tr>
-            // );
           })}
         </tbody>
       </table>
