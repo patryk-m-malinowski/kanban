@@ -235,7 +235,7 @@ export const Window = (props: WindowProps) => {
   const render = () => (<div className={"com-patrykmalinowski-avocado-window"} onMouseMove={onMouseMoveDialog}>
     <div className="com-patrykmalinowski-avocado-window__blocker fixed inset-0">
     </div>
-    <div className={"com-patrykmalinowski-avocado-window__window absolute flex flex-col " + props.className}
+    <div className={"com-patrykmalinowski-avocado-window__window absolute flex flex-col z-1000 " + props.className}
       ref={onWindowMount}
       onMouseDown={props.resizable ? onResizeMouseDown : undefined}>
       <div className="com-patrykmalinowski-avocado-window__header flex-none" style={{ cursor: draggable ? "move" : "default" }}

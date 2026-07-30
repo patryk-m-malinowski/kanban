@@ -32,7 +32,12 @@ const PAGES: Record<string, Page> = {
 
 function getPageFromPathname(pathname: string): string | null {
   let match = pathname.match(/^\/app\/([^\/]+)/);
-  return match?.[1] ?? null;
+  let ids = Object.keys(PAGES);
+  let page = match?.[1] ?? "";
+  if (!ids.includes(page)) {
+    return null;
+  }
+  return page;
 }
 
 export const MainUi = () => {

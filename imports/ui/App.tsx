@@ -45,6 +45,7 @@ export const App = () => {
                     <Route path="/app/*" element={<MainUi />} />
                     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                     <Route path="/introduction" element={<Introduction />} />
+                    <Route path="*" element={<div>Page not found</div>} />
                   </Routes>
                 </BrowserRouter >
                 <div id="window-portal"></div>
