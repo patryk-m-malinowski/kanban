@@ -25,7 +25,7 @@ export const Introduction = () => {
       When a task is created, it intially appears in the To Do column but it can be moved left or right by clicking on the left/right arrows.
     </p>
     <p>
-      The app uses optimistic locking, meaning that any changes you make are immediately saved and seen by other users of this app in real-time.
+      The app uses <b>optimistic locking</b>, meaning that any changes you make are immediately saved and seen by other users of this app in real-time.
       This is very similar to Google Docs and is there to prevent people's data being overwritten when two people edit the same field and then hit the Save button.
     </p>
     <p>
@@ -52,6 +52,7 @@ export const Introduction = () => {
     <p>
       To save the server's resources, each user is restricted to creating a maximum of 5 accounts.
     </p>
+    <h1>Enjoy!</h1>
 
   </div>
 }
