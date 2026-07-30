@@ -13,6 +13,6 @@ export function SaveIndicator() {
         className="absolute left-2.5 top-0.75"
       />
     </div>
-    <p>{pendingCalls ? "Saving..." : "All changes saved"}</p>
+    <p>{pendingCalls ? "Saving..." : "Saved"}</p>
   </div>;
 }

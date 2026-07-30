@@ -26,9 +26,11 @@ export function Header({ username }: { username: string }) {
           <div className="com-patrykmalinowski-pomidor-logo-in-box">
             <img src="/ltf-logo-64.jpg" alt="LTF Logo" className="com-patrykmalinowski-pomidor-logo-in-box__logo" />
           </div>
-          <h1 className="com-patrykmalinowski-pomidor-header-left__title-text margin-0">Pomidor</h1>
         </div>
-        {isApp && username && <p className="com-patrykmalinowski-pomidor-header-left__welcome-text text-nowrap hidden lg:block">Welcome, {username}</p>}
+        {isApp && username && <h3 className="com-patrykmalinowski-pomidor-header-left__welcome-text text-nowrap">
+          <span className="hidden lg:inline">Welcome, {username}</span>
+          <span className="lg:hidden">{username}</span>
+        </h3>}
         {
           isApp && <>
             <div className="border-l border-l-white h-8">

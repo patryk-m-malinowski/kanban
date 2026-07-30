@@ -74,6 +74,7 @@ export function LoginForm() {
   return (
     <CentralBox>
       <h2 className="text-center font-bold">Welcome to Pomidor!</h2>
+      <p className="text-amber-400">Note: This application is still in beta stage. Some things may not work as expected.</p>
       <div>
         <label className="flex gap-1 items-center">
           <input type="radio" name="login-method" checked={loginMethod === "spectator"} onChange={() => setLoginMethod("spectator")} />

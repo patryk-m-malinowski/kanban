@@ -19,7 +19,7 @@ body:not(.com-patrykmalinowski-avocado-dark-theme), body:not(.com-patrykmalinows
   --avocado-color-error-message: red;
   --avocado-color-focus: var(--avocado-color-button);
   --avocado-color-groupbox-border: black;
-  --avocado-color-selection: #8dc9ff;
+  --avocado-color-selection: #92cbff;
   --avocado-color-text: black;
   --avocado-color-text-input-background: white;
   --avocado-color-text-input-border: #ccc;
@@ -50,7 +50,7 @@ body.com-patrykmalinowski-avocado-dark-theme, body.com-patrykmalinowski-avocado-
   --avocado-color-error-message: red;
   --avocado-color-focus: var(--avocado-color-button);
   --avocado-color-groupbox-border: #6d6d6d;
-  --avocado-color-selection: #4d7eaa;
+  --avocado-color-selection: #35597a;
   --avocado-color-text-input-background: #393939;
   --avocado-color-text-input-border: var(--avocado-color-box-border);
   --avocado-color-text-on-window-header: white;
@@ -293,7 +293,7 @@ body.com-patrykmalinowski-avocado-dark-theme * {
 }
 .com-patrykmalinowski-pomidor-header-left__title-text {
   font-weight: bold;
-  font-size: 2rem;
+  font-size: 1.5rem;
 }
 .com-patrykmalinowski-pomidor-logo-in-box {
   @apply p-1 rounded-xl;
