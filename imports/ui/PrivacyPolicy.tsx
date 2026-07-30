@@ -1,7 +1,7 @@
 import React from "react";
 
 export const PrivacyPolicy = () => {
-  return (<div className="com-patrykmalinowski-pomidor-privacy-policy overflow-y-scroll p-5 select-text">
+  return (<div className="com-patrykmalinowski-pomidor-privacy-policy overflow-y-scroll p-5">
     <h1>Privacy Policy</h1>
     <p>Last updated: 6th February 2026</p>
     <h2>1. Overview</h2>

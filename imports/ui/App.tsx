@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef } from 'react';
 import { Meteor } from 'meteor/meteor';
 import { useTracker } from 'meteor/react-meteor-data';
 import { BrowserRouter, Route, Routes } from 'react-router';
+import Introduction from './Introduction';
 import { Header } from './header/Header';
 import LoginForm from "./LoginForm";
 import MainUi from "./MainUi";
@@ -43,6 +44,7 @@ export const App = () => {
                     <Route path="/" element={<LoginForm />} />
                     <Route path="/app/*" element={<MainUi />} />
                     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="/introduction" element={<Introduction />} />
                   </Routes>
                 </BrowserRouter >
                 <div id="window-portal"></div>

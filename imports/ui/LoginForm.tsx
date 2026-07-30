@@ -1,6 +1,6 @@
 import { Meteor } from "meteor/meteor";
 import React, { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { StackLayout, StackPage } from "./util/StackLayout";
 import { CentralBox } from "./util/CentralBox";
 import PasswordEditor from "./util/PasswordEditor";
@@ -75,6 +75,7 @@ export function LoginForm() {
     <CentralBox>
       <h2 className="text-center font-bold">Welcome to Pomidor!</h2>
       <p className="text-amber-400">Note: This application is still in beta stage. Some things may not work as expected.</p>
+      <p>New here? Read the <Link to="/introduction">introduction</Link>!</p>
       <div>
         <label className="flex gap-1 items-center">
           <input type="radio" name="login-method" checked={loginMethod === "spectator"} onChange={() => setLoginMethod("spectator")} />

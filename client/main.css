@@ -1,5 +1,5 @@
 @import "./tailwind.css";
-body:not(.com-patrykmalinowski-avocado-dark-theme), body:not(.com-patrykmalinowski-avocado-dark-theme) * {
+body:not(.com-patrykmalinowski-avocado-dark-theme) {
   --avocado-color-anchor: blue;
   --avocado-color-background: #fffae6;
   --avocado-color-border: black;
@@ -30,7 +30,7 @@ body:not(.com-patrykmalinowski-avocado-dark-theme), body:not(.com-patrykmalinows
   --avocado-color-window-header-text: white;
 }
 
-body.com-patrykmalinowski-avocado-dark-theme, body.com-patrykmalinowski-avocado-dark-theme * {
+body.com-patrykmalinowski-avocado-dark-theme {
   --avocado-color-anchor: #9090ff;
   --avocado-color-background: black;
   --avocado-color-border: white;
@@ -397,14 +397,41 @@ body.com-patrykmalinowski-avocado-dark-theme * {
 .com-patrykmalinowski-pomidor-selectable-menu__item--selected {
   background-color: var(--avocado-color-selection);
 }
+.com-patrykmalinowski-pomidor-privacy-policy {
+  @apply select-text;
+}
+.com-patrykmalinowski-pomidor-privacy-policy p,
 .com-patrykmalinowski-pomidor-privacy-policy h1,
 .com-patrykmalinowski-pomidor-privacy-policy h2,
 .com-patrykmalinowski-pomidor-privacy-policy h3,
 .com-patrykmalinowski-pomidor-privacy-policy h4,
 .com-patrykmalinowski-pomidor-privacy-policy h5,
 .com-patrykmalinowski-pomidor-privacy-policy h6 {
+  font-size: revert;
   margin: revert;
   padding: revert;
+}
+.com-patrykmalinowski-pomidor-privacy-policy p,
+.com-patrykmalinowski-pomidor-privacy-policy li {
+  font-size: 20px;
+}
+.com-patrykmalinowski-pomidor-introduction {
+  @apply select-text;
+}
+.com-patrykmalinowski-pomidor-introduction p,
+.com-patrykmalinowski-pomidor-introduction h1,
+.com-patrykmalinowski-pomidor-introduction h2,
+.com-patrykmalinowski-pomidor-introduction h3,
+.com-patrykmalinowski-pomidor-introduction h4,
+.com-patrykmalinowski-pomidor-introduction h5,
+.com-patrykmalinowski-pomidor-introduction h6 {
+  font-size: revert;
+  margin: revert;
+  padding: revert;
+}
+.com-patrykmalinowski-pomidor-introduction p,
+.com-patrykmalinowski-pomidor-introduction li {
+  font-size: 20px;
 }
 
 .com-patrykmalinowski-pomidor-header {
