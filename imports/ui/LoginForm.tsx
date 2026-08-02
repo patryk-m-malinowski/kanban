@@ -1,16 +1,25 @@
 import { Meteor } from "meteor/meteor";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useTracker } from "meteor/react-meteor-data";
 import { Link, useNavigate } from "react-router";
 import { StackLayout, StackPage } from "./util/StackLayout";
 import { CentralBox } from "./util/CentralBox";
 import PasswordEditor from "./util/PasswordEditor";
+import { getPomidorUser } from "../db/users/PomidorUsers";
 
 export function LoginForm() {
   let [username, setUsername] = useState("");
   let [password, setPassword] = useState("");
   let [errorMessage, setErrorMessage] = useState<string | null>(null);
-  let [loginMethod, setLoginMethod] = useState<"user" | "spectator">("spectator");
+  let currentUser = useTracker(() => getPomidorUser());
+  let [loginMethod, setLoginMethod] = useState<"continue" | "user" | "spectator">("continue");
   let navigate = useNavigate();
+
+  const navigateToApp = () => navigate("/app/" + (window.localStorage.getItem("pomidor.selectedPage") ?? "tasks"));
+
+  useEffect(() => {
+    setLoginMethod(currentUser ? "continue" : "user");
+  }, [currentUser?._id]);
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -20,7 +29,7 @@ export function LoginForm() {
         if (error) {
           resolve(error);
         } else {
-          navigate("/app");
+          navigateToApp();
           resolve(null);
         }
       });
@@ -62,7 +71,7 @@ export function LoginForm() {
   const renderSpectatorLogin = () => {
     const onSubmit = (e: React.FormEvent) => {
       e.preventDefault();
-      Meteor.logout(() => navigate("/app"));
+      Meteor.logout(() => navigateToApp());
     }
     return <div className="flex flex-col gap-2">
       <p>You will be able to view the data but you won't be able to make any changes.
@@ -78,6 +87,10 @@ export function LoginForm() {
         <p className="text-amber-400">Note: This application is still in beta stage. Some things may not work as expected.</p>
         <p>New here? Read the <Link to="/introduction">introduction</Link>.</p>
         <div>
+          {currentUser && <label className="flex gap-1 items-center">
+            <input type="radio" name="login-method" checked={loginMethod === "continue"} onChange={() => setLoginMethod("continue")} />
+            Continue as {currentUser.username}
+          </label>}
           <label className="flex gap-1 items-center">
             <input type="radio" name="login-method" checked={loginMethod === "spectator"} onChange={() => setLoginMethod("spectator")} />
             Log in as spectator
@@ -88,6 +101,9 @@ export function LoginForm() {
           </label>
         </div>
         <StackLayout selection={loginMethod}>
+          <StackPage id="continue">
+            <button onClick={() => navigateToApp()} className="justify-center w-full">Continue</button>
+          </StackPage>
           <StackPage id="user">{renderUserLogin()}</StackPage>
           <StackPage id="spectator">{renderSpectatorLogin()}</StackPage>
         </StackLayout>
