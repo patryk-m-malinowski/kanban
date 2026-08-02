@@ -123,7 +123,10 @@ const MainEditor = () => {
         <button
           disabled={!appUser}
           onClick={async () => {
-            newUserDlg.current?.open();
+            let userId = await newUserDlg.current?.open();
+            if (userId) {
+              setSelectedUsers([userId]);
+            }
           }}>
           <Add />
           Create User

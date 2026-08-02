@@ -7,7 +7,11 @@ import { StackLayout, StackPage } from "../util/StackLayout";
 import PasswordEditor from "../util/PasswordEditor";
 
 export interface NewUserDialogApi {
-  open: () => void;
+  /**
+   * 
+   * @returns The user ID if one was created, null if not
+   */
+  open: () => Promise<string | null>;
 }
 
 interface Props {
@@ -18,7 +22,7 @@ interface Props {
  * A dialog that allows the user to create a new user.
  */
 export const NewUserDialog = (props: Props) => {
-  let dialog: React.MutableRefObject<SubmittableDlgApi<void> | null> = useRef(null);
+  let dialog: React.MutableRefObject<SubmittableDlgApi<string> | null> = useRef(null);
   let [username, setUsername] = useState("");
   let [password, setPassword] = useState("");
   let [confirmPassword, setConfirmPassword] = useState("");
@@ -35,26 +39,26 @@ export const NewUserDialog = (props: Props) => {
       username,
       password,
       playgroundUser: true
-    }) as { error?: string, result?: string };
+    }) as { error?: string, userId?: string };
     if (result.error) {
       setErrorMessage(result.error);
       return;
     }
-    dialog.current!.submit();
+    dialog.current!.submit(result.userId ?? null);
   };
 
 
   useImperativeHandle(props.myRef, () => ({
-    open(): void {
+    open(): Promise<string | null> {
       setUsername("");
       setPassword("");
       setConfirmPassword("");
       setErrorMessage("");
-      dialog.current!.open();
+      return dialog.current!.open();
     }
   }));
 
-  return <SubmittableDlg title="New User" myRef={dialog}>
+  return <SubmittableDlg<string> title="New User" myRef={dialog}>
     <form className="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5 max-w-96" onSubmit={onSubmit}>
       <label>
         Username:
@@ -76,7 +80,7 @@ export const NewUserDialog = (props: Props) => {
           <p className="com-patrykmalinowski-avocado-error-message">The username is already taken. Please choose a different one.</p>
         </StackPage>
       </StackLayout>
-      <DialogButtons show={["ok", "cancel"]} onCancel={() => dialog.current!.submit()} />
+      <DialogButtons show={["ok", "cancel"]} onCancel={() => dialog.current!.submit(null)} />
     </form>
   </SubmittableDlg>;
 }
