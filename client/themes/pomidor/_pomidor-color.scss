@@ -1,4 +1,4 @@
-body:not(.com-patrykmalinowski-avocado-dark-theme) * {
+body:not(.com-patrykmalinowski-avocado-dark-theme) {
   --pomidor-color-header: var(--avocado-color-window-header);
   --pomidor-color-header-text: var(--avocado-color-window-header-text);
   --pomidor-color-login-box-border: black;
@@ -10,7 +10,7 @@ body:not(.com-patrykmalinowski-avocado-dark-theme) * {
   --pomidor-color-tasks-col-todo: #fbd2d2;
 }
 
-body.com-patrykmalinowski-avocado-dark-theme * {
+body.com-patrykmalinowski-avocado-dark-theme {
   --pomidor-color-header-selected: #a1573d;
   --pomidor-color-header-text: var(--avocado-color-window-header-text);
   --pomidor-color-header: var(--avocado-color-window-header);

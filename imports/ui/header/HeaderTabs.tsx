@@ -17,7 +17,7 @@ export const HeaderTabs = (props: Props) => {
         }
         return <div
           key={id}
-          className={classname + " flex justify-center min-h-12.5 items-center" + (page.title ? " w-37.5" : " w-12.5")}
+          className={classname + " flex justify-between items-center"}
           onMouseDown={() => props.onChangeSelectedPage(id)}
         >
           <page.icon className="text-2xl" />

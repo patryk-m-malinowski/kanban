@@ -2,6 +2,10 @@ body {
   margin: 0;
 }
 
+html {
+  line-height: revert;
+}
+
 ul,
 li {
   all: revert;

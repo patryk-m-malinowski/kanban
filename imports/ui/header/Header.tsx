@@ -33,15 +33,18 @@ export function Header({ username }: { username: string }) {
         </h3>}
         {
           isApp && <>
-            <div className="border-l border-l-white h-8">
+            <div className="border-l border-l-white h-[80%]">
               {/* Separator*/}
             </div>
             <SaveIndicator />
           </>
         }
       </div>
-      <div className="com-patrykmalinowski-pomidor-header__right flex gap-1">
+      <div className="com-patrykmalinowski-pomidor-header__right flex gap-2 items-center">
         <div id="pomidor-portal-header-right" className="h-full" ref={node => dispatch({ headerRightElem: node as any })} >
+        </div>
+        <div className="border-l border-l-white h-[80%]">
+          {/* Separator*/}
         </div>
         <div className="com-patrykmalinowski-pomidor-header-theme-selector flex justify-stretch items-stretch">
           <ThemeSelector />

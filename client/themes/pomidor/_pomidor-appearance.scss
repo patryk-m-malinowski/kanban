@@ -23,11 +23,7 @@
 
   //HEADER
   &-header {
-    & * {
-      --pomidor-header-padding: var(--spacing);
-    }
-
-    @apply gap-1;
+    @apply p-1 gap-1;
     background-color: var(--pomidor-color-header);
     color: var(--pomidor-color-header-text);
   }
@@ -35,7 +31,6 @@
 
   &-header-left {
     @apply gap-2;
-    padding: var(--pomidor-header-padding);
 
 
     &__title-text {
@@ -50,21 +45,21 @@
     background-color: white;
 
     &__logo {
-      width: 32px;
+      width: 16px;
       height: auto;
     }
   }
 
   &-header-tabs {
-    font-size: 1.5rem;
+    @apply items-center gap-2;
+    font-size: 1.2rem;
     font-weight: bold;
 
-
     &__button {
-      border-left: 1px solid var(--pomidor-color-header-text);
+      @apply p-1.5 rounded-lg;
 
-      &:last-child {
-        border-right: 1px solid var(--pomidor-color-header-text);
+      &:hover {
+        cursor: pointer;
       }
 
       &--selected {
@@ -73,9 +68,6 @@
     }
   }
 
-  &-header-theme-selector {
-    padding: var(--pomidor-header-padding);
-  }
 
   &-central-box {
     @apply p-1;
@@ -104,11 +96,13 @@
   }
 
   &-headermenu {
-    &__tab-button {
-      border-top: 1px solid var(--pomidor-color-header-text);
+    border-top: 3px solid var(--pomidor-color-header-text);
+    border-bottom: 3px solid var(--pomidor-color-header-text);
 
-      &:first-child {
-        border-top: 3px solid var(--pomidor-color-header-text);
+    &__tab-button {
+      &:not(:first-child) {
+
+        border-top: 1px solid var(--pomidor-color-header-text);
       }
 
       background-color: var(--avocado-color-window-header);
