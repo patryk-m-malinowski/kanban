@@ -48,7 +48,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
           }
         }}
       />
-      <span className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center">
+      <span className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-1 pr-1">
         <IconButton
           type="button"
           size="small"

@@ -94,7 +94,7 @@ export const UserProfileEditor = ({ value }: { value: PomidorUser }) => {
       </div>
       <div className="max-w-100">
         <GroupBox label="Details">
-          <div className="flex flex-col gap-1.5">
+          <div className="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5">
             <label>
               Username:
               <div className="flex gap-1.5 items-center">

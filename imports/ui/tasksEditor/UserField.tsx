@@ -9,7 +9,7 @@ export function UserField(props: { userId: string, showIcon?: boolean }) {
   let showIcon = props.showIcon ?? true;
 
   let text = user ? user.username
-    : user === null ? `(deleted user ${props.userId})`
+    : user === null ? `(deleted user)`
       : "(loading...)";
 
   return (
