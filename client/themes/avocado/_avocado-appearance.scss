@@ -1,5 +1,5 @@
 @mixin textfield {
-  @apply box-border p-2 rounded-[5px] border border-(--avocado-color-text-input-border) bg-(--avocado-color-text-input-background) transition-colors focus-within:border-2 focus-within:border-(--avocado-color-focus) outline-none focus:outline-none;
+  @apply p-2 rounded outline outline-(--avocado-color-text-input-border) bg-(--avocado-color-text-input-background) transition-colors focus-within:outline-2 focus-within:outline-(--avocado-color-focus);
 }
 
 body {
