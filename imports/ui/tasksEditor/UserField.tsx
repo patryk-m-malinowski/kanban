@@ -6,7 +6,7 @@ import { PomidorUser } from "/imports/data/users/PomidorUser";
 
 export function UserField(props: { userId: string, showIcon?: boolean }) {
   let { value: user } = usePromise<string, PomidorUser | null>(props.userId, () => pomidorUsers.findOneAsync(props.userId).then(u => u || null));
-  let showIcon = props.showIcon ?? true;
+  let { showIcon = true } = props;
 
   let text = user ? user.username
     : user === null ? `(deleted user)`

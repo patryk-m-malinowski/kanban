@@ -7,7 +7,7 @@ import React, { useEffect, useMemo, useState } from "react";
 
 interface TableProps {
   /**
-   * Must be a Columns component (AI or <thead>, please choose which one is more appropriate), followed by one or more Row components.
+   * Must be a Columns component, followed by one or more Row components.
    */
   children: React.ReactNode;
   /**
@@ -25,7 +25,7 @@ interface TableProps {
 /**
  * Type for the column specification objects of the table.
  */
-export type ColumnProps<T = any> = {
+export type ColumnProps = {
   /**
    * A unique ID for this column.
    */
@@ -71,7 +71,7 @@ export function Columns(props: { children: React.ReactNode }) {
   return <>{props.children}</>;
 }
 
-export function Column<T = any>(props: ColumnProps<T>) {
+export function Column(props: ColumnProps) {
   return <>{props.title}</>;
 }
 
@@ -81,8 +81,7 @@ interface RowProps {
    */
   id: string;
   /**
-   * Must be an array of Cell components
-   * AI please choose whether to use a dedicated Cell component or just allow <td/>.
+   * Must be an array of <td> components
    */
   children: React.ReactNode;
 }
@@ -107,7 +106,6 @@ function parseChildTable(children: React.ReactNode): { columns: ColumnProps[]; r
     }
 
     if (node.type === Row) {
-      // AI decision: allow direct node arrays in a row rather than forcing a dedicated Cell component.
       rows.push({
         id: node.props.id,
         cells: React.Children.toArray(node.props.children),
@@ -125,7 +123,7 @@ function parseChildTable(children: React.ReactNode): { columns: ColumnProps[]; r
 export function PomidorTable(props: TableProps) {
   const parsedChildTable = useMemo(() => parseChildTable(props.children), [props.children]);
   const columns = parsedChildTable.columns;
-  const rowRecords = parsedChildTable.rows.map((row) => ({ id: row.id, cells: row.cells }));//note
+  const rowRecords = parsedChildTable.rows.map((row) => ({ id: row.id, cells: row.cells }));
   const selectionMode = props.selectionMode;
   const controlledSelection = props.selection;
 
@@ -140,17 +138,14 @@ export function PomidorTable(props: TableProps) {
   }, [controlledSelection?.join("|")]);
 
   function getColumnWidth(column: ColumnProps): number | string | undefined {
-    if (columnWidths[column.id] != null) return columnWidths[column.id];
+    if (columnWidths[column.id] != null) {
+      return columnWidths[column.id]
+    }
     return column.width;
   }
 
-  function getMinWidth(column: ColumnProps): number {
-    return column.minWidth ?? 60;
-  }
-
-  function getMaxWidth(column: ColumnProps): number {
-    return column.maxWidth ?? 1200;
-  }
+  const getMinWidth = (column: ColumnProps): number => column.minWidth ?? 60;
+  const getMaxWidth = (column: ColumnProps): number => column.maxWidth ?? 1200;
 
   function startResize(column: ColumnProps, event: React.MouseEvent<HTMLDivElement>) {
     event.preventDefault();

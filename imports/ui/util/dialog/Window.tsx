@@ -22,14 +22,12 @@ type WindowProps = {
 };
 
 export const Window = (props: WindowProps) => {
-  let draggable = props.draggable ?? true;
+  let { draggable = true, userCloseable = true } = props;
   //PROPERTIES
   let windowRef: React.MutableRefObject<HTMLDivElement | null> = useRef(null);
   let dragState: React.MutableRefObject<DragState | null> = useRef(null);
   let [isOpen, setIsOpen] = useState(props.isOpen || false);
   let needsCenter: React.MutableRefObject<boolean> = useRef(false);
-  let userCloseable = props.userCloseable ?? true;
-
 
   const resizeState: React.MutableRefObject<ResizeState | null> = useRef({
     isResizing: false,
