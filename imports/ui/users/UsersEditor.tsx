@@ -160,7 +160,7 @@ const MainEditor = () => {
           </Columns>
           {users.map((user) => (
             <Row key={user._id} id={user._id}>
-              <td className="overflow-hidden"><UserField userId={user._id} /></td>
+              <td className="overflow-hidden"><UserField className="min-w-32" userId={user._id} /></td>
               <td>{user.playgroundUser ? "Yes" : "No"}</td>
               <td>{PomidorGlobals.formatDate(user.createdAt)}</td>
               <td>{user.lastLogin ? PomidorGlobals.formatDate(user.lastLogin, true) : "Never"}</td>

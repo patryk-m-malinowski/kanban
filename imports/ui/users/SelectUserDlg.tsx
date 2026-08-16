@@ -44,7 +44,7 @@ export function SelectUserDlg({ myRef }: { myRef: React.MutableRefObject<SelectU
                 dlgRef.current!.submit(user._id);
               }}
             >
-              <UserField userId={user._id} showIcon={true} />
+              <UserField className="min-w-32" userId={user._id} showIcon={true} />
             </div>
           })
         }

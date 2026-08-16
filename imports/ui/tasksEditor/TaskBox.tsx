@@ -89,7 +89,7 @@ export function TaskBox({ task, onChange }: { task: Task, onChange: (info: EditI
       </div>
       <h3 className="font-bold text-xl">{task.title}</h3>
       {task.assignedTo ?
-        <UserField userId={task.assignedTo} /> :
+        <UserField userId={task.assignedTo} className="max-w-32"/> :
         <div className="flex gap-1 items-center"><AccountCircle /><i>Unassigned</i></div>
       }
       <p className="overflow-hidden whitespace-nowrap text-ellipsis">{task.description}</p>

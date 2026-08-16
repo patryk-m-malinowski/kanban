@@ -4,18 +4,20 @@ import { usePromise } from "/imports/client/util/UsePromise";
 import { pomidorUsers } from "/imports/db/users/PomidorUsers";
 import { PomidorUser } from "/imports/data/users/PomidorUser";
 
-export function UserField(props: { userId: string, showIcon?: boolean }) {
+export function UserField(props: { userId: string, showIcon?: boolean, className?: string }) {
   let { value: user } = usePromise<string, PomidorUser | null>(props.userId, () => pomidorUsers.findOneAsync(props.userId).then(u => u || null));
-  let { showIcon = true } = props;
+  let { showIcon = true, className = "" } = props;
 
   let text = user ? user.username
     : user === null ? `(deleted user)`
       : "(loading...)";
 
   return (
-    <div className="flex gap-1 items-center overflow-hidden text-ellipsis text-nowrap">
+    <div className={"flex gap-1 items-center " + className}>
       {showIcon && <AccountCircle style={{ color: idToColor(props.userId) }} />}
-      {text}
+      <span className="flex-1 overflow-hidden text-ellipsis text-nowrap">
+        {text}
+      </span>
     </div>
   );
 }
