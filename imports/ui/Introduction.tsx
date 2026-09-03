@@ -6,8 +6,7 @@ export const Introduction = () => {
     <h1>Introduction to Pomidor</h1>
     <h2>What is Pomidor?</h2>
     <p>
-      Pomidor is a task/todo list management app designed for individuals or small teams.
-      It is designed to work well on both desktop and mobile devices.
+      Pomidor is a task/todo list management app designed for individuals or small teams, designed to work well on both desktop and mobile devices.
     </p>
     <p>
       Anyone can create a free account and start using the app.

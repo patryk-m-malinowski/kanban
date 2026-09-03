@@ -84,7 +84,6 @@ export function LoginForm() {
     <CentralBox>
       <div className="flex flex-col items-stretch gap-2">
         <h2 className="text-center font-bold">Welcome to Pomidor!</h2>
-        <p className="text-amber-400">Note: This application is still in beta stage. Some things may not work as expected.</p>
         <p>New here? Read the <Link to="/introduction">introduction</Link>.</p>
         <div>
           {currentUser && <label className="flex gap-1 items-center">
