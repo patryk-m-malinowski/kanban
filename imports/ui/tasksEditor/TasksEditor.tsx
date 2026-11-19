@@ -69,7 +69,7 @@ export function TasksEditor() {
   return (
     <div className="p-1.5">
       <div className="flex flex-col gap-1.5 h-full">
-        <div className="com-patrykmalinowski-avocado-toolbar flex! items-center gap-2!">
+        <div className="com-patrykmalinowski-avocado-toolbar flex! items-center gap-1.5!">
           <div className="w-full max-w-sm flex-none">
             <SearchField
               placeholder="Search tasks"
